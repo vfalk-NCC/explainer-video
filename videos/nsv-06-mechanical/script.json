@@ -1,0 +1,119 @@
+{
+ "title": "Why installing a machine takes longer than lifting it in",
+ "shortTitle": "06 Mechanical installation",
+ "hook": "Lifting a machine into place takes an hour. Getting it right takes much longer. Here's why.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "leadIn": 0.6,
+ "gap": 0.22,
+ "chapterGap": 0.55,
+ "tail": 3.4,
+ "series": {
+  "label": "NSV · PRODUCTION METHOD",
+  "index": 6,
+  "total": 7
+ },
+ "next": {
+  "title": "07 · THE FINISHED PLANT"
+ },
+ "chapters": [
+  {
+   "title": "Levelling",
+   "beats": [
+    {
+     "id": "intro",
+     "say": "The building stands. Now for the *heart* of the plant: the machines."
+    },
+    {
+     "id": "crane",
+     "say": "A crane lowers the drive onto its foundation: a motor, a gearbox, and a big *drum*."
+    },
+    {
+     "id": "crooked",
+     "say": "Just bolt it down where it lands? It sits a little *crooked*."
+    },
+    {
+     "id": "wear",
+     "say": "The shafts run tilted, the bearings take uneven load, and *wear out* fast."
+    },
+    {
+     "id": "shims",
+     "say": "So you set the machine on thin steel *shims*, and check it with a precision level until it's dead flat."
+    },
+    {
+     "id": "term1",
+     "say": "That's *levelling*.",
+     "term": "LEVELLING",
+     "termSub": "UPPRIKTNING"
+    }
+   ]
+  },
+  {
+   "title": "Shaft alignment",
+   "beats": [
+    {
+     "id": "coupling",
+     "say": "But the motor and the gearbox are separate machines, joined by a *coupling*."
+    },
+    {
+     "id": "fraction",
+     "say": "If their shafts are off by even a *fraction* of a millimetre,"
+    },
+    {
+     "id": "wobble",
+     "say": "the coupling *wobbles* thousands of times a minute. It shakes, heats up, and tears itself apart."
+    },
+    {
+     "id": "laser",
+     "say": "So you clamp *lasers* onto both shafts, turn them, and shift the motor until the beams line up."
+    },
+    {
+     "id": "term2",
+     "say": "That's *shaft alignment*.",
+     "term": "SHAFT ALIGNMENT",
+     "termSub": "AXELUPPRIKTNING"
+    }
+   ]
+  },
+  {
+   "title": "Commissioning",
+   "beats": [
+    {
+     "id": "full",
+     "say": "Everything's installed. So you start it up with full *load*?"
+    },
+    {
+     "id": "hard",
+     "say": "If a chute is blocked, or a motor runs backwards, you find out the *hard way*."
+    },
+    {
+     "id": "steps",
+     "say": "So you test in steps: each motor alone, then the empty line, and *only then* real ore."
+    },
+    {
+     "id": "measure",
+     "say": "At every step, you *measure* vibration and temperature."
+    },
+    {
+     "id": "term3",
+     "say": "That's *commissioning*.",
+     "term": "COMMISSIONING",
+     "termSub": "IDRIFTTAGNING"
+    }
+   ]
+  },
+  {
+   "title": "Outro",
+   "beats": [
+    {
+     "id": "outro1",
+     "say": "The machines are ready."
+    },
+    {
+     "id": "outro2",
+     "say": "All that's left is to *close* the building, and start it up for real."
+    }
+   ]
+  }
+ ]
+}

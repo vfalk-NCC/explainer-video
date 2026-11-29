@@ -16,7 +16,10 @@ const script = JSON.parse(fs.readFileSync(path.join(ROOT, 'videos', slug, 'scrip
 
 fs.copyFileSync(path.join(ROOT, 'engine/runtime.js'), path.join(web, 'runtime.js'));
 fs.copyFileSync(path.join(ROOT, 'engine/kit.js'), path.join(web, 'kit.js'));
-fs.copyFileSync(path.join(ROOT, 'videos', slug, 'scene.js'), path.join(web, 'scene.js'));
+// scene.js may import shared modules from videos/ (e.g. '../nsv-site.js'): ship them beside it
+let sceneSrc = fs.readFileSync(path.join(ROOT, 'videos', slug, 'scene.js'), 'utf8');
+sceneSrc = sceneSrc.replace(/from '\.\.\/([\w.-]+\.js)'/g, (m, f) => { fs.copyFileSync(path.join(ROOT, 'videos', f), path.join(web, f)); return `from './${f}'`; });
+fs.writeFileSync(path.join(web, 'scene.js'), sceneSrc);
 fs.copyFileSync(path.join(ROOT, 'videos', slug, 'script.json'), path.join(web, 'script.json'));
 fs.copyFileSync(path.join(out, 'timings.json'), path.join(web, 'timings.json'));
 execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(out, 'narration.wav'), '-c:a', 'libmp3lame', '-b:a', '128k', path.join(web, 'narration.mp3')]);

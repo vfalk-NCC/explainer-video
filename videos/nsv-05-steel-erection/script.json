@@ -1,0 +1,123 @@
+{
+ "title": "How a steel frame stands up straight",
+ "shortTitle": "05 Steel erection",
+ "hook": "Bolt steel columns and beams together, and the first gust of wind folds it flat. Here's why it doesn't.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "leadIn": 0.6,
+ "gap": 0.22,
+ "chapterGap": 0.55,
+ "tail": 3.4,
+ "series": {
+  "label": "NSV · PRODUCTION METHOD",
+  "index": 5,
+  "total": 7
+ },
+ "next": {
+  "title": "06 · MECHANICAL INSTALLATION"
+ },
+ "chapters": [
+  {
+   "title": "Grouting",
+   "beats": [
+    {
+     "id": "intro",
+     "say": "Your foundation is ready. Now the *steel* goes up."
+    },
+    {
+     "id": "set",
+     "say": "Set a column straight onto the concrete, and look *closely*."
+    },
+    {
+     "id": "lean",
+     "say": "The surface is never perfectly flat. The column *leans*, and at the top, that's a big miss."
+    },
+    {
+     "id": "nuts",
+     "say": "So you set the base plate on *levelling nuts*, and adjust until it stands perfectly plumb."
+    },
+    {
+     "id": "mortar",
+     "say": "Then you fill the gap underneath with a special mortar that doesn't *shrink*."
+    },
+    {
+     "id": "term1",
+     "say": "That's *grouting*.",
+     "term": "GROUTING",
+     "termSub": "UNDERGJUTNING"
+    }
+   ]
+  },
+  {
+   "title": "Bracing",
+   "beats": [
+    {
+     "id": "beams",
+     "say": "Now add the *beams*, bolted between the columns."
+    },
+    {
+     "id": "hinge",
+     "say": "Bolted joints like these can *turn*, like hinges."
+    },
+    {
+     "id": "fold",
+     "say": "So when the wind hits, the whole frame *folds* sideways, like a cardboard box."
+    },
+    {
+     "id": "diag",
+     "say": "So you add diagonal steel *braces*, making stiff triangles."
+    },
+    {
+     "id": "square",
+     "say": "A triangle can't change shape without stretching a side, so the frame stays *square*."
+    },
+    {
+     "id": "term2",
+     "say": "That's *bracing*.",
+     "term": "BRACING",
+     "termSub": "STAGNING"
+    }
+   ]
+  },
+  {
+   "title": "Erection sequence",
+   "beats": [
+    {
+     "id": "weakest",
+     "say": "But a building is weakest *while it's being built*."
+    },
+    {
+     "id": "random",
+     "say": "Lift pieces in any order, and a half-finished frame can *topple* in the wind."
+    },
+    {
+     "id": "bay",
+     "say": "So you finish one stiff, braced *bay* first,"
+    },
+    {
+     "id": "attach",
+     "say": "and every new piece is bolted to something that's already *stable*."
+    },
+    {
+     "id": "term3",
+     "say": "That's the *erection sequence*.",
+     "term": "ERECTION SEQUENCE",
+     "termSub": "MONTAGEORDNING"
+    }
+   ]
+  },
+  {
+   "title": "Outro",
+   "beats": [
+    {
+     "id": "outro1",
+     "say": "Now the frame stands square and stiff."
+    },
+    {
+     "id": "outro2",
+     "say": "Time to bring in the *machines*."
+    }
+   ]
+  }
+ ]
+}

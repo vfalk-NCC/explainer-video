@@ -1,0 +1,99 @@
+{
+ "title": "Everything a plant stands on",
+ "shortTitle": "07 The finished plant",
+ "hook": "The finished plant is what you see. Most of the work is what you don't.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "leadIn": 0.6,
+ "gap": 0.22,
+ "chapterGap": 0.55,
+ "tail": 3.4,
+ "series": {
+  "label": "NSV · PRODUCTION METHOD",
+  "index": 7,
+  "total": 7
+ },
+ "next": {
+  "kicker": "NSV · PRODUCTION METHOD",
+  "title": "01 – 07 COMPLETE"
+ },
+ "chapters": [
+  {
+   "title": "Building envelope",
+   "beats": [
+    {
+     "id": "intro",
+     "say": "Your plant is built and tested. But it's standing *open* to the sky."
+    },
+    {
+     "id": "winter",
+     "say": "Up here, winter means snow, and weeks far below *freezing*."
+    },
+    {
+     "id": "freeze",
+     "say": "Snow drifts in, the machines *freeze* solid, and nobody can work."
+    },
+    {
+     "id": "panels",
+     "say": "So you close the frame with insulated wall and roof *panels*."
+    },
+    {
+     "id": "term1",
+     "say": "That's the *building envelope*.",
+     "term": "BUILDING ENVELOPE",
+     "termSub": "KLIMATSKAL"
+    }
+   ]
+  },
+  {
+   "title": "Start-up",
+   "beats": [
+    {
+     "id": "moment",
+     "say": "Then, the moment it was all built for."
+    },
+    {
+     "id": "flow",
+     "say": "The motor spins up, the belt starts to move, and the *ore* begins to flow."
+    }
+   ]
+  },
+  {
+   "title": "What holds it up",
+   "beats": [
+    {
+     "id": "look",
+     "say": "Now look at what's holding it up."
+    },
+    {
+     "id": "r_mach",
+     "say": "Machines, *aligned* to fractions of a millimetre."
+    },
+    {
+     "id": "r_steel",
+     "say": "A steel frame, *braced* and grouted."
+    },
+    {
+     "id": "r_found",
+     "say": "A reinforced *foundation*, with cast-in bolts."
+    },
+    {
+     "id": "r_anchor",
+     "say": "Anchors, deep in *clean* rock."
+    },
+    {
+     "id": "r_walls",
+     "say": "Rock walls, *bolted* and sprayed."
+    },
+    {
+     "id": "r_pit",
+     "say": "All inside a pit, *blasted* hole by hole."
+    },
+    {
+     "id": "outro",
+     "say": "Next time you see a plant like this, remember: most of the work is the part you *can't see*."
+    }
+   ]
+  }
+ ]
+}

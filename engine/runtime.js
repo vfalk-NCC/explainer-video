@@ -164,6 +164,7 @@ function drawTerm(t) {
   if (tb.id !== lastTerm) {
     termEl.querySelector('.term-kicker').textContent = tb.kicker;
     termEl.querySelector('.term-word').textContent = tb.term;
+    termEl.querySelector('.term-sub').textContent = tb.termSub ?? '';
     lastTerm = tb.id;
   }
   const a = kit.clamp((t - tb.tIn) / 0.35, 0, 1), o = kit.clamp((tb.tOut - t) / 0.3, 0, 1);
@@ -212,6 +213,18 @@ function drawLabels(list = []) {
   });
 }
 
+// series badge ("NSV · 01 / 07") and a "next up" card during the tail
+const badgeEl = $('#badge'), nextEl = $('#nextup');
+if (script.series) badgeEl.innerHTML = `${script.series.label} · <b>${String(script.series.index).padStart(2, '0')}</b> / ${String(script.series.total).padStart(2, '0')}`;
+if (script.next) nextEl.innerHTML = `<div class="k">${script.next.kicker ?? 'NEXT EPISODE'}</div><div class="n">${script.next.title}</div>`;
+const lastBeatEnd = beats.length ? beats[beats.length - 1].end : 0;
+function drawNext(t) {
+  if (!script.next) return;
+  const a = kit.clamp((t - lastBeatEnd - 0.6) / 0.4, 0, 1);
+  nextEl.style.opacity = a;
+  nextEl.style.transform = `scale(${0.8 + 0.2 * kit.ease.outBack(a)})`;
+}
+
 let lastSky = '';
 function drawSky(sky) {
   const s = sky ? `linear-gradient(180deg, ${sky[0]} 0%, ${sky[1]} 100%)` : 'linear-gradient(180deg,#9cc9ec,#e9f1f4)';
@@ -241,6 +254,7 @@ function frame(t) {
   drawSky(out.sky);
   drawCaption(t);
   drawTerm(t);
+  drawNext(t);
   drawDetail(out.detail);
   drawLabels(out.labels);
   flashEl.style.opacity = out.flash ?? 0;

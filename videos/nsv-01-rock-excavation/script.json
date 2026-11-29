@@ -1,0 +1,158 @@
+{
+ "title": "How you blast a hole for a building",
+ "shortTitle": "01 Rock excavation",
+ "hook": "Before a single wall goes up, you have to move a hill of solid rock. Here's how you do it without wrecking what's left.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "leadIn": 0.6,
+ "gap": 0.22,
+ "chapterGap": 0.55,
+ "tail": 3.4,
+ "series": {
+  "label": "NSV · PRODUCTION METHOD",
+  "index": 1,
+  "total": 7
+ },
+ "next": {
+  "title": "02 · ROCK SUPPORT"
+ },
+ "chapters": [
+  {
+   "title": "Drill pattern",
+   "beats": [
+    {
+     "id": "intro",
+     "say": "Before a single wall goes up, you have to move a hill of *solid rock*."
+    },
+    {
+     "id": "naive",
+     "say": "The obvious way? Drill one big hole, fill it with *explosives*, and fire."
+    },
+    {
+     "id": "fly",
+     "say": "The energy takes the easy way out, and rock *flies* into the sky."
+    },
+    {
+     "id": "boulders",
+     "say": "Huge *boulders* stay behind, and cracks shoot deep into the rock you wanted to build on."
+    },
+    {
+     "id": "grid",
+     "say": "So instead, you drill *dozens* of smaller holes in a tight grid, each with a small charge."
+    },
+    {
+     "id": "even",
+     "say": "Every hole only breaks the rock *around it*, so the energy is spread evenly."
+    },
+    {
+     "id": "term1",
+     "say": "That's the *drill pattern*.",
+     "term": "DRILL PATTERN",
+     "termSub": "BORRPLAN"
+    }
+   ]
+  },
+  {
+   "title": "Delay sequence",
+   "beats": [
+    {
+     "id": "same",
+     "say": "But if every hole fires at the *same moment*,"
+    },
+    {
+     "id": "lock",
+     "say": "the rock has nowhere to go. It *locks* in place, and the whole ground *shakes*."
+    },
+    {
+     "id": "freeface",
+     "say": "Rock needs open space in front of it, a *free face*, to be thrown towards."
+    },
+    {
+     "id": "seq",
+     "say": "So the holes fire one after another, *milliseconds* apart, starting at the open edge."
+    },
+    {
+     "id": "rows",
+     "say": "Each row breaks loose and makes room for the *next*."
+    },
+    {
+     "id": "term2",
+     "say": "That's the *delay sequence*.",
+     "term": "DELAY SEQUENCE",
+     "termSub": "TÄNDPLAN"
+    }
+   ]
+  },
+  {
+   "title": "Presplitting",
+   "beats": [
+    {
+     "id": "walls",
+     "say": "But the walls that *stay* are a problem."
+    },
+    {
+     "id": "shatter",
+     "say": "The blast doesn't stop at your line. It *shatters* the rock behind it."
+    },
+    {
+     "id": "overbreak",
+     "say": "That's *overbreak*: weaker walls, and more concrete to fill the gap."
+    },
+    {
+     "id": "close",
+     "say": "So along the edge, you drill holes *close together* with very light charges, and fire them first."
+    },
+    {
+     "id": "line",
+     "say": "They crack one clean *line*, and the main blast stops right there."
+    },
+    {
+     "id": "term3",
+     "say": "That's *presplitting*.",
+     "term": "PRESPLITTING",
+     "termSub": "KONTURSPRÄNGNING"
+    }
+   ]
+  },
+  {
+   "title": "As-built survey",
+   "beats": [
+    {
+     "id": "haul",
+     "say": "Then loaders haul the broken rock *away*."
+    },
+    {
+     "id": "eye",
+     "say": "But is the floor really where the drawings say? You *can't tell* by eye."
+    },
+    {
+     "id": "scan",
+     "say": "So you *scan* the whole pit with a laser, millions of points,"
+    },
+    {
+     "id": "compare",
+     "say": "and compare it to the 3D *model*. Rock that sticks up turns red, and gets removed."
+    },
+    {
+     "id": "term4",
+     "say": "That's the *as-built survey*.",
+     "term": "AS-BUILT SURVEY",
+     "termSub": "INMÄTNING"
+    }
+   ]
+  },
+  {
+   "title": "Outro",
+   "beats": [
+    {
+     "id": "outro1",
+     "say": "Now you have a clean hole in the mountain."
+    },
+    {
+     "id": "outro2",
+     "say": "But blasted rock is never *completely* still."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "title": "How you stop a rock wall from falling apart",
+ "shortTitle": "02 Rock support",
+ "hook": "Your pit is blasted and clean. But blasted rock never stays still on its own.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "leadIn": 0.6,
+ "gap": 0.22,
+ "chapterGap": 0.55,
+ "tail": 3.4,
+ "series": {
+  "label": "NSV · PRODUCTION METHOD",
+  "index": 2,
+  "total": 7
+ },
+ "next": {
+  "title": "03 · FOUNDATION PREP"
+ },
+ "chapters": [
+  {
+   "title": "Scaling",
+   "beats": [
+    {
+     "id": "intro",
+     "say": "Your pit is blasted, scanned, and *clean*. It looks finished."
+    },
+    {
+     "id": "loose",
+     "say": "But the blast has left *loose blocks* hanging in the walls."
+    },
+    {
+     "id": "drop",
+     "say": "One day, one of them lets go, and *drops* right where people work."
+    },
+    {
+     "id": "hammer",
+     "say": "So first, a machine with a heavy hammer *knocks down* everything that's loose."
+    },
+    {
+     "id": "purpose",
+     "say": "Better it falls now, *on purpose*, than later on someone's head."
+    },
+    {
+     "id": "term1",
+     "say": "That's *scaling*.",
+     "term": "SCALING",
+     "termSub": "SKROTNING"
+    }
+   ]
+  },
+  {
+   "title": "Rock bolts",
+   "beats": [
+    {
+     "id": "cracks",
+     "say": "But the rock is full of *cracks*, running through it in different directions."
+    },
+    {
+     "id": "wedge",
+     "say": "Where two cracks cross, they cut out a *wedge*."
+    },
+    {
+     "id": "slide",
+     "say": "Nothing holds it but friction, and slowly, it starts to *slide* out."
+    },
+    {
+     "id": "drill",
+     "say": "So you drill through the wedge, deep into the *solid* rock behind it,"
+    },
+    {
+     "id": "bar",
+     "say": "push in a steel bar, fill the hole with grout, and tighten a *plate* on the face."
+    },
+    {
+     "id": "pinned",
+     "say": "Now the wedge is *pinned* to the mountain."
+    },
+    {
+     "id": "term2",
+     "say": "That's a *rock bolt*.",
+     "term": "ROCK BOLT",
+     "termSub": "BERGBULT"
+    }
+   ]
+  },
+  {
+   "title": "Shotcrete",
+   "beats": [
+    {
+     "id": "between",
+     "say": "But between the bolts, small stones can still *work loose*."
+    },
+    {
+     "id": "frost",
+     "say": "Water seeps into the cracks, *freezes*, expands, and pries them out, winter after winter."
+    },
+    {
+     "id": "spray",
+     "say": "So you *spray* concrete onto the wall at high speed, with steel fibres mixed in."
+    },
+    {
+     "id": "shell",
+     "say": "It fills every crack and locks every stone into one solid *shell*."
+    },
+    {
+     "id": "term3",
+     "say": "That's *shotcrete*.",
+     "term": "SHOTCRETE",
+     "termSub": "SPRUTBETONG"
+    }
+   ]
+  },
+  {
+   "title": "Drainage",
+   "beats": [
+    {
+     "id": "water",
+     "say": "But the rock keeps carrying *water*."
+    },
+    {
+     "id": "trapped",
+     "say": "Trapped behind the shell, it builds up *pressure*,"
+    },
+    {
+     "id": "peel",
+     "say": "until the shotcrete *cracks* and peels off the wall."
+    },
+    {
+     "id": "drains",
+     "say": "So you drill drain holes through the shell, and give the water a way *out*."
+    },
+    {
+     "id": "drop2",
+     "say": "The pressure drops, and the shell *stays put*."
+    },
+    {
+     "id": "term4",
+     "say": "That's *drainage*.",
+     "term": "DRAINAGE",
+     "termSub": "DRÄNERING"
+    }
+   ]
+  },
+  {
+   "title": "Outro",
+   "beats": [
+    {
+     "id": "outro1",
+     "say": "Now the walls around your pit will hold, for *decades*."
+    },
+    {
+     "id": "outro2",
+     "say": "Time to get the *floor* ready for a foundation."
+    }
+   ]
+  }
+ ]
+}
