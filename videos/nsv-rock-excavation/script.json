@@ -1,0 +1,205 @@
+{
+  "title": "How you blast a building site out of solid rock",
+  "hook": "LKAB's new sorting plant in Gällivare stands on solid rock. Here's how you carve that rock to fit a 3D model.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.0,
+  "chapters": [
+    {
+      "title": "Uncover the rock",
+      "beats": [
+        {
+          "id": "hook",
+          "say": "How do you carve a building site out of *solid rock*?"
+        },
+        {
+          "id": "site",
+          "say": "In Gällivare, LKAB is building a huge new *sorting plant* for iron ore."
+        },
+        {
+          "id": "needs",
+          "say": "Its heavy foundations have to stand on *bedrock*, but the rock hides under metres of soil."
+        },
+        {
+          "id": "guess",
+          "say": "A few *boreholes* tell you roughly where it is. Between them, you're guessing."
+        },
+        {
+          "id": "strip",
+          "say": "So excavators strip the soil away, layer by layer,"
+        },
+        {
+          "id": "reveal",
+          "say": "and the real rock turns out *lumpier* than anyone drew it."
+        },
+        {
+          "id": "term1",
+          "say": "That's *exposing the rock*.",
+          "term": "EXPOSING THE ROCK"
+        }
+      ]
+    },
+    {
+      "title": "Scan and model",
+      "beats": [
+        {
+          "id": "waste",
+          "say": "Now, blast too little and rock sticks up. Blast too much, and you pay to fill it back in."
+        },
+        {
+          "id": "scan",
+          "say": "So a drone and a laser *scanner* sweep the whole surface,"
+        },
+        {
+          "id": "dots",
+          "say": "measuring it as millions of points. That's a *point cloud*.",
+          "term": "POINT CLOUD"
+        },
+        {
+          "id": "model",
+          "say": "Those points become the real rock surface inside the *3D model*,"
+        },
+        {
+          "id": "line",
+          "say": "right next to the planned cut: the exact shape the rock must have when you're done."
+        },
+        {
+          "id": "term2",
+          "say": "That's the *design rock line*.",
+          "term": "DESIGN ROCK LINE"
+        },
+        {
+          "id": "volume",
+          "say": "Everything between the two surfaces has to *go*."
+        }
+      ]
+    },
+    {
+      "title": "Check and reinforce",
+      "beats": [
+        {
+          "id": "cracks",
+          "say": "But fresh rock is full of *cracks*."
+        },
+        {
+          "id": "fall",
+          "say": "A loose block can break off and land right on a *machine*."
+        },
+        {
+          "id": "scale",
+          "say": "So first you pry and knock down every loose piece. That's called *scaling*."
+        },
+        {
+          "id": "inspect",
+          "say": "A geologist checks the face, and marks the *weak zones*."
+        },
+        {
+          "id": "bolt",
+          "say": "There, you drill in long steel bars that pin the rock together, and spray it with concrete."
+        },
+        {
+          "id": "term3",
+          "say": "That's *rock bolting* and *shotcrete*.",
+          "term": "ROCK BOLTS + SHOTCRETE"
+        }
+      ]
+    },
+    {
+      "title": "Drill and blast",
+      "beats": [
+        {
+          "id": "naive",
+          "say": "Now you need to break the rock. One *giant charge*, right?"
+        },
+        {
+          "id": "boom",
+          "say": "That throws rock across the site and *cracks* the rock you wanted to keep."
+        },
+        {
+          "id": "plan",
+          "say": "Instead, the *drill plan* comes straight out of the 3D model."
+        },
+        {
+          "id": "rig",
+          "say": "A *drill rig* positions itself by satellite and drills every hole exactly where the model says."
+        },
+        {
+          "id": "contour",
+          "say": "Along the final wall, the holes sit close together, with *light charges*."
+        },
+        {
+          "id": "mats",
+          "say": "Heavy mats cover the blast, to keep *flying rock* down."
+        },
+        {
+          "id": "ripple",
+          "say": "Then the charges fire *milliseconds apart*, row after row."
+        },
+        {
+          "id": "term4",
+          "say": "That's *contour blasting*.",
+          "term": "CONTOUR BLASTING"
+        }
+      ]
+    },
+    {
+      "title": "Load and haul",
+      "beats": [
+        {
+          "id": "pile",
+          "say": "Broken rock takes up more space than solid rock. The pile *swells*."
+        },
+        {
+          "id": "load",
+          "say": "Excavators scoop it onto *dump trucks*, load after load,"
+        },
+        {
+          "id": "haul",
+          "say": "and the trucks haul it away, often to be reused as *fill*."
+        }
+      ]
+    },
+    {
+      "title": "Check against the model",
+      "beats": [
+        {
+          "id": "rescan",
+          "say": "Then you scan the finished surface *again*."
+        },
+        {
+          "id": "compare",
+          "say": "The model paints every spot: *green* where it matches, red where rock still sticks up."
+        },
+        {
+          "id": "fix",
+          "say": "The red spots get drilled and blasted again, until it's *all green*."
+        },
+        {
+          "id": "term5",
+          "say": "That's the *as-built check*.",
+          "term": "AS-BUILT CHECK"
+        },
+        {
+          "id": "final",
+          "say": "And the rock cut now lines up with its *3D model*."
+        }
+      ]
+    },
+    {
+      "title": "Why it matters",
+      "beats": [
+        {
+          "id": "outro1",
+          "say": "So next time you pass a neat, steep rock wall on a building site,"
+        },
+        {
+          "id": "outro2",
+          "say": "it wasn't just blasted. It was *measured, modelled*, and blasted to fit a drawing."
+        }
+      ]
+    }
+  ]
+}
