@@ -24,7 +24,9 @@ Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Re
    (subject cropped or hidden behind captions/close-up, something floating, an object that never resets), re-check, then show the user.
 7. **Render.** `node tools/render.mjs <slug> --aspect 9x16` (and `--aspect 16x9` for YouTube) -> `out/<slug>/<slug>_<aspect>.mp4`.
    Run it in the background; ~2.5 fps on a CPU-only cloud box (≈30 min for 2:20), far faster on a machine with a GPU.
-8. **Publish kit.** `node tools/meta.mjs <slug>` -> `chapters.txt` (YouTube description with chapters) and `mindmap.svg`. Hand over MP4s + these.
+8. **HTML version.** `node tools/bundle.mjs <slug>` -> `out/<slug>/web/` (standalone player: three.js + font from CDN, everything else beside
+   `index.html`). Publish that folder as a private Artifact (index.html as the page, the other files via `files`) so the user can watch it in a browser.
+9. **Publish kit.** `node tools/meta.mjs <slug>` -> `chapters.txt` (YouTube description with chapters) and `mindmap.svg`. Hand over MP4s + these.
 
 Use `node tools/serve.mjs` and `http://localhost:8080/engine/player.html?v=<slug>` for live preview with audio (space = play, arrows = ±2s, aspect switch).
 

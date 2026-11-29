@@ -19,13 +19,14 @@ node tools/render.mjs dam-engineering --stills 5,20,60      # review frames
 node tools/render.mjs dam-engineering --aspect 9x16         # → out/dam-engineering/dam-engineering_9x16.mp4
 node tools/render.mjs dam-engineering --aspect 16x9         # YouTube version
 node tools/meta.mjs dam-engineering                         # YouTube chapters + mind map
+node tools/bundle.mjs dam-engineering                       # standalone HTML player → out/dam-engineering/web/
 ```
 
 ## Layout
 | Path | What |
 |---|---|
 | `engine/` | player page, runtime (timeline, captions, term cards, 2D close-ups, camera), `kit.js` scene helpers |
-| `tools/` | `tts.py` (Kokoro), `render.mjs` (Playwright → ffmpeg), `serve.mjs`, `meta.mjs` |
+| `tools/` | `tts.py` (Kokoro), `render.mjs` (Playwright → ffmpeg), `serve.mjs`, `meta.mjs`, `bundle.mjs` |
 | `videos/<slug>/` | `script.json` (narration, beats, terms) + `scene.js` (3D animation) — one folder per video |
 | `out/<slug>/` | generated audio, timings, stills, MP4s (git-ignored) |
 

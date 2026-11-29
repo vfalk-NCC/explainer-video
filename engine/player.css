@@ -10,7 +10,8 @@ body.render #viewport { inset: 0; display: block; }
 body.render #controls { display: none; }
 
 /* --u is 1% of the stage's short side, so everything scales with the format */
-#stage { position: relative; overflow: hidden; transform-origin: center center; --u: 10.8px; }
+#stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: hidden; transform-origin: center center; --u: 10.8px; }
+body.render #stage { left: 0; top: 0; transform: none; }
 #sky, #gl, #leaders, #labels, #flash { position: absolute; inset: 0; width: 100%; height: 100%; }
 #leaders { pointer-events: none; overflow: visible; }
 

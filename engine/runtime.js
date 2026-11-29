@@ -5,9 +5,11 @@ import * as THREE from 'three';
 import { createKit } from './kit.js';
 
 const qs = new URLSearchParams(location.search);
-const slug = qs.get('v') || 'dam-engineering';
+const slug = qs.get('v') || window.EXPLAINER?.slug || 'dam-engineering';
+// file locations: dev server layout by default, overridable by a standalone bundle (tools/bundle.mjs)
+const PATHS = window.EXPLAINER?.paths ?? { script: `/videos/${slug}/script.json`, timings: `/out/${slug}/timings.json`, scene: `/videos/${slug}/scene.js`, audio: `/out/${slug}/narration.wav` };
 const RENDER = qs.has('render');
-const aspect = qs.get('aspect') || '9x16';
+const aspect = qs.get('aspect') || location.hash.slice(1) || '9x16';
 const FORMATS = { '9x16': [1080, 1920, 'portrait'], '16x9': [1920, 1080, 'landscape'], '1x1': [1080, 1080, 'square'] };
 const [W, H, ORIENT] = FORMATS[aspect] || FORMATS['9x16'];
 
@@ -23,16 +25,16 @@ function fitPreview() {
   if (RENDER) return;
   const vp = $('#viewport').getBoundingClientRect();
   const s = Math.min(vp.width / W, vp.height / H) * 0.98;
-  stage.style.transform = `scale(${s})`;
+  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
 }
 addEventListener('resize', fitPreview);
 fitPreview();
 
 // ---------------------------------------------------------------- data
-const script = await (await fetch(`/videos/${slug}/script.json`)).json();
+const script = await (await fetch(PATHS.script)).json();
 let timings;
 try {
-  const r = await fetch(`/out/${slug}/timings.json`, { cache: 'no-store' });
+  const r = await fetch(PATHS.timings, { cache: 'no-store' });
   if (!r.ok) throw 0;
   timings = await r.json();
 } catch {
@@ -88,7 +90,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 500);
 const kit = createKit(THREE, { scene, renderer, camera, W, H, orient: ORIENT });
 
-const mod = await import(`/videos/${slug}/scene.js`);
+const mod = await import(new URL(PATHS.scene, location.href).href);
 const sceneApi = await mod.default({ THREE, kit, scene, camera, renderer, T, script, orient: ORIENT, W, H });
 
 // framing: scenes are authored for 16:9; taller formats pull the camera back
@@ -254,10 +256,13 @@ window.__ready = true;
 
 // ---------------------------------------------------------------- preview player
 if (!RENDER) {
-  const audio = new Audio(`/out/${slug}/narration.wav`);
+  const audio = new Audio(PATHS.audio);
   const scrub = $('#scrub'), clock = $('#clock'), playBtn = $('#play'), beatEl = $('#beat');
   $('#aspect').value = aspect;
-  $('#aspect').onchange = (e) => { qs.set('aspect', e.target.value); qs.set('t', tNow.toFixed(2)); location.search = qs; };
+  $('#aspect').onchange = (e) => {
+    if (window.EXPLAINER) { location.hash = e.target.value; location.reload(); return; } // standalone bundle: query strings don't survive
+    qs.set('aspect', e.target.value); qs.set('t', tNow.toFixed(2)); location.search = qs;
+  };
   let tNow = +(qs.get('t') || 0), playing = false, t0 = 0, wall0 = 0;
   const show = () => {
     frame(tNow);
@@ -268,12 +273,12 @@ if (!RENDER) {
   const tick = () => {
     if (!playing) return;
     tNow = audio.readyState >= 2 && !audio.paused ? audio.currentTime : t0 + (performance.now() - wall0) / 1000;
-    if (tNow >= DURATION) { playing = false; tNow = DURATION; playBtn.textContent = '▶'; }
+    if (tNow >= DURATION) { playing = false; tNow = DURATION; playBtn.textContent = '\u25B6'; }
     show();
     requestAnimationFrame(tick);
   };
   const toggle = () => {
-    playing = !playing; playBtn.textContent = playing ? '❚❚' : '▶';
+    playing = !playing; playBtn.textContent = playing ? '\u275A\u275A' : '\u25B6';
     if (playing) { audio.currentTime = tNow; audio.play().catch(() => {}); t0 = tNow; wall0 = performance.now(); tick(); }
     else audio.pause();
   };
