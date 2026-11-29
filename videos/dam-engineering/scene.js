@@ -315,7 +315,7 @@ export default function build({ THREE, kit, scene, T }) {
           const y = lipY + 0.2 + v0 * Math.sin(th) * a - 0.5 * g * a * a;
           if (y < 0.1) continue;
           const spread = Math.max(0, a - 0.45);
-          const zz = z * (1 + spread * 1.4) + (rand(i, 8) - 0.5) * spread * 1.6;
+          const zz = clamp(z * (1 + spread * 1.4) + (rand(i, 8) - 0.5) * spread * 1.6, Z0 + 0.4, Z1 - 0.6); // stay inside the diorama
           const yy = y + (rand(i, 9) - 0.5) * spread * 1.1;
           if (spread > 0.15 && rand(i, 11) < 0.6) spray.push(x + (rand(i, 10) - .5) * spread, yy, zz, jet * (0.9 + spread * 1.8));
           else flow.push(x, yy, zz, jet * (1.1 - spread * 0.5));
@@ -329,7 +329,7 @@ export default function build({ THREE, kit, scene, T }) {
         const sp = 1.2 + rand(i, 14) * 2.0;
         const x = splashX + Math.cos(ang) * sp * a * (useBucket ? 1.2 : 0.8);
         const y = splashY + Math.sin(ang) * sp * a * 1.4 - 2.5 * a * a;
-        const z = (rand(i, 15) - 0.5) * (useBucket ? 4.5 : 3.0);
+        const z = clamp((rand(i, 15) - 0.5) * (useBucket ? 4.5 : 3.0), Z0 + 0.4, Z1 - 0.6);
         if (y < splashY - 0.15) continue; // never fall through the ground
         spray.push(x, y, z, (1 - a / life) * (useBucket ? 1.4 : 1.1) * (0.6 + rand(i, 16)));
       }

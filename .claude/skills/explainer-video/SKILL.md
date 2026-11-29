@@ -21,7 +21,8 @@ Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Re
 5. **Scene.** Write `videos/<slug>/scene.js` with the kit (API below). Animate relative to beats: `T.start('id')`, `T.end('id')`, `T.dur('id')`.
 6. **Review stills -> STOP for approval.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 9x16`, one still per beat that matters, then tile them:
    `ffmpeg -pattern_type glob -i 'out/<slug>/still_9x16_*.png' -vf "scale=360:-1,tile=8x2" -frames:v 1 sheet.png`. Look at the sheet yourself, fix what's wrong
-   (subject cropped or hidden behind captions/close-up, something floating, an object that never resets), re-check, then show the user.
+   (subject cropped or hidden behind captions/close-up, something floating, an object that never resets, particles
+   falling through the ground or drifting outside the diorama's cut face - clamp particle positions to the model's bounds), re-check, then show the user.
 7. **Render.** `node tools/render.mjs <slug> --aspect 9x16` (and `--aspect 16x9` for YouTube) -> `out/<slug>/<slug>_<aspect>.mp4`.
    Run it in the background; ~2.5 fps on a CPU-only cloud box (≈30 min for 2:20), far faster on a machine with a GPU.
 8. **HTML version.** `node tools/bundle.mjs <slug>` -> `out/<slug>/web/` (standalone player: three.js + font from CDN, everything else beside
