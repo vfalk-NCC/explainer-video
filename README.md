@@ -1,0 +1,33 @@
+# explainer-video
+
+Automated 3D explainer videos: topic → mind map → script → free AI voice → three.js scenes with 2D close-ups → MP4 for Reels / Shorts / TikTok / YouTube.
+
+Built as a Claude Code skill: open this repo in Claude Code and say e.g. *"Make an explainer video about how a tunnel boring machine works"*.
+The skill (`.claude/skills/explainer-video/SKILL.md`) runs the whole pipeline with two approval stops (mind map, review stills).
+
+## Setup (once)
+```bash
+./setup.sh          # npm deps, Kokoro TTS (free, local), voice model, Playwright
+```
+Needs Node 18+, Python 3.10+, ffmpeg.
+
+## Manual pipeline
+```bash
+.venv/bin/python tools/tts.py videos/dam-engineering        # voice + timings
+node tools/serve.mjs                                        # preview: http://localhost:8080/engine/player.html?v=dam-engineering
+node tools/render.mjs dam-engineering --stills 5,20,60      # review frames
+node tools/render.mjs dam-engineering --aspect 9x16         # → out/dam-engineering/dam-engineering_9x16.mp4
+node tools/render.mjs dam-engineering --aspect 16x9         # YouTube version
+node tools/meta.mjs dam-engineering                         # YouTube chapters + mind map
+```
+
+## Layout
+| Path | What |
+|---|---|
+| `engine/` | player page, runtime (timeline, captions, term cards, 2D close-ups, camera), `kit.js` scene helpers |
+| `tools/` | `tts.py` (Kokoro), `render.mjs` (Playwright → ffmpeg), `serve.mjs`, `meta.mjs` |
+| `videos/<slug>/` | `script.json` (narration, beats, terms) + `scene.js` (3D animation) — one folder per video |
+| `out/<slug>/` | generated audio, timings, stills, MP4s (git-ignored) |
+
+## Licences
+Kokoro-82M: Apache-2.0. three.js: MIT. Inter font: OFL. Videos you render are yours.

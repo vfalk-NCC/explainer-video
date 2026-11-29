@@ -1,0 +1,288 @@
+// Explainer runtime: loads a video (script + timings + scene), renders it deterministically at any time t.
+// Preview:  http://localhost:8080/engine/player.html?v=<slug>
+// Render:   tools/render.mjs drives window.__seek(t) frame by frame.
+import * as THREE from 'three';
+import { createKit } from './kit.js';
+
+const qs = new URLSearchParams(location.search);
+const slug = qs.get('v') || 'dam-engineering';
+const RENDER = qs.has('render');
+const aspect = qs.get('aspect') || '9x16';
+const FORMATS = { '9x16': [1080, 1920, 'portrait'], '16x9': [1920, 1080, 'landscape'], '1x1': [1080, 1080, 'square'] };
+const [W, H, ORIENT] = FORMATS[aspect] || FORMATS['9x16'];
+
+const $ = (s) => document.querySelector(s);
+const stage = $('#stage');
+document.body.classList.toggle('render', RENDER);
+stage.classList.add(ORIENT);
+stage.style.width = W + 'px';
+stage.style.height = H + 'px';
+stage.style.setProperty('--u', (Math.min(W, H) / 100) + 'px');
+
+function fitPreview() {
+  if (RENDER) return;
+  const vp = $('#viewport').getBoundingClientRect();
+  const s = Math.min(vp.width / W, vp.height / H) * 0.98;
+  stage.style.transform = `scale(${s})`;
+}
+addEventListener('resize', fitPreview);
+fitPreview();
+
+// ---------------------------------------------------------------- data
+const script = await (await fetch(`/videos/${slug}/script.json`)).json();
+let timings;
+try {
+  const r = await fetch(`/out/${slug}/timings.json`, { cache: 'no-store' });
+  if (!r.ok) throw 0;
+  timings = await r.json();
+} catch {
+  timings = estimateTimings(script); // lets you preview before running TTS
+  console.warn('timings.json missing - using estimated timings. Run the TTS step.');
+}
+
+function estimateTimings(s) {
+  let t = s.leadIn ?? 0.4; const beats = [], chapters = [];
+  s.chapters.forEach((ch, ci) => {
+    const cs = t;
+    ch.beats.forEach((b, bi) => {
+      const d = b.say.split(/\s+/).length / 2.6 + 0.3;
+      beats.push({ id: b.id, chapter: ci, start: t, end: t + d, say: b.say });
+      t += d + (bi === ch.beats.length - 1 ? (s.chapterGap ?? .5) : (s.gap ?? .25));
+    });
+    chapters.push({ title: ch.title, start: cs, end: t });
+  });
+  return { beats, chapters, duration: t + (s.tail ?? 1.5) };
+}
+
+// merge script fields (term, etc.) into timing beats
+const scriptBeats = Object.fromEntries(script.chapters.flatMap(c => c.beats).map(b => [b.id, b]));
+const beats = timings.beats.map((b, i) => ({ ...scriptBeats[b.id], ...b, index: i }));
+const byId = Object.fromEntries(beats.map(b => [b.id, b]));
+const DURATION = timings.duration;
+
+// Timeline helper handed to scenes: everything is expressed relative to beat boundaries.
+const T = {
+  duration: DURATION,
+  beats,
+  start: (id) => need(id).start,
+  end: (id) => need(id).end,
+  dur: (id) => need(id).end - need(id).start,
+  next: (id) => (beats[need(id).index + 1] || { start: DURATION }).start,
+  at: (id, f = 0) => { const b = need(id); return b.start + (b.end - b.start) * f; },
+  current: (t) => beats.findLast(b => b.start <= t) || beats[0],
+};
+function need(id) { if (!byId[id]) throw new Error(`Unknown beat id "${id}"`); return byId[id]; }
+
+// ---------------------------------------------------------------- three
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 500);
+const kit = createKit(THREE, { scene, renderer, camera, W, H, orient: ORIENT });
+
+const mod = await import(`/videos/${slug}/scene.js`);
+const sceneApi = await mod.default({ THREE, kit, scene, camera, renderer, T, script, orient: ORIENT, W, H });
+
+// framing: scenes are authored for 16:9; taller formats pull the camera back
+const ORIENT_K = { landscape: 1.15, square: 1.3, portrait: 1.5 };
+// tall formats: put the subject in the upper-middle, leaving the lower third for captions
+const VIEW_SHIFT = { landscape: 0, square: 0.04, portrait: 0.09 };
+
+// ---------------------------------------------------------------- overlays
+const captionEl = $('#caption'), termEl = $('#term'), detailEl = $('#detail'), labelsEl = $('#labels');
+const leaders = $('#leaders'), flashEl = $('#flash'), skyEl = $('#sky');
+leaders.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+const captionChunks = buildCaptionChunks();
+function buildCaptionChunks() {
+  const out = [];
+  beats.forEach((b, i) => {
+    if (b.term || b.caption === false) return;
+    const words = []; let em = false;
+    for (const raw of b.say.split(/\s+/)) {
+      let w = raw, open = w.startsWith('*'), close = w.replace(/[.,!?;:]+$/, '').endsWith('*');
+      if (open) em = true;
+      words.push({ text: w.replace(/\*/g, ''), em });
+      if (close) em = false;
+    }
+    const groups = []; let cur = [];
+    const maxW = ORIENT === 'landscape' ? 6 : 4, maxC = ORIENT === 'landscape' ? 34 : 22;
+    words.forEach((w, k) => {
+      cur.push(w);
+      const chars = cur.reduce((s, x) => s + x.text.length + 1, 0);
+      const punct = /[.,!?;:]$/.test(w.text);
+      if (k === words.length - 1 || cur.length >= maxW || chars >= maxC || (punct && cur.length >= 2)) { groups.push(cur); cur = []; }
+    });
+    const weight = (g) => g.reduce((s, x) => s + x.text.length + 1, 0) + 4;
+    const total = groups.reduce((s, g) => s + weight(g), 0);
+    let t = b.start;
+    const nextStart = (beats[i + 1] || { start: DURATION }).start;
+    groups.forEach((g, k) => {
+      const d = (b.end - b.start) * weight(g) / total;
+      out.push({ start: t, end: k === groups.length - 1 ? Math.min(b.end + 0.35, nextStart) : t + d, words: g, key: `${b.id}:${k}` });
+      t += d;
+    });
+  });
+  return out;
+}
+
+let lastCaptionKey = null;
+function drawCaption(t) {
+  const c = captionChunks.find(c => t >= c.start && t < c.end);
+  if (!c) { if (lastCaptionKey) { captionEl.innerHTML = ''; lastCaptionKey = null; } return; }
+  if (c.key !== lastCaptionKey) {
+    captionEl.innerHTML = c.words.map(w => `<span class="w${w.em ? ' em' : ''}">${w.text}</span>`).join(' ');
+    lastCaptionKey = c.key;
+  }
+  const a = kit.clamp((t - c.start) / 0.14, 0, 1);
+  const s = 0.82 + 0.18 * kit.ease.outBack(a);
+  captionEl.style.transform = `scale(${s})`;
+  captionEl.style.opacity = Math.min(1, a * 1.6);
+}
+
+const termBeats = beats.filter(b => b.term).map(b => {
+  const plain = b.say.replace(/\*/g, '');
+  const idx = plain.toLowerCase().indexOf(b.term.toLowerCase());
+  const kicker = b.kicker ?? (idx > 0 ? plain.slice(0, idx).trim().toUpperCase() : '');
+  const next = beats[b.index + 1];
+  return { ...b, kicker, tIn: b.start - 0.05, tOut: Math.max(b.end + 0.9, next ? Math.min(next.start + 0.4, b.end + 2.5) : b.end + 2) };
+});
+let lastTerm = null;
+function drawTerm(t) {
+  const tb = termBeats.find(b => t >= b.tIn && t < b.tOut);
+  if (!tb) { termEl.style.opacity = 0; return; }
+  if (tb.id !== lastTerm) {
+    termEl.querySelector('.term-kicker').textContent = tb.kicker;
+    termEl.querySelector('.term-word').textContent = tb.term;
+    lastTerm = tb.id;
+  }
+  const a = kit.clamp((t - tb.tIn) / 0.35, 0, 1), o = kit.clamp((tb.tOut - t) / 0.3, 0, 1);
+  termEl.style.opacity = Math.min(a * 2, o);
+  termEl.style.transform = `scale(${0.6 + 0.4 * kit.ease.outBack(a)}) translateY(${(1 - o) * -20}px)`;
+}
+
+let lastDetail = null;
+const v3 = new THREE.Vector3();
+function project(p) {
+  v3.set(p[0], p[1], p[2]).project(camera);
+  return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H, v3.z < 1];
+}
+function drawDetail(d) {
+  leaders.innerHTML = '';
+  if (!d || d.p <= 0.001) { detailEl.style.opacity = 0; return; }
+  if (d.svg !== lastDetail) { detailEl.querySelector('.detail-inner').innerHTML = d.svg; lastDetail = d.svg; }
+  detailEl.querySelector('.detail-tag').textContent = d.tag ?? 'CLOSE-UP';
+  const p = kit.ease.out(kit.clamp(d.p, 0, 1));
+  detailEl.style.opacity = p;
+  detailEl.style.transform = `scale(${0.85 + 0.15 * p})`;
+  if (d.anchor) {
+    const [ax, ay, vis] = project(d.anchor);
+    const r = detailEl.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = W / sr.width;
+    const box = { x: (r.left - sr.left) * k, y: (r.top - sr.top) * k, w: r.width * k, h: r.height * k };
+    const cx = kit.clamp(ax, box.x + 30, box.x + box.w - 30), cy = ay > box.y + box.h ? box.y + box.h : (ay < box.y ? box.y : kit.clamp(ay, box.y, box.y + box.h));
+    if (vis) {
+      const u = Math.min(W, H) / 100;
+      leaders.innerHTML = `<g opacity="${p}" fill="none" stroke="#fff" stroke-width="${u * 0.45}">
+        <line x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}" stroke-dasharray="${u} ${u * 0.8}"/>
+        <circle cx="${ax}" cy="${ay}" r="${u * 3.2 * (0.6 + 0.4 * p)}"/>
+        <circle cx="${ax}" cy="${ay}" r="${u * 0.7}" fill="#fff"/></g>`;
+    }
+  }
+}
+
+function drawLabels(list = []) {
+  while (labelsEl.children.length < list.length) labelsEl.appendChild(Object.assign(document.createElement('div'), { className: 'label' }));
+  [...labelsEl.children].forEach((el, i) => {
+    const l = list[i];
+    if (!l || l.p <= 0) { el.style.opacity = 0; return; }
+    const [x, y] = project(l.pos);
+    if (el.textContent !== l.text) el.textContent = l.text;
+    el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.opacity = l.p;
+    if (l.color) el.style.background = l.color;
+  });
+}
+
+let lastSky = '';
+function drawSky(sky) {
+  const s = sky ? `linear-gradient(180deg, ${sky[0]} 0%, ${sky[1]} 100%)` : 'linear-gradient(180deg,#9cc9ec,#e9f1f4)';
+  if (s !== lastSky) { skyEl.style.background = s; lastSky = s; }
+}
+
+// ---------------------------------------------------------------- frame
+const tgt = new THREE.Vector3();
+function frame(t) {
+  const out = sceneApi.update(t) || {};
+  const cam = out.camera;
+  if (cam) {
+    const k = cam.k?.[ORIENT] ?? ORIENT_K[ORIENT];
+    tgt.fromArray(cam.target);
+    camera.position.fromArray(cam.pos).sub(tgt).multiplyScalar(k).add(tgt);
+    if (out.shake) {
+      const s = out.shake;
+      camera.position.x += s * Math.sin(t * 53.1) * 0.12; camera.position.y += s * Math.sin(t * 61.7 + 1) * 0.12;
+    }
+    camera.fov = cam.fov ?? 38;
+    const vs = VIEW_SHIFT[ORIENT];
+    if (vs) camera.setViewOffset(W, H, 0, H * vs, W, H); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+    camera.lookAt(tgt);
+  }
+  renderer.render(scene, camera);
+  drawSky(out.sky);
+  drawCaption(t);
+  drawTerm(t);
+  drawDetail(out.detail);
+  drawLabels(out.labels);
+  flashEl.style.opacity = out.flash ?? 0;
+}
+
+// ---------------------------------------------------------------- render API
+await document.fonts.load('900 40px Inter');
+await document.fonts.load('800 40px Inter');
+window.__duration = DURATION;
+window.__size = [W, H];
+window.__seek = (t) => { frame(t); return new Promise(r => requestAnimationFrame(() => r(true))); };
+window.__ready = true;
+
+// ---------------------------------------------------------------- preview player
+if (!RENDER) {
+  const audio = new Audio(`/out/${slug}/narration.wav`);
+  const scrub = $('#scrub'), clock = $('#clock'), playBtn = $('#play'), beatEl = $('#beat');
+  $('#aspect').value = aspect;
+  $('#aspect').onchange = (e) => { qs.set('aspect', e.target.value); qs.set('t', tNow.toFixed(2)); location.search = qs; };
+  let tNow = +(qs.get('t') || 0), playing = false, t0 = 0, wall0 = 0;
+  const show = () => {
+    frame(tNow);
+    scrub.value = (tNow / DURATION) * 1000;
+    clock.textContent = tNow.toFixed(1);
+    beatEl.textContent = T.current(tNow).id;
+  };
+  const tick = () => {
+    if (!playing) return;
+    tNow = audio.readyState >= 2 && !audio.paused ? audio.currentTime : t0 + (performance.now() - wall0) / 1000;
+    if (tNow >= DURATION) { playing = false; tNow = DURATION; playBtn.textContent = '▶'; }
+    show();
+    requestAnimationFrame(tick);
+  };
+  const toggle = () => {
+    playing = !playing; playBtn.textContent = playing ? '❚❚' : '▶';
+    if (playing) { audio.currentTime = tNow; audio.play().catch(() => {}); t0 = tNow; wall0 = performance.now(); tick(); }
+    else audio.pause();
+  };
+  playBtn.onclick = toggle;
+  addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { tNow = Math.min(DURATION, tNow + 2); audio.currentTime = tNow; show(); }
+    if (e.code === 'ArrowLeft') { tNow = Math.max(0, tNow - 2); audio.currentTime = tNow; show(); }
+  });
+  scrub.oninput = () => { tNow = scrub.value / 1000 * DURATION; audio.currentTime = tNow; t0 = tNow; wall0 = performance.now(); show(); };
+  show();
+}

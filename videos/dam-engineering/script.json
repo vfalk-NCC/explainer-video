@@ -1,0 +1,75 @@
+{
+  "title": "Why dams are shaped the way they are",
+  "hook": "A straight wall across a river is already a dam. Here's why real dams look nothing like that.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.0,
+  "chapters": [
+    {
+      "title": "The basic shape",
+      "beats": [
+        { "id": "wall", "say": "Build a thick, straight concrete wall across a river, and you've already made a *dam*." },
+        { "id": "uneven", "say": "But water doesn't push on it *evenly*." },
+        { "id": "top", "say": "Near the surface, it barely leans on the concrete." },
+        { "id": "bottom", "say": "Down at the bottom, the weight of the *entire lake* is shoving with enormous force." },
+        { "id": "tip", "say": "And that bottom pressure tips your wall straight over, like a *domino*." },
+        { "id": "slope", "say": "So instead, you slope the back side outward. The base gets *huge* and thick, while the top stays narrow." },
+        { "id": "pins", "say": "Now the dam's own *weight* pins it to the ground, and the lake can't push it over." },
+        { "id": "term1", "say": "That's a *gravity dam*.", "term": "GRAVITY DAM" }
+      ]
+    },
+    {
+      "title": "Seepage and the cutoff wall",
+      "beats": [
+        { "id": "under", "say": "But water doesn't only push from the front. It *sneaks underneath*." },
+        { "id": "seep", "say": "The pressure forces water through the soft *mud* below the concrete," },
+        { "id": "tunnels", "say": "carving hidden *tunnels* until the ground washes out, and the dam collapses." },
+        { "id": "trench", "say": "So you dig a deep trench, straight down through the mud into solid *bedrock*, and fill it with concrete." },
+        { "id": "stop", "say": "Now the water hits stone and *stops dead*." },
+        { "id": "term2", "say": "That's the *cutoff wall*.", "term": "CUTOFF WALL" }
+      ]
+    },
+    {
+      "title": "Floods and the spillway",
+      "beats": [
+        { "id": "storm", "say": "But then a week of heavy *storms* rolls in." },
+        { "id": "rise", "say": "The lake rises higher, and higher, until it pours straight *over the top*," },
+        { "id": "tear", "say": "flooding the valley and ripping the dam apart from the edges." },
+        { "id": "chute", "say": "So you build a smooth concrete *slide* down the face of the dam, with heavy steel *gates* at the top." },
+        { "id": "gates", "say": "When the lake gets too full, you lift the gates and let the extra water escape *safely*." },
+        { "id": "term3", "say": "That's the *spillway*.", "term": "SPILLWAY" }
+      ]
+    },
+    {
+      "title": "Scour",
+      "beats": [
+        { "id": "flood", "say": "Now picture a massive flood, with every gate *wide open*." },
+        { "id": "rocket", "say": "Thousands of tons of water rocket down that slide at *highway speed*." },
+        { "id": "washer", "say": "At the bottom, it hits the riverbed like a giant *pressure washer*, blasting out a crater." },
+        { "id": "eat", "say": "Bit by bit, that crater eats *backward* toward the foot of the dam, until the whole wall slides into the hole." },
+        { "id": "term4", "say": "That's *scour*.", "term": "SCOUR" },
+        { "id": "boulders", "say": "Dumping boulders, or pouring thicker concrete, won't save you. Water this fast *chews through rock*." }
+      ]
+    },
+    {
+      "title": "The flip bucket",
+      "beats": [
+        { "id": "solution", "say": "The real fix is surprisingly *elegant*." },
+        { "id": "curve", "say": "Engineers curve the bottom of the slide *upward*, like a giant ski jump." },
+        { "id": "launch", "say": "The water launches high into the air, and shatters into a cloud of *spray*." },
+        { "id": "air", "say": "Air resistance steals its energy, so it lands *gently*, far away from the dam." },
+        { "id": "term5", "say": "That's the *flip bucket*.", "term": "FLIP BUCKET" }
+      ]
+    },
+    {
+      "title": "Why it matters",
+      "beats": [
+        { "id": "outro1", "say": "So next time you see a dam firing a roaring arc of water into the sky," },
+        { "id": "outro2", "say": "it isn't a show for tourists. It's throwing the river into the air, so it can't *eat the dam's legs* out from under it." }
+      ]
+    }
+  ]
+}

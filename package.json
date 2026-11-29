@@ -1,0 +1,15 @@
+{
+  "name": "explainer-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/serve.mjs",
+    "tts": ".venv/bin/python tools/tts.py",
+    "render": "node tools/render.mjs",
+    "meta": "node tools/meta.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "@fontsource/inter": "5.1.0"
+  }
+}
