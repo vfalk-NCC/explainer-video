@@ -22,7 +22,7 @@
 - Spacers and chairs hold every bar at the right distance → **concrete cover**.
 
 ## 4. Cast-in items  — SEE: column arrives, anchor bolts are in the wrong place, column won't fit; rewind: bolt template fixed to the form, positions measured from grid lines
-- A foundation exists to carry something: a column, a machine, a wall.
+- This foundation carries a precast concrete column with steel column shoes.
 - Anchor bolts, sleeves and plates must be in place before the pour — you can't add them later.
 - A steel template locks the bolts at exact position and height → **cast-in items**.
 
@@ -45,7 +45,8 @@
 ## 8. Stripping + finished foundation  — SEE: form pulled too early → edge breaks off; rewind: wait for strength, strip cleanly; column bolted on top
 - Strip too early and corners crumble; the concrete needs enough strength first.
 - Remove ties and panels carefully, check surfaces and bolt positions → **stripping**.
-- Fill the hole back around it: finished foundation, ready to carry the load.
+- Crane sets the precast column on leveling nuts over the bolts, nuts tightened, gap grouted.
+- Backfill around it: finished foundation.
 
 ## Outro
 - Next time you see a steel column standing on a plain grey block: it only stands straight because five layers went in, in the right order, and someone checked before the pour.
