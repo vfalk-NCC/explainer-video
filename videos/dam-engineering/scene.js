@@ -330,6 +330,7 @@ export default function build({ THREE, kit, scene, T }) {
         const x = splashX + Math.cos(ang) * sp * a * (useBucket ? 1.2 : 0.8);
         const y = splashY + Math.sin(ang) * sp * a * 1.4 - 2.5 * a * a;
         const z = (rand(i, 15) - 0.5) * (useBucket ? 4.5 : 3.0);
+        if (y < splashY - 0.15) continue; // never fall through the ground
         spray.push(x, y, z, (1 - a / life) * (useBucket ? 1.4 : 1.1) * (0.6 + rand(i, 16)));
       }
     }
