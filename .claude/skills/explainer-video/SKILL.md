@@ -8,7 +8,11 @@ description: Produce a short 3D explainer video (HTML/three.js -> MP4 for Reels,
 You turn a topic into a ~2-minute, English-narrated, 3D explainer with 2D close-ups and burned-in captions, rendered to MP4.
 Everything runs locally and free: Kokoro TTS (voice), three.js (3D), SVG (2D close-ups), Playwright + ffmpeg (export).
 
-Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Read both before writing a new video - copy its patterns.
+Two reference implementations (script.json + scene.js each). Read the one that fits before writing a new video - copy its patterns:
+- `videos/dam-engineering/` - **"why is it shaped like this"** topics (physics, forces, failure modes). Profile-extruded cutaway, water particles.
+- `videos/nsv-rock-excavation/` - **"how is it done"** process topics and construction sites (excavation, roads, tunnels, foundations).
+  Height-field terrain on a grid, process steps as sweeping fronts, machines (excavator, dump truck, drill rig, drone), blueprint
+  "model" mode, green/red deviation-against-design colouring.
 
 ## Workflow (follow in order, with the two approval stops)
 
@@ -22,6 +26,10 @@ Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Re
 6. **Review stills -> STOP for approval.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 9x16`, one still per beat that matters, then tile them:
    `ffmpeg -pattern_type glob -i 'out/<slug>/still_9x16_*.png' -vf "scale=360:-1,tile=8x2" -frames:v 1 sheet.png`. Look at the sheet yourself, fix what's wrong
    (subject cropped or hidden behind captions/close-up, something floating, an object that never resets), re-check, then show the user.
+   (The glob sorts 10 before 2 - for time order, list the files with `sort -t_ -k3 -g` and feed ffmpeg a concat list.)
+   Typical first-pass faults: camera too close and too low in 9:16 (most of the frame is the dark cut face) - pull back ~1.3x and raise;
+   close-ups of something high up land at the top edge - raise `target` toward the subject's top; a layer that should be gone still
+   covers the next step (hide it relative to the *current* surface, not the initial one).
 7. **Render.** `node tools/render.mjs <slug> --aspect 9x16` (and `--aspect 16x9` for YouTube) -> `out/<slug>/<slug>_<aspect>.mp4`.
    Run it in the background; ~2.5 fps on a CPU-only cloud box (≈30 min for 2:20), far faster on a machine with a GPU.
 8. **HTML version.** `node tools/bundle.mjs <slug>` -> `out/<slug>/web/` (standalone player: three.js + font from CDN, everything else beside
@@ -42,6 +50,12 @@ Every chapter is one loop of:
 
 The fix from chapter N is the starting state of chapter N+1, which reveals the next force ("But water doesn't only push from the front..."). 4-5 loops, then an
 **outro that re-frames something the viewer has seen in real life** ("Next time you see a dam shooting an arc of water... it isn't a show for tourists.").
+
+**Process topics** (the user gives a sequence of work steps, e.g. "1. strip soil, 2. scan, ... 9. check against the model"): keep their order and
+cover every step, grouping 8-10 steps into 5-6 chapters. The loop becomes *the tempting shortcut -> why it goes wrong (shake, rewind) -> how
+it's really done -> name it*: "One giant charge, right?" -> flyrock, cracks past the line -> drill plan from the model, contour holes, ms delays
+-> CONTOUR BLASTING. Not every step needs a failure - a quick "So you..." step (load and haul) is fine between two loops. End on the finished
+result matching the plan, then the real-life outro. If the user names a real project/client, confirm they may be named before scripting.
 
 Writing rules:
 - English, 2nd person ("you build", "your wall"), present tense. Basic level: no jargon until the moment it gets its name.

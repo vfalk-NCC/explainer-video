@@ -1,6 +1,15 @@
 // Rock excavation at NSV (LKAB's new sorting plant, Gällivare) - a cutaway diorama of the building site.
 // Coordinates: x = across the site (-10..10), y = up, z = toward the viewer (-6..6). The front (z = Z1) and the
 // right side (x = X1) are cut open, so the pit shows its cross-section. The pit is open to the right (truck access).
+//
+// Reference for PROCESS / CONSTRUCTION-SITE videos (the dam video is the reference for "why is it shaped like this").
+// Patterns worth copying:
+//  - static fields precomputed once on a grid (R0 natural rock, DS design cut, S0 soil, ER final error) and combined
+//    per frame into height arrays (RK rock, MU blasted pile, SO soil) -> heightBlock(): top grid + 4 skirt walls,
+//    vertex colours, flatShading for the low-poly look (no normals to recompute).
+//  - every process step = a "front" that sweeps across the grid (xs soil strip, blastZ row firing, xL loading).
+//  - modes as colour blends on the same mesh: blueprint "model" look, red = rock to remove, green/red deviation check.
+//  - machines (excavator dig cycle, truck shuttle, drill rig, drone) placed with place() on the current ground TOP.
 export default function build({ THREE, kit, scene, T }) {
   const { ramp, clamp, lerp, rand, fract } = kit;
   const S = T.start, E = T.end, D = T.dur;
@@ -433,7 +442,7 @@ export default function build({ THREE, kit, scene, T }) {
     let pile = '';
     for (let i = 0; i < 34; i++) {
       const u = rand(i, 81), v = rand(i, 82), x = 600 + u * 340, top = 560 - Math.sin(u * Math.PI) * 300;
-      const y = lerp(560, top, v) ;
+      const y = lerp(560, top, v);
       pile += `<circle cx="${x.toFixed(0)}" cy="${(lerp(560, y, b)).toFixed(0)}" r="${(20 + rand(i, 83) * 16) * b}" fill="#7c7770" stroke="#5a5650" stroke-width="3"/>`;
     }
     return kit.svg(`
@@ -448,7 +457,13 @@ export default function build({ THREE, kit, scene, T }) {
       </g>`);
   };
 
+  // naive blast charge (chapter 4)
+  const chargeG = new THREE.Group();
+  for (let i = 0; i < 7; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.8, 10), M({ color: 0xc8302a, emissive: 0x400a06 })); c.position.set(Math.cos(i) * 0.25 * (i ? 1 : 0), 0.4, Math.sin(i) * 0.25 * (i ? 1 : 0)); chargeG.add(c); }
+  scene.add(chargeG);
+
   // ---------------------------------------------------------------- frame state
+  const mix = (a, b, k) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), clamp(k)).getHexString();
   const RK = new Float32Array(N), SO = new Float32Array(N), MU = new Float32Array(N), TOP = new Float32Array(N), DEV = new Float32Array(N);
   const hexRGB = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
   const C = { rock: hexRGB('#8b8d8f'), rockDark: hexRGB('#5e6064'), fresh: hexRGB('#a3a29c'), model: hexRGB('#c5d3e3'), red: hexRGB('#e0453a'),
@@ -503,9 +518,8 @@ export default function build({ THREE, kit, scene, T }) {
     const matP = ramp(t, S('mats') + 0.1, E('mats'), 'linear');
     const r0 = S('ripple') + 0.3, r1 = S('ripple') + 2.7;
     const blastZ = lerp(6.6, -4.2, ramp(t, r0, r1, 'linear'));
-    const dfn = (D('mats') > 0 ? 1 : 1);
     const satOn = win(t, S('rig') + 0.6, E('contour'), 0.5, 0.5);
-    const detOn = win(t, S('plan'), E('ripple') + 0.3, 0.3, 0.3) * dfn;
+    const detOn = win(t, S('plan'), E('ripple') + 0.3, 0.3, 0.3);
 
     // ---------- chapter 5: load + haul
     const matsOff = ramp(t, S('pile') - 0.2, S('pile') + 1.0);
@@ -574,10 +588,9 @@ export default function build({ THREE, kit, scene, T }) {
     dLineMat.opacity = 0.9 * dOp; designLines.visible = dOp > 0.01;
     dLineMat.depthTest = xray < 0.5;
     dFaceMat.opacity = Math.max(dOp, heat); dFront.visible = dRight.visible = dFaceMat.opacity > 0.01;
-    dFaceMat.transparent = true;
 
     // cracks from the naive blast
-    cracks.forEach((m, i) => { const p = clamp(naiveB * 1.4 - i * 0.12); m.visible = p > 0.01; m.scale.setScalar(1); m.geometry.setDrawRange(0, Math.floor(m.geometry.index.count * p / 3) * 3); });
+    cracks.forEach((m, i) => { const p = clamp(naiveB * 1.4 - i * 0.12); m.visible = p > 0.01; m.geometry.setDrawRange(0, Math.floor(m.geometry.index.count * p / 3) * 3); });
 
     // trees + ghost plant
     trees.forEach(tr => { tr.visible = model < 0.5; });
@@ -607,7 +620,7 @@ export default function build({ THREE, kit, scene, T }) {
     }
 
     // ---------- trucks (load + haul)
-    trucks.forEach((tk, n) => { tk.visible = false; });
+    trucks.forEach(tk => { tk.visible = false; });
     if (t > l0 - 2 && t < l1 + 2.5) {
       const cyc = 2.6, kNow = Math.floor((t - l0) / cyc);
       for (const k of [kNow - 1, kNow, kNow + 1]) {
@@ -623,7 +636,6 @@ export default function build({ THREE, kit, scene, T }) {
         const tk = trucks[((k % 2) + 2) % 2];
         tk.visible = x < X1 - 0.8;
         place(tk, Math.min(x, X1 - 0.8), slotZ, Math.PI, 0); tk.position.y = FLOOR; tk.setLoad(f);
-        tk.rotation.y = Math.PI;
       }
     }
 
@@ -637,7 +649,7 @@ export default function build({ THREE, kit, scene, T }) {
       const k0 = Math.floor(kf), k1 = Math.min(nHoles - 1, k0 + 1), u = kf - k0;
       const ha = holes[k0], hb = holes[k1];
       rigX = lerp(ha.x, hb.x, ss(u * 1.3)); rigZ = lerp(ha.z, hb.z, ss(u * 1.3)) + 0.85;
-      drill = Math.sin(clamp(u * 1.3 - 0.0) * Math.PI) * 0 + (u > 0.75 ? Math.sin((u - 0.75) / 0.25 * Math.PI) : 0);
+      drill = u > 0.75 ? Math.sin((u - 0.75) / 0.25 * Math.PI) : 0;  // drill down while parked over the hole
       drilledUpTo = kf;
       if (t >= E('contour')) { const lv = ramp(t, E('contour'), S('mats') + 1.0); rigX = lerp(rigX, -8.4, lv); rigZ = lerp(rigZ, 3.0, lv); drilledUpTo = nHoles; }
     } else if (t >= S('mats') + 1.0) drilledUpTo = nHoles;
@@ -663,13 +675,12 @@ export default function build({ THREE, kit, scene, T }) {
     prodDisc.begin(); contDisc.begin(); stubs.begin(); fireFx.begin();
     const pulse = 1 + 0.35 * Math.max(0, Math.sin(t * 8)) * win(t, S('contour'), E('contour'), 0.2, 0.2);
     if (detOn > 0 || (t > S('plan') && t < r1 + 0.6)) holes.forEach((h, n) => {
-      const appear = clamp(planP * 1.25 - (h.c ? 0.25 : 0) - (n / nHoles) * 0.0);
+      const appear = clamp(planP * 1.25 - (h.c ? 0.25 : 0));
       const bz = h.z, fired = fallen && blastZ < bz;
       const y = sample(RK, h.x, h.z) + 0.03;
       if (!fired && t < r0 + 0.1 + (6.6 - bz) / 10.8 * 2.4) {
-        const sc = appear * (1 - matP * 0.0);
         if (n <= drilledUpTo) stubs.push(h.x, y + 0.05, h.z, 1);
-        else if (h.c) contDisc.push(h.x, y, h.z, sc * pulse); else prodDisc.push(h.x, y, h.z, sc);
+        else if (h.c) contDisc.push(h.x, y, h.z, appear * pulse); else prodDisc.push(h.x, y, h.z, appear);
       }
       const tf = r0 + (6.6 - bz) / 10.8 * 2.4, fa = t - tf;
       if (fa > 0 && fa < 0.35) fireFx.push(h.x, y + 0.4 + fa * 2, h.z, (h.c ? 0.7 : 1.3) * Math.sin(fa / 0.35 * Math.PI));
@@ -750,7 +761,7 @@ export default function build({ THREE, kit, scene, T }) {
     bolts.forEach(b => { const p = clamp(boltP * 1.7 - b.zi * 0.3 - b.b * 0.06); b.g.visible = p > 0.01; b.bar.position.y = lerp(1.0, -0.55, p); b.bar.visible = p < 0.999; });
     spray.begin();
     if (shotP > 0 && shotP < 1) for (let i = 0; i < 160; i++) {
-      const zn = ZONES[Math.min(2, Math.floor(shotP * 1.6 + 0.0))], a = fract(t * 2.2 + rand(i, 141));
+      const zn = ZONES[Math.min(2, Math.floor(shotP * 1.6))], a = fract(t * 2.2 + rand(i, 141));
       const nx = zn.x + 0.2, nz = -2.2, ny = sample(TOP, nx, nz) + 1.2;
       const tx = zn.x + (rand(i, 142) - 0.5) * 1.4, tz = zn.z + (rand(i, 143) - 0.5) * 1.0, ty = R0f(tx, tz) + 0.1;
       spray.push(lerp(nx, tx, a), lerp(ny, ty, a) + Math.sin(a * Math.PI) * 0.4, lerp(nz, tz, a), 1);
@@ -759,8 +770,7 @@ export default function build({ THREE, kit, scene, T }) {
     geo.visible = geoOn > 0.01;
     { const w = ramp(t, S('inspect'), S('inspect') + 1.6); place(geo, lerp(-3.6, -1.6, w), lerp(-1.8, -3.0, w), -Math.PI / 2 + 0.3); geo.position.y += Math.abs(Math.sin(t * 9)) * 0.04 * (w < 1 ? 1 : 0); }
 
-    // naive charge bundle
-    // (shown as a red sphere stack in the middle of the site)
+    // naive "one giant charge": a bundle of red sticks in the middle of the site
     chargeG.visible = charge > 0.01; chargeG.scale.setScalar(charge * 2); chargeG.position.set(-0.5, sample(TOP, -0.5, 1.8), 1.8);
 
     // ---------- drone + point cloud
@@ -865,11 +875,6 @@ export default function build({ THREE, kit, scene, T }) {
 
     return { camera: kit.drift(cam, t, 0.22), sky, shake, flash, detail, labels };
   }
-
-  const mix = (a, b, k) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), clamp(k)).getHexString();
-  const chargeG = new THREE.Group();
-  for (let i = 0; i < 7; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.8, 10), M({ color: 0xc8302a, emissive: 0x400a06 })); c.position.set(Math.cos(i) * 0.25 * (i ? 1 : 0), 0.4, Math.sin(i) * 0.25 * (i ? 1 : 0)); chargeG.add(c); }
-  chargeG.scale.setScalar(2.0); scene.add(chargeG);
 
   return { update };
 }

@@ -28,6 +28,8 @@ node tools/bundle.mjs dam-engineering                       # standalone HTML pl
 | `engine/` | player page, runtime (timeline, captions, term cards, 2D close-ups, camera), `kit.js` scene helpers |
 | `tools/` | `tts.py` (Kokoro), `render.mjs` (Playwright → ffmpeg), `serve.mjs`, `meta.mjs`, `bundle.mjs` |
 | `videos/<slug>/` | `script.json` (narration, beats, terms) + `scene.js` (3D animation) — one folder per video |
+| `videos/dam-engineering/` | reference: "why is it shaped like this" (physics, failure modes) |
+| `videos/nsv-rock-excavation/` | reference: "how is it done" (work process on a construction site, machines, scan vs. design model) |
 | `out/<slug>/` | generated audio, timings, stills, MP4s (git-ignored) |
 
 ## Licences
