@@ -1,20 +1,29 @@
-PROMPT: SKAPA EN FÖRKLARINGSVIDEO (explainer-video-skillen)
-==========================================================
+PROMPT: SKAPA EN FÖRKLARINGSVIDEO MED GITHUB COPILOT
+===================================================
 
 Så här använder du den:
-1. Starta en ny Claude Code-session på repot vfalk-ncc/explainer-video
-   (i molnet: välj miljön "explainer-video", den släpper igenom Hugging Face).
-2. Kopiera mallen nedan, fyll i hakparenteserna och skicka den.
-   Stryk rader du inte behöver – ämne och steg räcker gott.
+1. Öppna repot vfalk-ncc/explainer-video i VS Code med Copilot Chat i AGENT-läge
+   (eller ge uppgiften till Copilot coding agent på GitHub). Copilot måste kunna läsa
+   repots filer och köra kommandon – vanlig Copilot-chatt utan repo fungerar inte.
+2. Kopiera allt mellan strecken, fyll i hakparenteserna och skicka.
+   Ämne och steg räcker; stryk valfria rader du inte behöver.
 
 
 --------------------------- KOPIERA HÄRIFRÅN ---------------------------
 
-/explainer-video
+Du ska göra en 3D-förklaringsvideo med verktygen i det här repot.
 
-Gör en förklaringsvideo om: [ÄMNE, t.ex. "hur losshållning av berg går till i projekt NSV i Gällivare"]
+INNAN DU BÖRJAR
+Läs dessa filer helt och följ dem – de är arbetsbeskrivningen:
+- .claude/skills/explainer-video/SKILL.md  (arbetsgång, berättarstil, script.json-format, scene.js-API, layoutregler)
+- videos/nsv-rock-excavation/script.json + scene.js  (referens för process/byggarbetsplats: "hur går det till")
+- videos/dam-engineering/script.json + scene.js      (referens för fysik/design: "varför ser det ut så här")
+Kopiera mönstren från den referens som passar ämnet bäst.
 
-Projekt / kund som får nämnas: [t.ex. "LKAB:s nya sorteringsverk, NCC" – eller "inga namn"]
+UPPDRAG
+Ämne: [t.ex. "hur losshållning av berg går till i projekt NSV i Gällivare"]
+Slug (mappnamn): [t.ex. nsv-rock-excavation – små bokstäver och bindestreck]
+Projekt / kund som får nämnas: [t.ex. "LKAB:s nya sorteringsverk" – eller "inga namn"]
 
 Visa processen steg för steg:
 1. [steg]
@@ -23,33 +32,60 @@ Visa processen steg för steg:
 ...
 [sista steget = det färdiga resultatet och hur det stämmer mot planen/modellen]
 
-Viktigt att få med / fakta från oss (valfritt):
-- [siffror, toleranser, maskintyper, metoder vi använder på plats]
+Fakta från oss (valfritt):
+- [siffror, toleranser, maskintyper, metoder vi använder]
 - [saker som INTE ska visas eller sägas]
 
-Typ av ämne: [process – "hur går det till"]  ELLER  [fysik/design – "varför ser det ut så här"]
-Serie? [nej]  ELLER  [ja, X avsnitt: avsnitt 1 = ..., avsnitt 2 = ...]
+KRAV PÅ VIDEON
+- Engelsk berättarröst och engelska textremsor, även om uppdraget är på svenska.
+- Husstilen från SKILL.md: varje kapitel = frestande genväg -> går fel synligt (kameraskak, sedan
+  spolas det tillbaka) -> så görs det på riktigt -> fackordet på en gul term-skylt ("term" i script.json).
+  Du-form, presens, 6–16 ord per mening, 1–2 nyckelord per replik markerade med *asterisker*.
+- Ta med ALLA mina steg i MIN ordning, grupperade i 5–6 kapitel. Förenkla, hoppa aldrig över.
+- Krok de första 3 sekunderna, avslutning som kopplar till något man sett i verkligheten.
+- Totalt 120–150 s berättarröst (ca 330–400 ord).
+- 3–5 st 2D-närbilder (SVG) för det 3D inte visar tydligt; aldrig samtidigt som en term-skylt.
+- Inga siffror på skärmen som inte går att belägga.
+- scene.js måste vara deterministisk: allt räknas fram från t, ingen Math.random/Date,
+  inget tillstånd som sparas mellan bildrutor (se SKILL.md).
 
-Arbeta enligt skillen:
-- Engelsk berättarröst (Kokoro) och engelska textremsor, även om jag skriver på svenska.
-- Husstilen: kapitel som "frestande genväg -> går fel (skak + spola tillbaka) -> så görs det på riktigt
-  -> gul term-skylt", du-form i presens, stora textremsor med gula nyckelord, 2D-närbilder,
-  avslutning som kopplar till något man sett i verkligheten. Ca 2–2,5 min.
-- Ta med alla mina steg i min ordning (gruppera dem i 5–6 kapitel).
-- Mindmap: publicera den som HTML, ge mig länken och kör vidare utan att vänta.
-- Stanna EN gång: visa ett kontaktark med granskningsbilder innan fullrendering.
-- Rendera båda formaten: 9:16 (Reels/Shorts/TikTok) och 16:9 (YouTube).
-- Leverera: båda MP4-filerna, HTML-versionen som länk, chapters.txt (YouTube-beskrivning) och mindmap.
-- Committa och pusha till main när det är klart.
+ARBETSGÅNG (kör kommandona själv, i den här ordningen)
+1. Engångsinstallation om .venv/ eller models/ saknas:  ./setup.sh
+   (röstmodellen hämtas från Hugging Face, annars från GitHub som reserv).
+2. Skriv videos/<slug>/mindmap.md (rot = titel, en gren per kapitel, 2–4 meningar per gren,
+   en rad per kapitel om vad tittaren SER). Finns tools/mindmap.mjs: kör den också.
+   Visa mig mindmappen kort och fortsätt direkt utan att vänta.
+3. Skriv videos/<slug>/script.json enligt formatet i SKILL.md.
+4. Röst:  .venv/bin/python tools/tts.py videos/<slug>
+   -> out/<slug>/narration.wav + timings.json. Animera alltid relativt repliker
+   (T.start('id'), T.end('id')), aldrig hårdkodade sekunder.
+5. Skriv videos/<slug>/scene.js med kit-API:t.
+6. Granskningsbilder:  node tools/render.mjs <slug> --aspect 9x16 --stills <en tid per viktig replik>
+   Sätt ihop dem till ett kontaktark med ffmpeg (se SKILL.md), titta själv och rätta:
+   motiv utanför bild eller bakom text/närbild, för nära/låg kamera i 9:16, saker som svävar,
+   lager som borde vara borta men täcker nästa steg. STANNA här och visa mig kontaktarket.
+7. När jag godkänt: rendera båda formaten
+   node tools/render.mjs <slug> --aspect 9x16
+   node tools/render.mjs <slug> --aspect 16x9
+   (tar ca 20–30 min per format på en dator utan grafikkort – kör i bakgrunden).
+8. Webbversion:  node tools/bundle.mjs <slug>   -> out/<slug>/web/index.html
+9. Publiceringskit:  node tools/meta.mjs <slug>  -> out/<slug>/chapters.txt + mindmap.svg
+
+LEVERANS
+- out/<slug>/<slug>_9x16.mp4 och out/<slug>/<slug>_16x9.mp4
+- out/<slug>/web/ (öppna index.html i webbläsaren för att titta)
+- out/<slug>/chapters.txt (YouTube-beskrivning med kapitel) och mindmap.svg
+- Committa videos/<slug>/ (mindmap.md, script.json, scene.js). out/ ska inte committas.
+- Sammanfatta kort vad du gjort, och nämn siffror eller fakta du är osäker på.
 
 ---------------------------- KOPIERA HIT -------------------------------
 
 
 TIPS
-- Ju konkretare steg, desto bättre video. Skriv stegen som du skulle förklara dem för en ny kollega.
-- Siffror visas bara om de går att belägga. Ge egna siffror om du vill ha dem med.
-- Vill du ändra något efteråt räcker t.ex.:
-  "Ändra repliken i kapitel 3 till ... och rendera om" eller
-  "Kameran är för nära i steget med borriggen – dra ut den och rendera om 9:16".
-- Referensvideor i repot: videos/dam-engineering (varför-ämnen) och
-  videos/nsv-rock-excavation (process/byggarbetsplats).
+- Ju konkretare steg, desto bättre video. Skriv dem som du skulle förklara för en ny kollega.
+- Ändringar i efterhand, t.ex.:
+  "Ändra repliken 'rig' i script.json till ..., kör tts.py med --only rig och rendera om."
+  "Kameran är för nära i borrigg-steget – dra ut den och gör nya granskningsbilder."
+- Copilot coding agent på GitHub har tidsgräns per uppgift. Hinner den inte rendera klart:
+  be den stanna efter steg 6, och kör steg 7–9 själv i terminalen med kommandona ovan.
+- Kräver Node 18+, Python 3.10+ och ffmpeg på datorn där det körs.
