@@ -2,7 +2,7 @@
 //
 //   node tools/render.mjs <slug> [--aspect 9x16|16x9|1x1|all] [--fps 30] [--crf 17] [--from 0 --to 10]
 //   node tools/render.mjs <slug> --stills 3,12.5,40      (PNG snapshots for review, no video)
-//   node tools/render.mjs <slug> --zcheck                 (only the z-fighting check; it also runs before every render)
+//   node tools/render.mjs <slug> --check                  (only the z-fighting + collision checks; they also run before every render)
 //   node tools/render.mjs <slug> --workers 3              (parallel browser pages, then lossless concat)
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -77,10 +77,11 @@ const ticker = setInterval(() => {
 try {
   { // z-fighting check: coplanar faces that would flicker in the video
     const { page } = await openPage(aspects[0], '&zcheck=1');
-    const z = await page.evaluate(() => window.__zfight || []);
+    const z = await page.evaluate(() => window.__zfight || []), mo = await page.evaluate(() => window.__motion || []);
     await page.close();
     console.log(z.length ? `  !! ${z.length} z-fighting risk(s) - fix before rendering:\n` + z.map(l => '     ' + l).join('\n') : '  z-check: no coplanar faces');
-    if (argv.includes('--zcheck')) { clearInterval(ticker); await browser.close(); server.close(); process.exit(z.length ? 2 : 0); }
+    console.log(mo.length ? `  !! ${mo.length} collision(s) - fix before rendering:\n` + mo.map(l => '     ' + l).join('\n') : '  motion-check: no collisions');
+    if (argv.includes('--zcheck') || argv.includes('--check')) { clearInterval(ticker); await browser.close(); server.close(); process.exit(z.length || mo.length ? 2 : 0); }
   }
   if (stills) {
     for (const aspect of aspects) {

@@ -40,6 +40,17 @@ export function createKit(THREE, ctx) {
     }
     return res;
   }
+  /** Interpolate keyframes [[u, [values...]], ...] at u with smooth easing between keys (for machine cycles, poses). */
+  function keys(u, ks) {
+    if (u <= ks[0][0]) return ks[0][1].slice();
+    for (let i = 1; i < ks.length; i++) if (u <= ks[i][0]) { const k = ease.inOut(clamp((u - ks[i - 1][0]) / (ks[i][0] - ks[i - 1][0]))); return ks[i - 1][1].map((a, j) => lerp(a, ks[i][1][j], k)); }
+    return ks.at(-1)[1].slice();
+  }
+  /** Repeating work cycles: which cycle (i) and how far into it (u) at time t; i = -1 before start, done after the last. */
+  function cycles(t, start, period, count) { const x = (t - start) / period; if (x < 0) return { i: -1, u: 0, done: false }; if (x >= count) return { i: count - 1, u: 1, done: true }; return { i: Math.floor(x), u: x - Math.floor(x), done: false }; }
+  /** Mark an object as solid for the motion check; `mayEnter` lists solids it is allowed to penetrate (e.g. a bucket into 'ground'). */
+  const solid = (obj, name, mayEnter = []) => { obj.userData.solid = name; obj.userData.mayEnter = mayEnter; return obj; };
+
   /** Slow drift so held shots never look frozen. */
   const drift = (cam, t, amt = 0.35, speed = 0.12) => ({ ...cam, pos: [cam.pos[0] + Math.sin(t * speed) * amt * 3, cam.pos[1] + Math.sin(t * speed * 0.7) * amt, cam.pos[2] + Math.cos(t * speed) * amt * 2] });
 
@@ -354,21 +365,90 @@ export function createKit(THREE, ctx) {
       boom.add(cyl(0.13, 0.13, 0.42, steel, [0, 0, 0], Z, 14), cyl(0.12, 0.12, 0.42, steel, [-2.8, 0, 0], Z, 14));
       boom.add(rod([-0.15, -0.38, 0.2], [-1.5, -0.2, 0.2], 0.06, steel), rod([-0.15, -0.38, -0.2], [-1.5, -0.2, -0.2], 0.06, steel)); // lift cylinders
       const stick = new THREE.Group(); stick.position.set(-2.8, 0, 0); boom.add(stick);
-      stick.add(bx(0.26, 2.05, 0.26, paint, [0, -0.95, 0]), rod([0.24, 0.35, 0], [0.24, -0.9, 0], 0.055, steel));
+      stick.add(bx(0.26, 1.55, 0.26, paint, [0, -0.7, 0]), rod([0.24, 0.35, 0], [0.24, -0.9, 0], 0.055, steel));
+      const nose = new THREE.Group(); nose.name = 'stick nose'; nose.add(bx(0.26, 0.5, 0.26, paint, [0, -1.725, 0])); stick.add(nose); // goes into the material when digging
       const bucket = new THREE.Group(); bucket.position.set(0, -1.95, 0); stick.add(bucket);
       const shape = new THREE.Shape([[0.1, 0.05], [-0.42, 0], [-0.58, -0.3], [-0.42, -0.52], [0.02, -0.5], [0.12, -0.18]].map(p => new THREE.Vector2(...p)));
       const bg = new THREE.ExtrudeGeometry(shape, { depth: 0.66, bevelEnabled: false }); bg.translate(0, 0, -0.33);
       bucket.add(part(bg, dark), cyl(0.1, 0.1, 0.72, steel, [0, 0, 0], Z, 12));
       for (let i = 0; i < 4; i++) bucket.add(part(new THREE.ConeGeometry(0.05, 0.16, 8), steel, [0.03, -0.58, -0.24 + i * 0.16], [0, 0, 0.3]));
+      // load carried in the bucket (scene sets the material and amount 0..1)
+      const load = part(new THREE.DodecahedronGeometry(0.3, 1), mat.mud, [-0.22, -0.24, 0]); load.scale.set(1, 0.7, 1); load.visible = false; bucket.add(load);
+      const TIP = [0.03, -0.62], P0 = [-0.6, 0.8], L1 = 2.8, L2 = 1.95, v = new THREE.Vector3();
+      /**
+       * Put the bucket's tooth tip at a world point, with the bucket at world pitch `pitch` (0 = teeth straight down,
+       * negative = teeth reaching forward (open), positive = curled (closed)). Solves slew + boom + stick (2-link IK, elbow up).
+       * Returns false if the point is out of reach (pose clamps to full extension) - the motion check reports such frames.
+       */
+      g.aim = (world, pitch = 0) => {
+        g.updateMatrixWorld(true);
+        v.set(...world); g.worldToLocal(v); v.y -= house.position.y;
+        const r = Math.hypot(v.x, v.z), psi = Math.atan2(v.z, -v.x);
+        const c = Math.cos(pitch), s = Math.sin(pitch);
+        const bx = -r - (TIP[0] * c - TIP[1] * s), by = v.y - (TIP[0] * s + TIP[1] * c); // bucket pin target
+        const dx = bx - P0[0], dy = by - P0[1], D0 = Math.hypot(dx, dy);
+        const D = clamp(D0, Math.abs(L1 - L2) + 1e-3, L1 + L2 - 1e-3), b = Math.atan2(dy, dx);
+        const gam = Math.acos(clamp((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1));
+        const phi1 = Math.sin(b + gam) > Math.sin(b - gam) ? b + gam : b - gam;      // elbow (boom end) up
+        const ex = P0[0] + L1 * Math.cos(phi1), ey = P0[1] + L1 * Math.sin(phi1);
+        const phi2 = Math.atan2(P0[1] + D * Math.sin(b) - ey, P0[0] + D * Math.cos(b) - ex);
+        const a1 = phi1 - Math.PI, a2 = phi2 - a1 + Math.PI / 2;
+        house.rotation.y = psi; boom.rotation.z = a1; stick.rotation.z = a2; bucket.rotation.z = pitch - a1 - a2;
+        g.reachOK = D0 <= L1 + L2 - 1e-3;
+        return g.reachOK;
+      };
+      /** Show `k` (0..1) of a full bucket of `material`. */
+      g.setLoad = (k, material) => { load.visible = k > 0.02; load.scale.set(1, 0.7, 1).multiplyScalar(Math.max(0.001, Math.cbrt(k))); if (material) load.material = material; };
+      house.name = 'house'; boom.name = 'boom'; stick.name = 'stick'; bucket.name = 'bucket';
+      /** The bucket and the stick nose may enter what is being dug (motion check); nothing else may. */
+      g.digsInto = (...names) => { bucket.userData.mayEnter = names; nose.userData.mayEnter = names; return g; };
       Object.assign(g, { house, boom, stick, bucket });
+      return g;
+    }
+
+    /** Dump truck facing +x. setLoad(layers) fills the body: [[material, k], ...] stacked from the floor (k = share of a full body). */
+    function truck({ color = 0xe8e9eb, cabColor = 0x12325c } = {}) {
+      const g = new THREE.Group(), body = mat.paint(color, { roughness: 0.5 }), cab = mat.paint(cabColor), dark = mat.paint(0x2c3036, { roughness: 0.6 });
+      g.add(bx(4.6, 0.3, 1.0, dark, [0, 0.62, 0]));                                          // chassis
+      for (const x of [-1.5, -0.5, 1.65]) for (const z of [-0.78, 0.78]) {
+        const w = new THREE.Group(); w.position.set(x, 0.42, z);
+        w.add(cyl(0.42, 0.42, 0.34, rubber, [0, 0, 0], Z, 20), cyl(0.24, 0.24, 0.38, steel, [0, 0, 0], Z, 14)); g.add(w);
+      }
+      const c = new THREE.Group(); c.position.set(1.85, 0.77, 0); g.add(c);                  // cab
+      c.add(bx(0.95, 1.25, 1.84, cab, [0, 0.62, 0]), bx(0.05, 0.55, 1.6, mat.glass, [0.5, 0.88, 0]));
+      for (const z of [-0.94, 0.94]) c.add(bx(0.6, 0.5, 0.05, mat.glass, [-0.02, 0.9, z]));
+      c.add(bx(0.35, 0.3, 1.9, dark, [0.56, 0.12, 0]));                                      // bumper
+      const tip = new THREE.Group(); tip.position.set(-2.2, 0.77, 0); g.add(tip);             // dump body, hinged at the rear
+      const L = 3.2, W = 1.9, H = 0.95, t = 0.08, cx = L / 2;
+      tip.add(bx(L, t, W, body, [cx, t / 2, 0]), bx(L, H, t, body, [cx, H / 2 + t, W / 2 - t / 2]), bx(L, H, t, body, [cx, H / 2 + t, -W / 2 + t / 2]));
+      tip.add(bx(t, H, W - 2 * t - 0.04, body, [L - t / 2, H / 2 + t, 0]), bx(t, H * 0.8, W - 2 * t - 0.04, body, [t / 2, H * 0.4 + t, 0]));
+      tip.add(bx(0.5, 0.06, W + 0.08, body, [L + 0.2, H + 0.08, 0]));                        // cab guard
+      const inner = { x0: t + 0.02, x1: L - t - 0.02, w: W - 2 * t - 0.04, y0: t };
+      const fills = [];
+      g.setLoad = (layers) => {
+        let y = inner.y0;
+        layers.forEach(([m, k], i) => {
+          if (!fills[i]) { fills[i] = { box: part(new THREE.BoxGeometry(1, 1, 1), m), dome: part(new THREE.SphereGeometry(0.5, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), m) }; tip.add(fills[i].box, fills[i].dome); }
+          const f = fills[i], h = Math.max(0, k) * (H - 0.08), last = i === layers.length - 1;
+          f.box.visible = h > 0.01; f.box.material = m; f.box.scale.set(inner.x1 - inner.x0, Math.max(h, 0.001), inner.w);
+          f.box.position.set((inner.x0 + inner.x1) / 2, y + h / 2, 0);
+          y += h;
+          f.dome.visible = last && y > inner.y0 + 0.05; f.dome.material = m;
+          f.dome.scale.set((inner.x1 - inner.x0) * 0.92, Math.min(0.5, (y - inner.y0) * 0.6), inner.w * 0.9); f.dome.position.set((inner.x0 + inner.x1) / 2, y - 0.001, 0);
+        });
+        fills.slice(layers.length).forEach(f => { f.box.visible = f.dome.visible = false; });
+      };
+      /** world point just above the middle of the body, for the excavator to dump into */
+      g.dumpPoint = (above = 1.2) => tip.localToWorld(new THREE.Vector3(L / 2, H + above, 0)).toArray();
+      Object.assign(g, { tip });
       return g;
     }
 
     /** Site worker, ~1.5 m. vest colour; `wave` 0..1 raises the right arm. */
     function person({ vest = 0xff7a1a, trousers = 0x2a3a55, skin = 0xe0b48f } = {}) {
       const g = new THREE.Group(), v = mat.paint(vest, { roughness: 0.7 }), tr = M({ color: trousers, roughness: 0.85 }), sk = M({ color: skin, roughness: 0.7 });
-      g.add(bx(0.17, 0.1, 0.26, rubber, [-0.1, 0.05, 0.03]), bx(0.17, 0.1, 0.26, rubber, [0.1, 0.05, 0.03]));
-      g.add(bx(0.15, 0.56, 0.17, tr, [-0.1, 0.38, 0]), bx(0.15, 0.56, 0.17, tr, [0.1, 0.38, 0]));
+      const legs = [-0.1, 0.1].map(x => { const l = new THREE.Group(); l.position.set(x, 0.66, 0);
+        l.add(bx(0.15, 0.56, 0.17, tr, [0, -0.28, 0]), bx(0.17, 0.1, 0.26, rubber, [0, -0.61, 0.03])); g.add(l); return l; });
       g.add(bx(0.44, 0.58, 0.26, v, [0, 0.93, 0]));
       for (const y of [0.78, 0.98]) g.add(bx(0.5, 0.05, 0.32, M({ color: 0xe8eef0, roughness: 0.3, metalness: 0.4 }), [0, y, 0]));
       const armL = new THREE.Group(); armL.position.set(-0.29, 1.17, 0); armL.add(bx(0.13, 0.52, 0.15, v, [0, -0.25, 0]), bx(0.11, 0.1, 0.12, sk, [0, -0.57, 0])); g.add(armL);
@@ -376,6 +456,8 @@ export function createKit(THREE, ctx) {
       g.add(cyl(0.06, 0.07, 0.08, sk, [0, 1.26, 0]), part(new THREE.SphereGeometry(0.15, 20, 14), sk, [0, 1.4, 0]));
       g.add(part(new THREE.SphereGeometry(0.17, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat.paint(0xf6f6f2), [0, 1.44, 0]), cyl(0.2, 0.2, 0.025, mat.paint(0xf6f6f2), [0, 1.445, 0.02], [0, 0, 0], 20));
       g.wave = (k) => { armR.rotation.z = -2.6 * k; armR.rotation.x = 0.2 * k; };
+      /** Walk cycle: phase in radians (advance by distance / 0.55 so feet don't slide), k = 0..1 blend. Faces +z. */
+      g.walk = (phase, k = 1) => { const a = Math.sin(phase) * 0.55 * k; legs[0].rotation.x = a; legs[1].rotation.x = -a; armL.rotation.x = -a * 0.8; if (armR.rotation.z === 0) armR.rotation.x = a * 0.8; };
       return g;
     }
 
@@ -435,8 +517,8 @@ export function createKit(THREE, ctx) {
       return g;
     }
 
-    return { excavator, person, tree, cone, crane, cabin };
+    return { excavator, truck, person, tree, cone, crane, cabin };
   }
 
-  return { THREE, scene, renderer, time, reflect, surface, water, surfaceTexture, models: makeModels(), clamp, lerp, lerp3, ease, ramp, window: window_, rand, fract, camKeys, drift, mat, M, lights, profile, box, arrow, particles, wobble, svg, draw, fade };
+  return { THREE, scene, renderer, time, keys, cycles, solid, reflect, surface, water, surfaceTexture, models: makeModels(), clamp, lerp, lerp3, ease, ramp, window: window_, rand, fract, camKeys, drift, mat, M, lights, profile, box, arrow, particles, wobble, svg, draw, fade };
 }

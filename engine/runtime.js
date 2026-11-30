@@ -304,6 +304,60 @@ function zFightCheck(times, eps = 0.025) {
   }
   return found;
 }
+// ---------------------------------------------------------------- motion check
+// Objects marked with kit.solid(obj, name, mayEnter) must not pass through each other. Samples points inside every part
+// of one solid and tests them against the parts of every other solid (exact outline for profiles, box for the rest).
+function motionCheck(times, inset = 0.05) {
+  const roots = []; scene.traverse(o => { if (o.userData.solid) roots.push(o); });
+  if (roots.length < 2) return [];
+  const found = new Map(), v = new THREE.Vector3(), bb = new THREE.Box3();
+  const inPoly = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const allowOf = (o, root) => { const a = new Set(root.userData.mayEnter || []); for (let p = o; p && p !== root; p = p.parent) (p.userData.mayEnter || []).forEach(x => a.add(x)); return a; };
+  const nameOf = (o, root) => { for (let p = o; p && p !== root; p = p.parent) if (p.name) return p.name; return 'body'; };
+  for (const t of times) {
+    sceneApi.update(t); kit.time.value = t; scene.updateMatrixWorld(true);
+    const parts = roots.map(root => {
+      const list = [];
+      root.traverse(o => {
+        let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false;
+        if (!vis || !o.isMesh || o.isInstancedMesh || !o.geometry) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const g = o.geometry.boundingBox, inv = o.matrixWorld.clone().invert();
+        const world = bb.copy(g).applyMatrix4(o.matrixWorld).clone();
+        const pts = [];
+        const ax = [0, 1, 2].map(k => { const lo = g.min.getComponent(k), hi = g.max.getComponent(k); return hi - lo < 2 * inset + 0.02 ? [(lo + hi) / 2] : [lo + inset, (lo + hi) / 2, hi - inset]; });
+        for (const x of ax[0]) for (const y of ax[1]) for (const z of ax[2]) pts.push(new THREE.Vector3(x, y, z).applyMatrix4(o.matrixWorld));
+        list.push({ o, inv, world, pts, g, allow: allowOf(o, root), label: nameOf(o, root) });
+      });
+      return { root, name: root.userData.solid, list, box: new THREE.Box3().setFromObject(root) };
+    });
+    for (const A of parts) for (const B of parts) {
+      if (A === B || A.name === B.name || !A.box.intersectsBox(B.box)) continue;
+      for (const a of A.list) {
+        if (a.allow.has(B.name)) continue;
+        for (const p of a.pts) {
+          let hit = null;
+          for (const b of B.list) {
+            if (!b.world.containsPoint(p)) continue;
+            v.copy(p).applyMatrix4(b.inv);
+            const pr = b.o.userData.profile, g = b.g;
+            const inside = pr ? inPoly(pr, v.x, v.y + 0.03) && inPoly(pr, v.x, v.y - 0.03) && v.z > g.min.z + inset && v.z < g.max.z - inset
+              : v.x > g.min.x + 0.03 && v.x < g.max.x - 0.03 && v.y > g.min.y + 0.03 && v.y < g.max.y - 0.03 && v.z > g.min.z + 0.03 && v.z < g.max.z - 0.03;
+            if (inside) { hit = b; break; }
+          }
+          if (hit) {
+            const key = `${A.name}.${a.label}>${B.name}.${hit.label}`;
+            if (!found.has(key)) found.set(key, { t, p: p.toArray().map(n => n.toFixed(1)).join(', '), ts: new Set() });
+            found.get(key).ts.add(t); break;
+          }
+        }
+      }
+    }
+  }
+  return [...found].map(([k, f]) => `collision from t=${f.t.toFixed(1)} (at ${f.ts.size} of ${times.length} sampled times): ${k.replace('>', ' goes into ')} at (${f.p})`);
+}
+if (RENDER) window.__debug = { scene, sceneApi, kit };
+window.__motion = qs.has('zcheck') ? motionCheck(Array.from({ length: 120 }, (_, k) => (k + 0.5) / 120 * DURATION)) : null;
 window.__zfight = qs.has('zcheck') ? zFightCheck(Array.from({ length: 40 }, (_, k) => (k + 0.5) / 40 * DURATION)) : null;
 
 // ---------------------------------------------------------------- render API
