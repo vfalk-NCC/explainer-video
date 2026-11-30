@@ -12,10 +12,15 @@ Everything runs locally and free: Kokoro TTS (voice), three.js (3D), SVG (2D clo
 language. Don't ask about language and don't make a second-language version (a Swedish Piper voice was tested and rejected).
 Each video is delivered as exactly two MP4s: 9:16 and 16:9.
 
+Brief template for the user: `videos/BRIEF-TEMPLATE.md`.
 Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Read both before writing a new video - copy its patterns.
 
 ## Workflow (follow in order, with the two approval stops)
 
+0. **Brief.** The user's input follows `videos/BRIEF-TEMPLATE.md` or is free text (an email, a list). Map it onto the template's
+   points. Topic, purpose and audience are needed; for the user's own company process also "must be included". If any of those
+   are missing, ask for them all in ONE question, then go on. Never invent internal rules, figures or names; on-screen figures
+   the brief doesn't give are labelled EXAMPLE. Respect "must NOT be included". Save the brief as `videos/<slug>/brief.md`.
 1. **Research the topic** until you can name the 4-6 real problems the thing must overcome, and the real engineering term for each fix. Prefer the true term over a cute one. Check numbers you put on screen.
 2. **Mind map -> STOP for approval.** Write `videos/<slug>/mindmap.md` in the format of the user's planning maps:
    root = title; one branch per chapter; 2-4 leaves per chapter, each one sentence. Show it to the user and wait.
