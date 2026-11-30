@@ -10,6 +10,18 @@ Everything runs locally and free: Kokoro TTS (voice), three.js (3D), SVG (2D clo
 
 Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Read both before writing a new video - copy its patterns.
 
+Series reference: `videos/nsv-01-rock-excavation` … `videos/nsv-07-finished-plant` (plan in `videos/NSV-SERIES.md`). Read it before any
+multi-part series, where the last frame of one film must be the first frame of the next. Copy these patterns:
+- **One shared world.** `videos/nsv-site.js` builds the whole site once (`createSite`) and drives it from one state object; `stageState(n)` is the
+  site as film n leaves it. Film N starts from `stageState(N-1)` and animates towards `stageState(N)`. Each scene imports it with
+  `from '../nsv-site.js'` (`tools/bundle.mjs` copies shared files into `web/`).
+- **Same camera at both ends.** Start and end every film on one shared `HANDOFF` camera; `site.camera(t, keys, T)` fades the drift to zero at both
+  ends so the frames match exactly. Loops (spinning shafts, belts) end on whole turns/periods so the end state equals rest.
+- **Series overlays from script.json.** `"series": {"label", "index", "total"}` shows the badge ("NSV · PRODUCTION METHOD · 03 / 07"),
+  `"next": {"title"}` shows a yellow "NEXT EPISODE" card in the tail, and `termSub` on a term beat adds a second line (e.g. the Swedish term).
+- **Check the seams.** Render the last frame of N and the first of N+1 and compare them side by side (SSIM ≈ 1).
+- The final episode can end with a recap that lights up every earlier layer in turn (see `nsv-07-finished-plant`).
+
 ## Workflow (follow in order, with the two approval stops)
 
 1. **Research the topic** until you can name the 4-6 real problems the thing must overcome, and the real engineering term for each fix. Prefer the true term over a cute one. Check numbers you put on screen.
