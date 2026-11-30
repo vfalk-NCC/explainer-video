@@ -8,10 +8,21 @@ description: Produce a short 3D explainer video (HTML/three.js -> MP4 for Reels,
 You turn a topic into a ~2-minute, English-narrated, 3D explainer with 2D close-ups and burned-in captions, rendered to MP4.
 Everything runs locally and free: Kokoro TTS (voice), three.js (3D), SVG (2D close-ups), Playwright + ffmpeg (export).
 
+**Always English** - narration, captions, term cards and on-screen labels - even when the brief is written in Swedish or another
+language. Don't ask about language and don't make a second-language version (a Swedish voice was tested and rejected).
+Each video is delivered as exactly two MP4s: 9:16 and 16:9.
+
+Brief template for the user: `videos/BRIEF-TEMPLATE.md`.
 Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Read both before writing a new video - copy its patterns.
 
 ## Workflow (follow in order, with the two approval stops)
 
+0. **Brief.** If the skill is started without a topic, or the user asks for the template ("mallen", "brief template"), reply
+   with the full content of `videos/BRIEF-TEMPLATE.md` as a copyable code block and wait for it to come back filled in.
+   The user's input follows `videos/BRIEF-TEMPLATE.md` or is free text (an email, a list). Map it onto the template's
+   points. Topic, purpose and audience are needed; for the user's own company process also "must be included". If any of those
+   are missing, ask for them all in ONE question, then go on. Never invent internal rules, figures or names; on-screen figures
+   the brief doesn't give are labelled EXAMPLE. Respect "must NOT be included". Save the brief as `videos/<slug>/brief.md`.
 1. **Research the topic** until you can name the 4-6 real problems the thing must overcome, and the real engineering term for each fix. Prefer the true term over a cute one. Check numbers you put on screen.
 2. **Mind map -> STOP for approval.** Write `videos/<slug>/mindmap.md` in the format of the user's planning maps:
    root = title; one branch per chapter; 2-4 leaves per chapter, each one sentence. Show it to the user and wait.
@@ -19,11 +30,14 @@ Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Re
 3. **Script.** Write `videos/<slug>/script.json` (schema below) from the approved map. Read it aloud in your head: 2nd person, short, concrete.
 4. **Voice.** `.venv/bin/python tools/tts.py videos/<slug>` -> `out/<slug>/narration.wav` + `timings.json`. Audio drives timing; never hard-code seconds in the scene.
 5. **Scene.** Write `videos/<slug>/scene.js` with the kit (API below). Animate relative to beats: `T.start('id')`, `T.end('id')`, `T.dur('id')`.
-6. **Review stills -> STOP for approval.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 9x16`, one still per beat that matters, then tile them:
+6. **Review stills -> STOP for approval.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 16x9,9x16`, one still per beat that matters, then tile each aspect:
    `ffmpeg -pattern_type glob -i 'out/<slug>/still_9x16_*.png' -vf "scale=360:-1,tile=8x2" -frames:v 1 sheet.png`. Look at the sheet yourself, fix what's wrong
    (subject cropped or hidden behind captions/close-up, something floating, an object that never resets, particles
    falling through the ground or drifting outside the diorama's cut face - clamp particle positions to the model's bounds), re-check, then show the user.
-7. **Render.** `node tools/render.mjs <slug> --aspect 9x16` (and `--aspect 16x9` for YouTube) -> `out/<slug>/<slug>_<aspect>.mp4`.
+   The z-check (see No flicker) prints at the top of the output: it must say `no coplanar faces` before you show stills.
+   9:16 shows a much narrower slice of a scene authored for 16:9, and the close-up panel covers its top third: check the 9:16 sheet
+   separately, and where the subject falls outside, give portrait its own camera target (`build` receives `orient`; branch on `orient === 'portrait'`).
+7. **Render.** `node tools/render.mjs <slug> --aspect 16x9,9x16` -> `out/<slug>/<slug>_16x9.mp4` + `out/<slug>/<slug>_9x16.mp4`.
    Run it in the background; ~2.5 fps on a CPU-only cloud box (≈30 min for 2:20), far faster on a machine with a GPU.
 8. **HTML version.** `node tools/bundle.mjs <slug>` -> `out/<slug>/web/` (standalone player: three.js + font from CDN, everything else beside
    `index.html`). Publish that folder as a private Artifact (index.html as the page, the other files via `files`) so the user can watch it in a browser.
@@ -69,7 +83,7 @@ Writing rules:
 }
 ```
 Beat options: `id` (unique, short - the scene uses it), `say`, `term` (shows the term card instead of a caption; kicker = text before the term),
-`pause` (seconds of silence after), `note` (short summary used in the mind map instead of `say`), `caption: false`, `voice`, `speed`.
+`pause` (seconds of silence after), `spoken` (text the voice reads instead of `say`, e.g. to spell out an abbreviation shown on screen), `note` (short summary used in the mind map instead of `say`), `caption: false`, `voice`, `speed`.
 After editing one line: `tools/tts.py videos/<slug> --only id1,id2` re-voices just those beats.
 
 ## scene.js API
@@ -98,6 +112,19 @@ export default function build({ THREE, kit, scene, camera, T, orient }) {
   Use it for what 3D can't show clearly: pressure distributions, numbers, cross-section details, before/after bars. Animate with `p`
   (`kit.draw(p)` for stroke reveal, `kit.fade(p)`). Max one at a time, 3-5 per video, never on top of a term card.
 - Overlays handled by the runtime: captions (from `say`), term cards (from `term`). Don't draw text in 3D.
+
+## No flicker (z-fighting)
+Two opaque faces that point the same way and lie in (almost) the same plane flicker as the camera drifts - a stripe on a wall,
+a detail panel on a card, a trench drawn on the mud face, a part sliding into the ground. The engine uses a logarithmic depth
+buffer, but geometry must still keep clear:
+- Parts that sit on or in each other keep **>= 0.025** between same-facing faces: make the detail 3 cm proud of what it sits on
+  (thicker/wider box, or a profile with `z0 - 0.03 .. z1 + 0.03`), or keep it 3 cm inside. Equal widths/heights also count
+  (a header bar as wide as its card shares its side faces). Moving parts must not pass through a face either (hang a hook from
+  inside the jib, not from its top face).
+- Profiles drawn over another profile (trench over mud, wall over ground) step out on the cut faces; stack them 3 cm apart each.
+- Transparent volumes (water, glass, highlight boxes): `depthWrite: false`, and avoid two of them intersecting.
+- **The z-check runs before every render and every stills call** and lists each offending pair (part colour, position, axis,
+  gap). Fix every line before rendering; `node tools/render.mjs <slug> --zcheck` runs only the check.
 
 ## Look & layout rules
 - Clean low-poly diorama, soft daylight, sky gradient; one accent colour (yellow #ffd23f) for highlights, red #e0453a for forces/danger.

@@ -67,8 +67,11 @@ export function createKit(THREE, ctx) {
     dir.castShadow = true;
     dir.shadow.mapSize.set(shadowSize, shadowSize);
     Object.assign(dir.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, near: 1, far: 80 });
-    dir.shadow.bias = -0.0004;
-    dir.shadow.normalBias = 0.02;
+    // Bias scaled to the shadow-map texel size: too little and faces self-shadow in fine stripes ("shadow acne")
+    // that shimmer as the camera drifts - most visible where two parts meet.
+    const texel = (2 * extent) / shadowSize;
+    dir.shadow.bias = -0.0005;
+    dir.shadow.normalBias = 2.5 * texel;
     scene.add(hemi, dir);
     return { hemi, dir };
   }
@@ -86,6 +89,7 @@ export function createKit(THREE, ctx) {
       const k = pts.map(p => p[0].toFixed(3) + ',' + p[1].toFixed(3)).join(';');
       if (k === key) return mesh;
       key = k;
+      mesh.userData.profile = pts; // used by the runtime's z-fighting check
       const shape = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
       const g = new THREE.ExtrudeGeometry(shape, { depth: z1 - z0, bevelEnabled: false, steps: 1 });
       g.translate(0, 0, z0);

@@ -13,21 +13,21 @@ export default function build({ THREE, kit, scene, T }) {
 
   // ---------------------------------------------------------------- static set
   const hill = kit.box(XR - XL, 12, 5, mat.rock, [(XL + XR) / 2, 0.5, Z0 - 2.5]);
-  const hillTop = kit.box(XR - XL, 0.25, 5, mat.grass, [(XL + XR) / 2, 6.62, Z0 - 2.5]);
+  const hillTop = kit.box(XR - XL + 0.06, 0.25, 5.06, mat.grass, [(XL + XR) / 2, 6.63, Z0 - 2.5]); // sits on the hill, sides 3 cm proud: no shared faces
   scene.add(hill, hillTop);
 
   const mud = kit.profile(mat.mud, Z0, Z1);
   const bedrock = kit.profile(mat.bedrock, Z0, Z1);
   scene.add(mud, bedrock);
 
-  const damL = kit.profile(mat.concrete, Z0, -SZ), damC = kit.profile(mat.concrete, -SZ, SZ), damR = kit.profile(mat.concrete, SZ, Z1);
-  const pierL = kit.profile(mat.concreteLight, -SZ - 0.3, -SZ), pierR = kit.profile(mat.concreteLight, SZ, SZ + 0.3);
-  const bucket = kit.profile(mat.concreteLight, -SZ, SZ);
-  const gate = kit.box(0.22, 1.25, SZ * 2 - 0.04, mat.steel);
+  const damL = kit.profile(mat.concrete, Z0 - 0.06, -SZ), damC = kit.profile(mat.concrete, -SZ, SZ), damR = kit.profile(mat.concrete, SZ, Z1 + 0.06); // proud of the mud cut faces
+  const pierL = kit.profile(mat.concreteLight, -SZ - 0.3, -SZ + 0.03), pierR = kit.profile(mat.concreteLight, SZ - 0.03, SZ + 0.3);
+  const bucket = kit.profile(mat.concreteLight, -SZ - 0.03, SZ + 0.03);
+  const gate = kit.box(0.22, 1.25, SZ * 2 - 0.08, mat.steel);
   scene.add(damL, damC, damR, pierL, pierR, bucket, gate);
 
-  const trench = kit.profile(mat.mudDark, Z0, Z1, { cast: false });
-  const cutoff = kit.profile(mat.concreteLight, Z0, Z1 + 0.02);
+  const trench = kit.profile(mat.mudDark, Z0 - 0.03, Z1 + 0.03, { cast: false }); // proud of the mud faces: no z-fighting
+  const cutoff = kit.profile(mat.concreteLight, Z0 - 0.09, Z1 + 0.09);
   scene.add(trench, cutoff);
 
   const lake = kit.profile(mat.water, Z0, Z1 - 0.01, { cast: false, receive: false });
