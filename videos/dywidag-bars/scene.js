@@ -876,7 +876,7 @@ export default function build({ THREE, kit, scene, renderer, T, orient }) {
       if (set === 'B') f = (planOn && cutY < H + 1.5) ? 1 : 1.35;
       else if (set === 'C') f = 1.7;
       else if (fin) f = t >= S('jack') && t < cut.b2 ? 1.4 : 1.8;
-      else f = 1.15;
+      else f = climbing ? 1.15 : 1.5;
       if (set === 'C') cam = { ...cam, target: [cam.target[0] - 1.6, cam.target[1], cam.target[2]], pos: [cam.pos[0] - 1.6, cam.pos[1], cam.pos[2]] };
       if (fin && set === 'W') cam = { ...cam, target: [cam.target[0], cam.target[1] + 0.5, cam.target[2]] };
       if (f !== 1) cam = { ...cam, pos: cam.pos.map((v, i) => cam.target[i] + (v - cam.target[i]) * f) };
