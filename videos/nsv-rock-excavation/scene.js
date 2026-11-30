@@ -187,32 +187,33 @@ export default function build({ THREE, kit, scene, T }) {
   const box = (w, h, d, m, p) => kit.box(w, h, d, m, p);
   function tracksGroup(len = 1.3, w = 0.9) {
     const g = new THREE.Group();
-    g.add(box(len, 0.3, 0.26, dark, [0, 0.15, w / 2 - 0.13]), box(len, 0.3, 0.26, dark, [0, 0.15, -w / 2 + 0.13]), box(len * 0.7, 0.16, w * 0.6, dark, [0, 0.24, 0]));
+    g.add(box(len, 0.3, 0.26, dark, [0, 0.15, w / 2 - 0.13]), box(len, 0.3, 0.26, dark, [0, 0.15, -w / 2 + 0.13]), box(len * 0.7, 0.12, w * 0.6, dark, [0, 0.2, 0]));
     return g;
   }
   function makeExcavator() {
     const g = new THREE.Group(); g.add(tracksGroup());
     const house = new THREE.Group(); house.position.y = 0.34; g.add(house);
-    house.add(box(1.0, 0.4, 0.85, machine, [-0.15, 0.2, 0]), box(0.4, 0.46, 0.36, glass, [0.2, 0.62, 0.22]), box(0.34, 0.3, 0.85, machine, [-0.62, 0.3, 0]));
+    house.add(box(1.0, 0.4, 0.85, machine, [-0.15, 0.2, 0]), box(0.4, 0.46, 0.36, glass, [0.2, 0.62, 0.22]), box(0.34, 0.3, 0.92, machine, [-0.62, 0.3, 0]));
     const boom = new THREE.Group(); boom.position.set(0.3, 0.42, -0.12); house.add(boom);
     boom.add(box(1.45, 0.16, 0.16, machine, [0.72, 0, 0]));
     const stick = new THREE.Group(); stick.position.set(1.45, 0, 0); boom.add(stick);
-    stick.add(box(1.05, 0.12, 0.12, machine, [0.52, 0, 0]));
+    stick.add(box(1.05, 0.1, 0.1, machine, [0.52, 0, 0]));
     const bucket = new THREE.Group(); bucket.position.set(1.05, 0, 0); stick.add(bucket);
-    bucket.add(box(0.34, 0.28, 0.42, dark, [0.1, -0.1, 0]));
-    const load = box(0.3, 0.14, 0.38, muckSolid, [0.1, 0.06, 0]); bucket.add(load);
+    bucket.add(box(0.34, 0.28, 0.42, dark, [0.1, -0.12, 0]));
+    const load = box(0.26, 0.14, 0.34, muckSolid, [0.1, 0.06, 0]); bucket.add(load);
     g.pose = (sw, b, s, k, full = 0) => { house.rotation.y = sw; boom.rotation.z = b; stick.rotation.z = s; bucket.rotation.z = k; load.visible = full > 0.5; };
     g.pose(0, 0.5, -1.6, -0.6);
     return g;
   }
   function makeTruck() {
     const g = new THREE.Group();
-    g.add(box(0.55, 0.5, 0.8, machine, [0.95, 0.55, 0]), box(0.3, 0.26, 0.7, glass, [1.0, 0.86, 0]));
-    g.add(box(1.6, 0.12, 0.9, dark, [0.15, 0.32, 0]));
+    g.add(box(0.55, 0.5, 0.7, machine, [0.95, 0.55, 0]), box(0.3, 0.26, 0.6, glass, [1.0, 0.86, 0]));
+    g.add(box(1.6, 0.12, 0.8, dark, [0.15, 0.32, 0]));
     const bed = new THREE.Group(); bed.position.set(-0.15, 0.4, 0); g.add(bed);
-    bed.add(box(1.4, 0.08, 0.96, machine, [0, 0, 0]), box(1.4, 0.45, 0.06, machine, [0, 0.24, 0.45]), box(1.4, 0.45, 0.06, machine, [0, 0.24, -0.45]),
-      box(0.06, 0.45, 0.96, machine, [-0.7, 0.24, 0]), box(0.08, 0.6, 0.96, machine, [0.7, 0.3, 0]));
-    const load = box(1.3, 0.5, 0.86, muckSolid, [0, 0.04, 0]); bed.add(load);
+    // part sizes keep every pair of parallel faces >= 3 cm apart (the renderer's z-fighting check)
+    bed.add(box(1.3, 0.08, 0.9, machine, [0, 0, 0]), box(1.56, 0.45, 0.06, machine, [0, 0.24, 0.54]), box(1.56, 0.45, 0.06, machine, [0, 0.24, -0.54]),
+      box(0.06, 0.41, 0.96, machine, [-0.68, 0.26, 0]), box(0.08, 0.6, 0.96, machine, [0.69, 0.3, 0]));
+    const load = box(1.2, 0.5, 0.74, muckSolid, [0, 0.04, 0]); bed.add(load);
     const wg = new THREE.CylinderGeometry(0.22, 0.22, 0.18, 12); wg.rotateX(Math.PI / 2);
     for (const x of [0.95, -0.15, -0.65]) for (const z of [0.42, -0.42]) { const w = new THREE.Mesh(wg, dark); w.position.set(x, 0.22, z); w.castShadow = true; g.add(w); }
     g.setLoad = (f) => { load.visible = f > 0.02; load.scale.y = Math.max(0.01, f); load.position.y = 0.04 + 0.25 * f; };
@@ -222,7 +223,7 @@ export default function build({ THREE, kit, scene, T }) {
   function makeRig() {
     const g = new THREE.Group(); g.add(tracksGroup(1.2, 0.8));
     g.add(box(0.9, 0.45, 0.75, machine2, [-0.1, 0.55, 0]), box(0.38, 0.4, 0.4, glass, [-0.35, 0.98, 0.15]));
-    const boomR = box(0.7, 0.12, 0.12, machine2, [0.55, 0.62, 0]); g.add(boomR);
+    const boomR = box(0.64, 0.1, 0.1, machine2, [0.55, 0.62, 0]); g.add(boomR);
     const mast = new THREE.Group(); mast.position.set(0.85, 0.2, 0); g.add(mast);
     mast.add(box(0.13, 2.5, 0.16, machine, [0, 1.25, 0]));
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.4, 6), steel); mast.add(rod);
@@ -262,7 +263,7 @@ export default function build({ THREE, kit, scene, T }) {
   const rig = makeRig(); scene.add(rig);
   const drone = makeDrone(); scene.add(drone);
   const geo = makePerson(); scene.add(geo);
-  const sat = new THREE.Group(); sat.add(box(0.5, 0.5, 0.5, steel, [0, 0, 0]), box(1.6, 0.04, 0.5, M({ color: 0x2a4f8a, metalness: 0.4 }), [0, 0, 0]));
+  const sat = new THREE.Group(); sat.add(box(0.5, 0.5, 0.5, steel, [0, 0, 0]), box(1.6, 0.04, 0.4, M({ color: 0x2a4f8a, metalness: 0.4 }), [0, 0, 0]));
   sat.position.set(-6, 13, -9); scene.add(sat);
 
   // scanner fan (triangle) + scan line
@@ -341,8 +342,8 @@ export default function build({ THREE, kit, scene, T }) {
     const g = new THREE.Group();
     const parts = [
       [9.0, 2.6, 5.4, -0.5, 1.6, material], [9.2, 0.25, 5.6, -0.5, 1.6, roofMat, 2.6],
-      [3.2, 4.2, 3.0, -3.0, -1.2, material], [3.4, 0.25, 3.2, -3.0, -1.2, roofMat, 4.2],
-      [2.6, 3.4, 2.4, 5.2, 3.2, material],
+      [3.2, 4.25, 3.0, -3.0, -1.2, material, -0.05], [3.4, 0.25, 3.2, -3.0, -1.2, roofMat, 4.2],
+      [2.5, 3.5, 2.3, 5.15, 3.2, material, -0.1],
     ];
     for (const [w, h, d, x, z, m, y0 = 0] of parts) {
       const b = box(w, h, d, m, [x, y0 + h / 2, z]); g.add(b);
@@ -627,7 +628,7 @@ export default function build({ THREE, kit, scene, T }) {
         if (k < -1) continue;
         const t0 = l0 + k * cyc, a = t - t0; // arrive [−0.8,0], load [0, cyc], leave [cyc, cyc+1.2]
         if (a < -0.9 || a > cyc + 1.4) continue;
-        const ex = clamp(xL + 1.7, -4.6, 9.2), slotX = ex - 0.3, slotZ = 3.0;
+        const ex = clamp(xL + 1.7, -4.6, 9.2), slotX = ex - 0.3, slotZ = k % 2 ? 4.4 : 2.9;  // two lanes: the next truck never meets the one leaving
         let x = slotX, f = 0;
         if (a < 0) x = lerp(slotX + 7, slotX, kit.ease.out(ramp(a, -0.9, 0)));
         else if (a < cyc) f = clamp(a / cyc * 1.15);
