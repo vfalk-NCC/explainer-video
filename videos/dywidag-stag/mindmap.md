@@ -5,8 +5,8 @@ Follows the client's 10-scene brief (~100 s, English narration and captions). Tw
 ## Look, taken from your two pictures
 - **Building:** tall, narrow block, roughly 2.5 : 1 long side to gable, about 9 storeys high, sitting on a stepped granite rock cut. Vertical slipform stripes and faint lift lines. Window openings in irregular groups, a band of small grid openings just below the crest along the long side, and a flat crest with a slight parapet.
 - **Surroundings:** pale blue gradient sky with one wisp of cloud, cracked grey-pink granite face behind and below, and a hint of a tower crane. I'll skip the scaffolding, tarp and pylons to keep it clean. No people.
-- **BIM look:** translucent grey shell with the floors and three or four cross walls visible through it. Red-brown bars, 8 levels in the upper third, each running round the full perimeter and through the cross walls. Orange pocket boxes staggered between levels. Four groups of vertical U-bars stand above the crest (one left, two middle, one right), all with a thick yellow outline.
-- The model also shows vertical bars (rock anchors?) under the foundation. The brief says the lower half has no bars, so I'm leaving them out unless you want them.
+- **BIM look:** translucent grey shell with the floors and three or four cross walls visible through it. Red-brown bars, 8 levels in the upper third, each running round the full perimeter and through the cross walls. Orange pocket boxes staggered between levels. Four groups of vertical bars reach up to the crest (one left, two middle, one right), all with a thick yellow outline.
+- The vertical bars under the foundation in the model are not rock anchors and are left out (lower half: no bars, per the brief).
 
 ## 1. Establishing (0–8 s) — SEE: slow drone orbit around the tall rectangular building on its rock cut, backlit, settling into the "photo angle"
 - This slipformed building is held together by post-tensioned DYWIDAG bars in the upper part of its walls.
@@ -30,9 +30,8 @@ Follows the client's 10-scene brief (~100 s, English narration and captions). Tw
 - Stressing pockets are cast in at the same time.
 - Caption: **Ducts and pockets placed level by level**
 
-## 6. Vertical bars at the crest (54–62 s) — SEE: zoom to one of four groups at the crest; U-shaped vertical bars get a yellow outline
-- At the crest there are also vertical U-shaped bars in four groups.
-- ⚠ Their function is a placeholder in the brief ("where the forces are greatest") — **please give the correct function from the drawings.**
+## 6. Vertical bars at the crest (54–62 s) — SEE: zoom to the four groups at the crest; the vertical bars get a yellow outline
+- At the crest, in four groups, vertical bars cross the horizontal ones, so those walls are post-tensioned in both directions (confirmed: straight vertical and horizontal bars, not U-shaped).
 
 ## 7. Bars go in (62–70 s) — SEE: finished wall; threaded bars slide into the ducts from the pockets and are joined with couplers
 - Once the concrete is strong enough, the bars are pushed into the ducts and coupled to length.
@@ -51,4 +50,4 @@ Follows the client's 10-scene brief (~100 s, English narration and captions). Tw
 - A slipformed structure held together by post-tensioned bars for many years.
 - Caption: **Post-tensioned, tied together and protected**
 
-Sound: quiet rhythmic music (needs a royalty-free `music.mp3` from you), subtle jack and pump effects. No people in close-up. Renders: 16:9 and 9:16.
+Sound: no music file supplied, so a quiet rhythmic bed plus jack, pump and slipform effects is synthesised (`soundbed.py`). No people in close-up. Renders: 16:9 and 9:16.
