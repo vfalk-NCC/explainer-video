@@ -1,4 +1,4 @@
-// NCC ÄTA - a digital construction site diorama with one change case travelling through ten steps.
+// NCC change orders (ÄTA), English version - a digital construction site diorama with one change case travelling through ten steps.
 // Coordinates: x = right, y = up, z = toward the camera. The front face (z = Z1) is cut open so the rock shows.
 export default function build({ THREE, kit, scene, T }) {
   const { ramp, clamp, lerp, rand, fract, mat } = kit;
@@ -78,7 +78,7 @@ export default function build({ THREE, kit, scene, T }) {
   // site cabins
   for (const [y, x] of [[0.65, -10.2], [0.65, -7.6], [1.95, -10.2]]) {
     scene.add(kit.box(2.5, 1.25, 1.4, whiteMat, [x, y, -5.7]));
-    scene.add(kit.box(2.52, 0.16, 1.42, navyMat, [x, y + 0.3, -5.7]));
+    scene.add(kit.box(2.56, 0.16, 1.46, navyMat, [x, y + 0.3, -5.7]));
   }
 
   // tower crane
@@ -105,7 +105,7 @@ export default function build({ THREE, kit, scene, T }) {
   boom.add(kit.box(2.8, 0.3, 0.3, yellowMat, [-1.4, 0, 0]));
   const stick = new THREE.Group(); stick.position.set(-2.8, 0, 0); boom.add(stick);
   stick.add(kit.box(0.24, 2.0, 0.24, yellowMat, [0, -1.0, 0]));
-  const bucket = kit.box(0.55, 0.45, 0.7, darkMat, [-0.15, -2.15, 0]); stick.add(bucket);
+  const bucket = kit.box(0.55, 0.45, 0.7, darkMat, [-0.2, -2.15, 0]); stick.add(bucket);
   exc.position.set(10.6, 0, 1.6);
   scene.add(exc);
 
@@ -131,11 +131,11 @@ export default function build({ THREE, kit, scene, T }) {
     g.add(body, head, helmet); scene.add(g); return g;
   };
   const P = {
-    prod: { g: person(0xff7a1a), pos: [-1.2, 0, 2.4], name: 'PRODUKTION' },
-    pl: { g: person(0x12325c), pos: [-5.6, 0, -4.4], name: 'PROJEKTLEDNING' },
-    proj: { g: person(0x2f80ed), pos: [1.6, 0, -4.6], name: 'PROJEKTERING' },
-    ue: { g: person(0x7a8a99), pos: [10.4, 0, -4.4], name: 'UNDERENTREPRENÖR' },
-    client: { g: person(0x4b5563), pos: [CL[0] - 1.4, 0.4, CL[2] + 2.2], name: 'BESTÄLLARE' },
+    prod: { g: person(0xff7a1a), pos: [-1.2, 0, 2.4], name: 'PRODUCTION' },
+    pl: { g: person(0x12325c), pos: [-5.6, 0, -4.4], name: 'PROJECT MANAGEMENT' },
+    proj: { g: person(0x2f80ed), pos: [1.6, 0, -4.6], name: 'DESIGN' },
+    ue: { g: person(0x7a8a99), pos: [10.4, 0, -4.4], name: 'SUBCONTRACTOR' },
+    client: { g: person(0x4b5563), pos: [CL[0] - 1.4, 0.4, CL[2] + 2.2], name: 'CLIENT' },
   };
 
   // client office on its own plinth
@@ -146,18 +146,18 @@ export default function build({ THREE, kit, scene, T }) {
 
   // documents (photo, film, drawing, BIM, survey, diary, meeting notes)
   const DOCS = [
-    { name: 'FOTO', c: 0x5aa0d8, from: [4.8, -1.6, 4.5] },
-    { name: 'FILM', c: 0x8e6bd8, from: [6.2, -1.2, 4.2] },
-    { name: 'RITNING', c: 0x2f80ed, from: [-10.2, 1.4, -5.0] },
-    { name: 'BIM-MODELL', c: 0x4ea3ff, from: [4.8, 2.5, 1.0] },
-    { name: 'INMÄTNING', c: 0xf2b928, from: [-0.6, 1.3, 3.6] },
-    { name: 'DAGBOK', c: 0x27ae60, from: [-7.6, 0.8, -5.0] },
-    { name: 'MÖTESANTECKNINGAR', c: 0xf2994a, from: [-10.2, 2.2, -5.0] },
+    { name: 'PHOTO', c: 0x5aa0d8, from: [4.8, -1.6, 4.5] },
+    { name: 'VIDEO', c: 0x8e6bd8, from: [6.2, -1.2, 4.2] },
+    { name: 'DRAWING', c: 0x2f80ed, from: [-10.2, 1.4, -5.0] },
+    { name: 'BIM MODEL', c: 0x4ea3ff, from: [4.8, 2.5, 1.0] },
+    { name: 'SURVEY', c: 0xf2b928, from: [-0.6, 1.3, 3.6] },
+    { name: 'SITE DIARY', c: 0x27ae60, from: [-7.6, 0.8, -5.0] },
+    { name: 'MEETING NOTES', c: 0xf2994a, from: [-10.2, 2.2, -5.0] },
   ].map((d, i) => {
     const g = new THREE.Group();
     g.add(kit.box(1.1, 0.8, 0.05, whiteMat, [0, 0, 0]));
-    g.add(kit.box(0.92, 0.42, 0.06, M({ color: d.c, emissive: d.c, emissiveIntensity: 0.25 }), [0, 0.08, 0]));
-    g.add(kit.box(0.6, 0.06, 0.06, M({ color: 0xb8bec8 }), [-0.15, -0.24, 0]));
+    g.add(kit.box(0.92, 0.42, 0.11, M({ color: d.c, emissive: d.c, emissiveIntensity: 0.25 }), [0, 0.08, 0]));
+    g.add(kit.box(0.6, 0.06, 0.11, M({ color: 0xb8bec8 }), [-0.15, -0.24, 0]));
     scene.add(g);
     const a = (i / 7) * Math.PI * 2 + Math.PI / 2;
     return { ...d, g, ring: [H[0] + Math.cos(a) * 3.3, H[1] + Math.sin(a) * 1.9, H[2] + 0.2] };
@@ -166,20 +166,20 @@ export default function build({ THREE, kit, scene, T }) {
   // the case card (ÄTA-ärendet)
   const card = new THREE.Group();
   const frameMat = M({ color: 0x2f80ed, emissive: 0x2f80ed, emissiveIntensity: 0.55 });
-  card.add(kit.box(2.7, 1.75, 0.08, frameMat, [0, 0, -0.02]));
+  card.add(kit.box(2.7, 1.75, 0.04, frameMat, [0, 0, -0.12]));
   card.add(kit.box(2.45, 1.5, 0.1, whiteMat, [0, 0, 0]));
-  const cardHead = kit.box(2.45, 0.32, 0.11, frameMat, [0, 0.59, 0]); card.add(cardHead);
-  for (let i = 0; i < 4; i++) card.add(kit.box(1.7 - (i % 2) * 0.5, 0.08, 0.11, M({ color: 0xc5ccd6 }), [-0.25 + (i % 2) * -0.25, 0.22 - i * 0.22, 0]));
+  const cardHead = kit.box(2.39, 0.3, 0.16, frameMat, [0, 0.57, 0]); card.add(cardHead);
+  for (let i = 0; i < 4; i++) card.add(kit.box(1.7 - (i % 2) * 0.5, 0.08, 0.16, M({ color: 0xc5ccd6 }), [-0.25 + (i % 2) * -0.25, 0.22 - i * 0.22, 0]));
   const thumbs = [];
-  for (let i = 0; i < 3; i++) { const th = kit.box(0.32, 0.24, 0.11, M({ color: DOCS[i * 2].c }), [0.75, 0.2 - i * 0.3, 0]); card.add(th); thumbs.push(th); }
+  for (let i = 0; i < 3; i++) { const th = kit.box(0.32, 0.24, 0.16, M({ color: DOCS[i * 2].c }), [0.75, 0.2 - i * 0.3, 0]); card.add(th); thumbs.push(th); }
   card.position.set(...H);
   scene.add(card);
 
   // envelope (UR to the client, decision back)
   const env = new THREE.Group();
   const envMat = M({ color: 0xe0453a, emissive: 0xe0453a, emissiveIntensity: 0.4 });
-  env.add(kit.box(1.0, 0.66, 0.06, whiteMat), kit.box(1.06, 0.72, 0.04, envMat, [0, 0, -0.02]));
-  const flap = kit.box(0.72, 0.06, 0.07, envMat, [0, 0.12, 0.01]); flap.rotation.z = 0; env.add(flap);
+  env.add(kit.box(1.0, 0.66, 0.06, whiteMat), kit.box(1.06, 0.72, 0.02, envMat, [0, 0, -0.05]));
+  const flap = kit.box(0.72, 0.06, 0.04, envMat, [0, 0.12, 0.05]); flap.rotation.z = 0; env.add(flap);
   scene.add(env);
 
   // connection lines + pulses (org around the model, decision chain)
@@ -201,14 +201,14 @@ export default function build({ THREE, kit, scene, T }) {
   // ---------------------------------------------------------------- status of the case
   // [time, colour, text]
   const STATUS = [
-    [S('react') + 0.4, C.blue, 'NY ÄNDRING'],
-    [S('freeze'), C.blue, 'DOKUMENTERAS'],
-    [S('org'), C.orange, 'UNDER UTREDNING'],
-    [S('send') + 1.6, C.red, 'BESLUT SAKNAS'],
-    [S('approve') + 1.0, C.green, 'GODKÄND'],
-    [S('restart'), C.green, 'UTFÖRS'],
-    [S('follow'), C.green, 'UPPFÖLJNING'],
-    [S('closed'), C.green, 'ÄTA STÄNGD'],
+    [S('react') + 0.4, C.blue, 'NEW CHANGE'],
+    [S('freeze'), C.blue, 'DOCUMENTING'],
+    [S('org'), C.orange, 'UNDER ANALYSIS'],
+    [S('send') + 1.6, C.red, 'NO DECISION YET'],
+    [S('approve') + 1.0, C.green, 'APPROVED'],
+    [S('restart'), C.green, 'IN PROGRESS'],
+    [S('follow'), C.green, 'FOLLOW-UP'],
+    [S('closed'), C.green, 'CHANGE CLOSED'],
   ];
   function status(t) {
     let i = -1;
@@ -227,7 +227,7 @@ export default function build({ THREE, kit, scene, T }) {
 
   const detailShift = (p) => {
     const sh = ramp(p, 0.25, 0.7) * 120;
-    const rows = [['Schakt', 90, 210, '#9aa5b4', 0], ['Bergschakt', 300, 120, C.orange, 1], ['Grundläggning', 300, 230, '#9aa5b4', 2], ['Stomme', 530, 300, '#9aa5b4', 2]];
+    const rows = [['Excavation', 90, 210, '#9aa5b4', 0], ['Rock excavation', 300, 120, C.orange, 1], ['Foundation', 300, 230, '#9aa5b4', 2], ['Frame', 530, 300, '#9aa5b4', 2]];
     const body = rows.map(([n, x, w, c, kind], i) => {
       const y = 150 + i * 80;
       const xx = kind === 2 ? x + sh : x;
@@ -237,18 +237,18 @@ export default function build({ THREE, kit, scene, T }) {
         <rect x="${200 + xx * 0.6}" y="${y + 8}" width="${w * 0.6 * vis}" height="34" rx="8" fill="${c}"/>`;
     }).join('');
     const cost = ramp(p, 0.45, 0.95);
-    return svgD(`${bg}${txt(40, 80, 34, 900, C.ink, 'TIDPLAN')}${txt(670, 80, 30, 900, C.ink, 'KOSTNAD')}
+    return svgD(`${bg}${txt(40, 80, 34, 900, C.ink, 'SCHEDULE')}${txt(670, 80, 30, 900, C.ink, 'COST')}
       <line x1="640" y1="40" x2="640" y2="660" stroke="#dde2e8" stroke-width="3"/>
       ${body}
-      ${txt(200 + 300 * 0.6 + sh * 0.6, 520, 30, 900, C.orange, `+${Math.round(6 * ramp(p, .25, .7))} dagar`, 'start', kit.fade(ramp(p, .3, .5)))}
+      ${txt(200 + 300 * 0.6 + sh * 0.6, 520, 30, 900, C.orange, `+${Math.round(6 * ramp(p, .25, .7))} days`, 'start', kit.fade(ramp(p, .3, .5)))}
       <rect x="760" y="${560 - 150 - 260 * cost}" width="120" height="${150 + 260 * cost}" rx="10" fill="#9aa5b4"/>
       <rect x="760" y="${560 - 150 - 260 * cost}" width="120" height="${260 * cost}" rx="10" fill="${C.orange}"/>
       <line x1="700" y1="560" x2="940" y2="560" stroke="#9aa5b4" stroke-width="4"/>
-      ${txt(820, 620, 30, 900, C.orange, `+${Math.round(480 * cost)} tkr`, 'middle', kit.fade(ramp(p, .5, .6)))}
-      ${txt(500, 690, 20, 600, '#8a94a3', 'EXEMPEL', 'middle')}`);
+      ${txt(820, 620, 30, 900, C.orange, `+${Math.round(480 * cost)} kSEK`, 'middle', kit.fade(ramp(p, .5, .6)))}
+      ${txt(500, 690, 20, 600, '#8a94a3', 'EXAMPLE', 'middle')}`);
   };
 
-  const UR_ROWS = ['Bakgrund', 'Vad har förändrats?', 'Föreslagen åtgärd', 'Kostnad', 'Tidspåverkan', 'Bilagor och bevis'];
+  const UR_ROWS = ['Background', 'What has changed?', 'Proposed action', 'Cost', 'Time impact', 'Attachments and evidence'];
   const detailUR = (p, sent) => {
     const rows = UR_ROWS.map((r, i) => {
       const a = clamp(p * 7.5 - i * 1.15);
@@ -257,37 +257,37 @@ export default function build({ THREE, kit, scene, T }) {
         <rect x="80" y="${y}" width="840" height="68" rx="14" fill="#fff" stroke="#dde2e8" stroke-width="3"/>
         <circle cx="122" cy="${y + 34}" r="20" fill="${C.blue}"/>${txt(122, y + 43, 24, 900, '#fff', i + 1, 'middle')}
         ${txt(162, y + 44, 30, 800, C.ink, r)}
-        <rect x="560" y="${y + 26}" width="${300 * a}" height="14" rx="7" fill="#e6eaef"/>
+        <rect x="660" y="${y + 26}" width="${240 * a}" height="14" rx="7" fill="#e6eaef"/>
         ${i < 5 ? `<path d="M500 ${y + 70} v12" stroke="${C.blue}" stroke-width="4"/>` : ''}</g>`;
     }).join('');
     return svgD(`${bg}<rect x="40" y="30" width="920" height="80" rx="16" fill="${C.navy}"/>
-      ${txt(70, 83, 30, 900, '#fff', 'UNDERRÄTTELSE · UR-017')}
-      <g ${kit.fade(sent)}><rect x="790" y="44" width="150" height="52" rx="26" fill="${C.red}"/>${txt(865, 79, 18, 900, '#fff', 'SKICKAD', 'middle')}</g>
+      ${txt(70, 83, 30, 900, '#fff', 'NOTICE OF CHANGE · N-017')}
+      <g ${kit.fade(sent)}><rect x="790" y="44" width="150" height="52" rx="26" fill="${C.red}"/>${txt(865, 79, 18, 900, '#fff', 'SENT', 'middle')}</g>
       ${rows}`);
   };
 
-  const CALC = [['Arbete', 210], ['Material', 95], ['Maskiner', 120], ['Underentreprenörer', 40], ['Övriga konsekvenser', 15]];
+  const CALC = [['Labour', 210], ['Materials', 95], ['Machines', 120], ['Subcontractors', 40], ['Other effects', 15]];
   const detailCalc = (p, q) => {
     const rows = CALC.map(([n, v], i) => {
       const a = clamp(p * 6.5 - i * 1.0), y = 110 + i * 78;
-      return `<g ${kit.fade(a)}>${txt(50, y + 40, 26, 800, C.ink, (i ? '+ ' : '') + n)}${txt(580, y + 40, 26, 900, C.ink, v + ' tkr', 'end')}
+      return `<g ${kit.fade(a)}>${txt(50, y + 40, 26, 800, C.ink, (i ? '+ ' : '') + n)}${txt(580, y + 40, 26, 900, C.ink, v + ' kSEK', 'end')}
         <line x1="50" y1="${y + 62}" x2="560" y2="${y + 62}" stroke="#e6eaef" stroke-width="2"/></g>`;
     }).join('');
     const sum = clamp(p * 6.5 - 5.2);
     const bar = (y, x, w, c) => `<rect x="${x}" y="${y}" width="${w}" height="30" rx="7" fill="${c}"/>`;
-    return svgD(`${bg}${txt(50, 70, 34, 900, C.ink, 'ÄTA-KALKYL')}${rows}
+    return svgD(`${bg}${txt(50, 70, 34, 900, C.ink, 'ESTIMATE')}${rows}
       <g ${kit.fade(sum)}><rect x="40" y="510" width="540" height="90" rx="16" fill="${C.orange}"/>
-        ${txt(70, 568, 26, 900, '#fff', '= ÄTA-kostnad')}${txt(555, 570, 32, 900, '#fff', '480 tkr', 'end')}</g>
+        ${txt(70, 568, 26, 900, '#fff', '= Total cost')}${txt(555, 570, 32, 900, '#fff', '480 kSEK', 'end')}</g>
       <g ${kit.fade(q)}><line x1="630" y1="40" x2="630" y2="660" stroke="#dde2e8" stroke-width="3"/>
-        ${txt(660, 70, 34, 900, C.ink, 'TIDPLAN')}
+        ${txt(660, 70, 34, 900, C.ink, 'SCHEDULE')}
         ${bar(140, 660, 120, '#9aa5b4')}${bar(190, 780 + 40 * q, 150, '#9aa5b4')}${bar(190, 780, 40 * q, C.orange)}${bar(240, 860 + 40 * q, 90, '#9aa5b4')}
-        ${txt(800, 330, 26, 900, C.orange, '+6 dagar', 'middle')}
-        ${txt(800, 380, 16, 700, '#6b7684', 'analyseras parallellt', 'middle')}</g>
-      ${txt(500, 690, 20, 600, '#8a94a3', 'EXEMPEL', 'middle')}`);
+        ${txt(800, 330, 26, 900, C.orange, '+6 days', 'middle')}
+        ${txt(800, 380, 16, 700, '#6b7684', 'analysed in parallel', 'middle')}</g>
+      ${txt(500, 690, 20, 600, '#8a94a3', 'EXAMPLE', 'middle')}`);
   };
 
   const detailChoice = (p, trap, appr) => {
-    const opts = [['GODKÄND', C.green], ['KOMPLETTERA', C.orange], ['AVVAKTA', C.blue]];
+    const opts = [['APPROVED', C.green], ['MORE INFO', C.orange], ['WAIT', C.blue]];
     const cards = opts.map(([n, c], i) => {
       const a = clamp(p * 5 - i * 0.8), x = 60 + i * 300;
       const win_ = i === 0 ? appr : 0, dim = i === 0 ? 1 : 1 - 0.7 * appr;
@@ -301,11 +301,11 @@ export default function build({ THREE, kit, scene, T }) {
         ${i === 2 ? `<circle cx="130" cy="350" r="55" fill="none" stroke="${c}" stroke-width="12"/><path d="M130 350 v-35 M130 350 h28" stroke="${c}" stroke-width="10" stroke-linecap="round"/>` : ''}
       </g>`;
     }).join('');
-    return svgD(`${bg}${txt(500, 100, 36, 900, C.ink, 'BESTÄLLARENS BESLUT', 'middle')}${cards}
+    return svgD(`${bg}${txt(500, 100, 36, 900, C.ink, 'CLIENT\'S DECISION', 'middle')}${cards}
       <g ${kit.fade(trap)}><rect x="80" y="520" width="840" height="110" rx="20" fill="${C.red}"/>
-        ${txt(500, 590, 40, 900, '#fff', 'STOPP – INGET BESLUT', 'middle')}</g>
+        ${txt(500, 590, 40, 900, '#fff', 'STOP – NO DECISION', 'middle')}</g>
       <g ${kit.fade(appr)}><rect x="160" y="530" width="680" height="90" rx="20" fill="${C.green}"/>
-        ${txt(500, 588, 34, 900, '#fff', 'SKRIFTLIGT GODKÄNNANDE', 'middle')}</g>`);
+        ${txt(500, 588, 34, 900, '#fff', 'WRITTEN APPROVAL', 'middle')}</g>`);
   };
 
   const sheet = (x, rev, stamp, sc, a) => `<g ${kit.fade(a)}>
@@ -316,13 +316,13 @@ export default function build({ THREE, kit, scene, T }) {
     ${txt(x + 280, 555, 26, 900, C.ink, rev, 'middle')}
     <g transform="rotate(-14 ${x + 190} 330)" ${kit.fade(sc)}><rect x="${x + 40}" y="290" width="300" height="80" rx="10" fill="none" stroke="${stamp[1]}" stroke-width="8"/>
       ${txt(x + 190, 348, 32, 900, stamp[1], stamp[0], 'middle')}</g></g>`;
-  const detailRev = (p) => svgD(`${bg}${sheet(60, 'Rev A', ['ERSATT', C.red], ramp(p, 0.15, 0.35), 1 - 0.45 * ramp(p, 0.3, 0.5))}
+  const detailRev = (p) => svgD(`${bg}${sheet(60, 'Rev A', ['SUPERSEDED', C.red], ramp(p, 0.15, 0.35), 1 - 0.45 * ramp(p, 0.3, 0.5))}
     <path d="M470 355 h50 m-18 -18 l18 18 l-18 18" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" ${kit.fade(ramp(p, .35, .5))}/>
-    ${sheet(560, 'Rev B', ['GÄLLANDE', C.green], ramp(p, 0.55, 0.75), ramp(p, 0.35, 0.5))}
-    ${txt(500, 75, 34, 900, C.ink, 'AKTUELL BYGGHANDLING', 'middle')}`);
+    ${sheet(560, 'Rev B', ['VALID', C.green], ramp(p, 0.55, 0.75), ramp(p, 0.35, 0.5))}
+    ${txt(500, 75, 34, 900, C.ink, 'CURRENT CONSTRUCTION DRAWING', 'middle')}`);
 
-  const TRACK = ['Dagbok', 'Foton', 'Arbetad tid', 'Maskintid', 'Material', 'UE-kostnader', 'Faktisk framdrift'];
-  const detailTrack = (p) => svgD(`${bg}${txt(60, 80, 34, 900, C.ink, 'UNDER UTFÖRANDET')}
+  const TRACK = ['Site diary', 'Photos', 'Labour hours', 'Machine hours', 'Materials', 'Subcontractor costs', 'Actual progress'];
+  const detailTrack = (p) => svgD(`${bg}${txt(60, 80, 34, 900, C.ink, 'DURING THE WORK')}
     ${TRACK.map((n, i) => {
       const a = clamp(p * 8.5 - i * 1.1), y = 120 + i * 78;
       return `<g ${kit.fade(clamp(a * 3))}><rect x="60" y="${y}" width="880" height="64" rx="14" fill="#fff" stroke="#dde2e8" stroke-width="3"/>
@@ -338,16 +338,16 @@ export default function build({ THREE, kit, scene, T }) {
     const g1 = [[0, 120], [130, 150], [290, 110]].map(([x, w], i) => `<rect x="${60 + x}" y="${150 + i * 50}" width="${w}" height="26" rx="6" fill="#c5ccd6"/>
       <rect x="${60 + x + (i ? 40 * q : 0)}" y="${150 + i * 50 + 6}" width="${w}" height="14" rx="6" fill="${C.green}" opacity="${q}"/>`).join('');
     const b2 = `<rect x="580" y="${300 - 140}" width="80" height="140" rx="8" fill="#c5ccd6"/><rect x="700" y="${300 - 140 - 50 * q}" width="80" height="${140 + 50 * q}" rx="8" fill="${C.green}"/>
-      ${txt(620, 330, 16, 700, '#6b7684', 'Ursprung', 'middle')}${txt(740, 330, 16, 700, '#6b7684', 'Nytt läge', 'middle')}`;
+      ${txt(620, 330, 16, 700, '#6b7684', 'Original', 'middle')}${txt(740, 330, 16, 700, '#6b7684', 'New plan', 'middle')}`;
     const l3 = `<path d="M60 600 C160 560 260 540 460 500" fill="none" stroke="#c5ccd6" stroke-width="8"/>
       <path d="M60 600 C160 560 260 520 460 ${500 - 50 * q}" fill="none" stroke="${C.green}" stroke-width="8" ${kit.draw(q, 500)}/>`;
-    const r4 = ['ÄTA-017', 'UR-017', 'Godkänd', '480 tkr'].map((c, i) => `<rect x="${540 + i * 100}" y="520" width="96" height="44" rx="8" fill="${i === 2 ? C.green : '#eef1f4'}"/>${txt(588 + i * 100, 550, 15, 800, i === 2 ? '#fff' : C.ink, c, 'middle')}`).join('');
+    const r4 = ['CO-017', 'N-017', 'Approved', '480 kSEK'].map((c, i) => `<rect x="${540 + i * 100}" y="520" width="96" height="44" rx="8" fill="${i === 2 ? C.green : '#eef1f4'}"/>${txt(588 + i * 100, 550, 13, 800, i === 2 ? '#fff' : C.ink, c, 'middle')}`).join('');
     return svgD(`${bg}
-      ${panel(30, 40, 'PRODUKTIONSTIDPLAN', g1, 0)}${panel(530, 40, 'PRODUKTIONSBUDGET', b2, 1)}
-      ${panel(30, 375, 'PROGNOS', l3, 2)}${panel(530, 375, 'ÄTA-/UR-REGISTER', `${txt(560, 480, 17, 700, '#6b7684', 'Nr · UR · Status · Belopp')}<g ${kit.fade(q)}>${r4}</g>`, 3)}`);
+      ${panel(30, 40, 'PRODUCTION SCHEDULE', g1, 0)}${panel(530, 40, 'PRODUCTION BUDGET', b2, 1)}
+      ${panel(30, 375, 'FORECAST', l3, 2)}${panel(530, 375, 'CHANGE REGISTER', `${txt(560, 480, 17, 700, '#6b7684', 'No. · Notice · Status · Amount')}<g ${kit.fade(q)}>${r4}</g>`, 3)}`);
   };
 
-  const CHAIN = ['ÄNDRING', 'DOKUMENTATION', 'ANALYS', 'UR', 'ÄTA', 'BESLUT', 'UTFÖRANDE', 'UPPFÖLJNING', 'REGLERAT'];
+  const CHAIN = ['CHANGE', 'DOCUMENTATION', 'ANALYSIS', 'NOTICE', 'CO', 'DECISION', 'EXECUTION', 'FOLLOW-UP', 'SETTLED'];
   const detailChain = (p) => {
     const pos = CHAIN.map((_, i) => { const r = Math.floor(i / 3), c = r === 1 ? 2 - (i % 3) : i % 3; return [170 + c * 330, 230 + r * 170]; });
     const nodes = CHAIN.map((n, i) => {
@@ -362,18 +362,18 @@ export default function build({ THREE, kit, scene, T }) {
       if (y0 === y) { const dir = x > x0 ? 1 : -1; return `<path d="M${x0 + dir * 148} ${y} H${x - dir * 148}" stroke="${c}" stroke-width="7"/>`; }
       return `<path d="M${x0} ${y0 + 52} V${y - 52}" fill="none" stroke="${c}" stroke-width="7"/>`;
     }).join('');
-    return svgD(`${bg}${txt(500, 110, 32, 900, C.ink, 'HELA INFORMATIONSKEDJAN', 'middle')}${arrows}${nodes}`);
+    return svgD(`${bg}${txt(500, 110, 32, 900, C.ink, 'THE WHOLE INFORMATION CHAIN', 'middle')}${arrows}${nodes}`);
   };
 
-  const PILLARS = ['KONTRAKT', 'TEKNIK', 'TID', 'EKONOMI', 'PRODUKTION'];
-  const detailPillars = (p) => svgD(`${bg}${txt(500, 140, 32, 900, C.ink, 'ÄTA ÄR INTE BARA PENGAR', 'middle')}
+  const PILLARS = ['CONTRACT', 'ENGINEERING', 'TIME', 'FINANCE', 'PRODUCTION'];
+  const detailPillars = (p) => svgD(`${bg}${txt(500, 140, 32, 900, C.ink, 'IT\'S NOT JUST MONEY', 'middle')}
     ${PILLARS.map((n, i) => { const a = clamp(p * 6 - i * 0.9), x = 14 + i * 196;
       return `<g ${kit.fade(a)} transform="translate(0 ${(1 - a) * 30})"><rect x="${x}" y="260" width="180" height="200" rx="18" fill="${i === 3 ? C.navy : '#fff'}" stroke="${C.navy}" stroke-width="5"/>
       ${txt(x + 90, 372, n.length > 8 ? 17 : 21, 900, i === 3 ? '#fff' : C.navy, n, 'middle')}
       ${i < 4 ? txt(x + 188, 375, 22, 900, C.ink, '+', 'middle') : ''}</g>`; }).join('')}
-    ${txt(500, 580, 24, 800, '#6b7684', 'En sammanhängande process', 'middle', kit.fade(ramp(p, .7, .85)))}`);
+    ${txt(500, 580, 24, 800, '#6b7684', 'One connected process', 'middle', kit.fade(ramp(p, .7, .85)))}`);
 
-  const MOTTO = ['Upptäck tidigt.', 'Avisera direkt.', 'Beskriv konsekvensen.', 'Få beslut.', 'Dokumentera utfallet.'];
+  const MOTTO = ['Spot it early.', 'Notify right away.', 'Describe the impact.', 'Get a decision.', 'Document the outcome.'];
   const detailMotto = (ps) => svgD(`<rect x="-300" y="-60" width="1600" height="820" fill="${C.navy}"/>
     ${MOTTO.map((n, i) => { const a = ps[i];
       return `<g ${kit.fade(a)} transform="translate(${(1 - a) * -30} 0)"><circle cx="150" cy="${150 + i * 105}" r="30" fill="${C.green}"/>
@@ -399,7 +399,7 @@ export default function build({ THREE, kit, scene, T }) {
       return plannedDepth;
     };
     const soilTop = xs.map(x => [x, Math.max(-pitDepth(x), rockTop(x) - (pitShape(x) > 0.5 ? 0 : 0.0))]);
-    soil.set([...soilTop, ...xs.slice().reverse().map(x => [x, rockTop(x) - 0.002])]);
+    soil.set([...soilTop, ...xs.slice().reverse().map(x => [x, rockTop(x)])]);
     // where the pit has dug into the rock level, the excavation stops on top of the rock; after the blast it goes to formation level
     rock.set([...xs.map(x => [x, Math.min(rockTop(x), Math.max(-pitDepth(x), rockTop(x)))]), [XR, -6], [XL, -6]]);
 
@@ -422,6 +422,7 @@ export default function build({ THREE, kit, scene, T }) {
     // ---------- crane, excavator
     jib.rotation.y = 0.6 * Math.sin(t * 0.18) * (1 - freeze) + 0.2;
     hook.scale.y = 1 + 0.25 * Math.sin(t * 0.4) * (1 - freeze);
+    hook.position.y = -2 * hook.scale.y; // hangs from the jib's centre line, never through its top face
     const cyc = t * 0.55;
     const dig1 = Math.sin(cyc * Math.PI * 2), dig2 = Math.sin(cyc * Math.PI * 2 + 1.2);
     const restB = 0.55, restS = 0.25;
@@ -606,15 +607,15 @@ export default function build({ THREE, kit, scene, T }) {
     const dWin = (a, b) => win(t, a, b, 0.4, 0.35);
     const lin = (a, b) => ramp(t, a, b, 'linear');
     const set = (v, d) => { if (v > 0) detail = { ...d, p: v }; };
-    set(dWin(S('shift') + 0.2, E('shift') + 0.4), { svg: detailShift(lin(S('shift') + 0.2, E('shift'))), anchor: [H[0] - 1.2, H[1] - 0.4, H[2]], tag: 'KONSEKVENS' });
-    set(dWin(S('ur') + 0.2, S('send') + 1.0), { svg: detailUR(lin(S('ur') + 0.2, E('urparts') - 0.3), ramp(t, S('send'), S('send') + 0.5)), anchor: [H[0] - 1.2, H[1], H[2]], tag: 'UR' });
-    set(dWin(S('calc') + 0.4, E('time') + 0.3), { svg: detailCalc(lin(S('calc') + 0.4, E('rows')), ramp(t, S('time'), S('time') + 1.2)), anchor: [H[0] - 1.2, H[1] - 0.4, H[2]], tag: 'ÄTA' });
-    set(dWin(S('client') + 0.4, E('approve') + 0.3), { svg: detailChoice(lin(S('client') + 0.3, E('client')), win(t, S('trap6') + 0.5, S('approve') + 0.6, 0.3, 0.3), ramp(t, S('approve') + 0.6, S('approve') + 1.6)), anchor: [CL[0] + 0.6, 2.5, CL[2] + 0.9], tag: 'BESLUT' });
-    set(dWin(S('rev') + 0.1, E('rev') + 0.4), { svg: detailRev(lin(S('rev') + 0.1, E('rev'))), anchor: headOf('proj'), tag: 'HANDLINGAR' });
-    set(dWin(S('track') + 0.2, E('track') + 0.4), { svg: detailTrack(lin(S('track') + 0.2, E('track') - 0.2)), anchor: [6, -1.5, FRONT], tag: 'DOKUMENTATION' });
-    set(dWin(S('follow') + 0.2, E('diff') + 0.4), { svg: detailFollow(lin(S('follow') + 0.2, E('follow')), ramp(t, S('diff'), S('diff') + 1.5)), anchor: [H[0] - 1.2, H[1], H[2]], tag: 'UPPFÖLJNING' });
-    set(dWin(S('chain') + 0.1, E('chain') + 0.5), { svg: detailChain(lin(S('chain') + 0.1, E('chain') - 0.2)), anchor: [H[0] - 1.2, H[1], H[2]], tag: 'SPÅRBARHET' });
-    set(dWin(S('notmoney') + 0.2, E('notmoney') + 0.4), { svg: detailPillars(lin(S('notmoney') + 1.2, E('notmoney'))), tag: 'HELHET' });
+    set(dWin(S('shift') + 0.2, E('shift') + 0.4), { svg: detailShift(lin(S('shift') + 0.2, E('shift'))), anchor: [H[0] - 1.2, H[1] - 0.4, H[2]], tag: 'IMPACT' });
+    set(dWin(S('ur') + 0.2, S('send') + 1.0), { svg: detailUR(lin(S('ur') + 0.2, E('urparts') - 0.3), ramp(t, S('send'), S('send') + 0.5)), anchor: [H[0] - 1.2, H[1], H[2]], tag: 'NOTICE' });
+    set(dWin(S('calc') + 0.4, E('time') + 0.3), { svg: detailCalc(lin(S('calc') + 0.4, E('rows')), ramp(t, S('time'), S('time') + 1.2)), anchor: [H[0] - 1.2, H[1] - 0.4, H[2]], tag: 'CO' });
+    set(dWin(S('client') + 0.4, E('approve') + 0.3), { svg: detailChoice(lin(S('client') + 0.3, E('client')), win(t, S('trap6') + 0.5, S('approve') + 0.6, 0.3, 0.3), ramp(t, S('approve') + 0.6, S('approve') + 1.6)), anchor: [CL[0] + 0.6, 2.5, CL[2] + 0.9], tag: 'DECISION' });
+    set(dWin(S('rev') + 0.1, E('rev') + 0.4), { svg: detailRev(lin(S('rev') + 0.1, E('rev'))), anchor: headOf('proj'), tag: 'DOCUMENTS' });
+    set(dWin(S('track') + 0.2, E('track') + 0.4), { svg: detailTrack(lin(S('track') + 0.2, E('track') - 0.2)), anchor: [6, -1.5, FRONT], tag: 'DOCUMENTATION' });
+    set(dWin(S('follow') + 0.2, E('diff') + 0.4), { svg: detailFollow(lin(S('follow') + 0.2, E('follow')), ramp(t, S('diff'), S('diff') + 1.5)), anchor: [H[0] - 1.2, H[1], H[2]], tag: 'FOLLOW-UP' });
+    set(dWin(S('chain') + 0.1, E('chain') + 0.5), { svg: detailChain(lin(S('chain') + 0.1, E('chain') - 0.2)), anchor: [H[0] - 1.2, H[1], H[2]], tag: 'TRACEABILITY' });
+    set(dWin(S('notmoney') + 0.2, E('notmoney') + 0.4), { svg: detailPillars(lin(S('notmoney') + 1.2, E('notmoney'))), tag: 'THE BIG PICTURE' });
     {
       // the five lines of the motto land with the words
       const fr = [0, 0.2, 0.38, 0.62, 0.76];
@@ -625,12 +626,12 @@ export default function build({ THREE, kit, scene, T }) {
     const termOn = Math.max(0, ...TERMS.map(b => win(t, b.start - 0.3, Math.max(b.end + 0.9, b.end + 1.6), 0.25, 0.3)));
     const lab = (text, pos, a, b, color) => ({ text, pos, p: win(t, a, b, 0.3, 0.3), color });
     const labels = [
-      lab('BYGGHANDLING: BERG', [PA + 0.5, DESIGN_ROCK - 0.45, FRONT], S('rock') + 0.2, S('react') + 0.3, C.blue),
-      lab('VERKLIGT BERG', [4.8, -1.2, FRONT], S('rock') + 0.6, S('react') + 0.3, C.red),
-      lab('EJ DOKUMENTERAT', [4.8, 1.2, 1], S('trap1') + 0.4, S('react') + 0.2, C.red),
-      lab('AVVIKELSE', [4.8, -0.8, 1], S('react') + 0.4, E('react') + 0.4, C.orange),
+      lab('DRAWINGS: ROCK LEVEL', [PA + 0.5, DESIGN_ROCK - 0.45, FRONT], S('rock') + 0.2, S('react') + 0.3, C.blue),
+      lab('ACTUAL ROCK', [4.8, -1.2, FRONT], S('rock') + 0.6, S('react') + 0.3, C.red),
+      lab('NOT DOCUMENTED', [4.8, 1.2, 1], S('trap1') + 0.4, S('react') + 0.2, C.red),
+      lab('DEVIATION', [4.8, -0.8, 1], S('react') + 0.4, E('react') + 0.4, C.orange),
       ...DOCS.map((d, i) => lab(d.name, [d.ring[0], d.ring[1] + 0.75, d.ring[2]], S('collect') + i * (D('collect') / 8) + 0.6, S('hub') + 0.4, 'rgba(10,14,20,.78)')),
-      ...['OMFATTNING', 'KVALITET', 'TID', 'KOSTNAD'].map((n, i) => {
+      ...['SCOPE', 'QUALITY', 'TIME', 'COST'].map((n, i) => {
         const a = T.at('four', 0.4 + i * 0.14);
         return lab(n, [H[0] + (i % 2 ? 3.0 : -3.0), H[1] + (i < 2 ? 0.6 : -0.7), H[2]], a, S('shift') + 0.4, C.orange);
       }),
@@ -638,9 +639,9 @@ export default function build({ THREE, kit, scene, T }) {
         k === 'pl' ? S('org') + 0.6 : (k === 'prod' ? S('org') + 0.6 : S('experts') + 0.6), S('term3') + 0.2, 'rgba(10,14,20,.78)')),
       ...['pl', 'proj', 'prod', 'ue'].map((k, i) => lab(P[k].name, [P[k].pos[0], k === 'proj' ? 2.9 : 2.3, P[k].pos[2]],
         S('chain7') + 0.6 + i * D('chain7') * 0.18, S('rev') + 0.2, C.green)),
-      lab('BESTÄLLARE', [CL[0] + 0.6, 5.4, CL[2] - 0.6], S('send') + 1.2, S('trap6'), C.navy),
-      lab('STOPP – BESLUT SAKNAS', [8, 1.8, 1.6], S('trap6') + 0.6, S('rule') + 0.4, C.red),
-      { text: st.text ? `ÄTA-017 · ${st.text}` : '', pos: [H[0], H[1] + 1.3, H[2]], p: st.vis * cardIn * (detail ? 0 : 1) * (1 - termOn) * (1 - win(t, S('four'), S('shift') + 0.4, 0.3, 0.3)), color: st.c },
+      lab('CLIENT', [CL[0] + 0.6, 5.4, CL[2] - 0.6], S('send') + 1.2, S('trap6'), C.navy),
+      lab('STOP – NO DECISION', [8, 1.8, 1.6], S('trap6') + 0.6, S('rule') + 0.4, C.red),
+      { text: st.text ? `CO-017 · ${st.text}` : '', pos: [H[0], H[1] + 1.3, H[2]], p: st.vis * cardIn * (detail ? 0 : 1) * (1 - termOn) * (1 - win(t, S('four'), S('shift') + 0.4, 0.3, 0.3)), color: st.c },
     ];
 
     const flash = 0.35 * win(t, S('trap6') + 0.8, S('trap6') + 1.1, 0.05, 0.25) + 0.25 * win(t, S('approve') + 1.0, S('approve') + 1.3, 0.05, 0.25);

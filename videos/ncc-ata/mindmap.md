@@ -1,58 +1,35 @@
-# Så hanterar NCC ÄTA – från upptäckt till reglerat
+# How NCC handles change orders (ÄTA) – from discovery to settled
 
-Genomgående diorama: en BIM-liknande byggarbetsplats (gjuten platta, stomme, schakt med berg) i NCC-lik blå/vit färgsättning.
-Ett digitalt **ärendekort** (ÄTA-ärendet) följer med genom hela filmen och byter statusfärg:
-blå = information · orange = utredning · röd = stopp/beslut saknas · grön = godkänd/klar.
-Varje steg: visa först **fällan** (vad som händer om steget hoppas över, rött) → sedan **rätt sätt** → stegnamnet som stort kort.
+One construction-site diorama (pit, bedrock in cutaway, BIM ghost of the planned building) and one digital **case card** that
+follows the change through ten steps and changes status colour: blue = information · orange = under analysis ·
+red = stop / no decision · green = approved / done. Each step shows the trap (red) before the right way, then the step name.
 
-## 1. Ändring upptäcks — SEE: schakt grävs, berget dyker upp högre än i modellen; zonen pulserar orange i 3D-modellen
-- Produktionen ser att verkligheten inte stämmer med kontraktshandlingarna (här: berg högre än handlingen visar).
-- Fällan: man "löser det" tyst och fortsätter – ändringen blir osynlig.
-- Rätt: den som upptäcker reagerar direkt och flaggar till arbetsledningen → **Ändring upptäcks**.
+## 1. Change discovered — SEE: excavation hits bedrock 2 m higher than the drawings; deviation zone pulses in the model
+- Reality doesn't match the contract documents.
+- Trap: fix it quietly and keep digging – the change becomes invisible.
+- Right: react at once and flag it to site management → **CHANGE DISCOVERED**.
 
-## 2. Dokumentera — SEE: produktionen fryser (maskiner stannar, färgen avmättas); foto, ritning, inmätning, dagbok, mötesanteckning flyger in och dockar runt ärendekortet
-- Fånga vad som faktiskt har hänt: foto, film, ritning, BIM-vy, inmätning, dagbok, mötesanteckningar.
-- Allt samlas digitalt kring samma ärende i projektportalen.
-- Fällan: minnesbilder i efterhand håller inte vid en tvist → **Dokumentera vad som faktiskt har hänt**.
+## 2. Document — SEE: work pauses (cones, cooler light); photo, video, drawing, BIM, survey, diary, minutes fly in and dock on the case
+- Capture what actually happened, gathered digitally around one case.
+- Memories after the fact don't hold up → **DOCUMENT**.
 
-## 3. Analysera konsekvensen — SEE: projektorganisationen (ikoner) runt modellen; fyra kort OMFATTNING / KVALITET / TID / KOSTNAD tänds; tidplanstapel glider åt höger, kostnadsmätare stiger
-- Förändringen prövas mot fyra områden: omfattning, kvalitet, tid och kostnad.
-- Projektörer och berörda UE kopplas in där det behövs.
-- Ärendet blir orange: under utredning → **Vad förändras och vad blir konsekvensen?**
+## 3. Analyse the impact — SEE: team around the model; SCOPE / QUALITY / TIME / COST; schedule bar slides, cost rises
+- Designers and affected subcontractors brought in where needed → **ANALYSE**.
 
-## 4. Avisera beställaren — SEE: 2D-close-up där underrättelsen (UR) byggs rad för rad; skickas som ett kuvert-paket ut ur dioramat
-- UR byggs upp: bakgrund → vad har förändrats → föreslagen åtgärd → kostnad → tidspåverkan → bilagor och bevis.
-- Skickas till beställaren utan dröjsmål – inte när arbetet redan är gjort.
-- → **Avisera utan dröjsmål**.
+## 4. Notify the client — SEE: notice of change builds row by row, then flies to the client's office
+- Background → change → proposed action → cost → time impact → evidence; without delay → **NOTIFY**.
 
-## 5. Kalkylera ÄTA — SEE: 2D-kalkyl som summeras: arbete + material + maskiner + UE + övriga konsekvenser = ÄTA-kostnad; tidplanen analyseras bredvid
-- Innebär ändringen en kostnad kopplas en ÄTA till underrättelsen.
-- Kalkyl och tidsanalys görs parallellt – tid är också pengar.
-- → **Kostnad + tid + konsekvens**.
+## 5. Price the change — SEE: estimate adds up to the change order cost; schedule analysed in parallel → **ESTIMATE**
 
-## 6. Beställarens beslut — SEE: ärendet hos beställaren, tre vägar GODKÄND / KOMPLETTERA / AVVAKTA; fällan: grävmaskin startar ändå → allt blir rött; rätt: skriftligt godkännande → kortet blir grönt
-- Beställaren godkänner, begär komplettering eller avvaktar.
-- Arbetet startar normalt inte utan rätt avisering, beställning eller dokumenterat godkännande enligt kontraktet.
-- Vid godkännande blir ärendet grönt → **Skriftligt beslut**.
+## 6. The client decides — SEE: approve / more info / wait; trap: digger starts anyway → everything red; written approval → green
+- Work normally doesn't start without proper notice, an order or documented approval → **WRITTEN DECISION**.
 
-## 7. Kommunicera beslutet — SEE: grön puls vandrar Projektledning → Projektering → Produktion → UE; gammal ritning stämplas "ERSATT", ny version "GÄLLANDE"
-- Beslutet går tillbaka genom hela projektorganisationen.
-- Alla arbetar efter samma beslutade information; ändrade handlingar ersätts av aktuell bygghandling.
-- → **Rätt beslut till rätt personer**.
+## 7. Communicate — SEE: green pulse PM → design → production → subcontractor; Rev A superseded, Rev B valid → **COMMUNICATE**
 
-## 8. Utför ändringen — SEE: arbetsplatsen startar igen (färg tillbaka, maskiner rör sig), berget spräncks/schaktas enligt nytt underlag; små ikoner (dagbok, foto, tid, maskintid, material, UE) tickar in i ärendet
-- Arbetet görs enligt det godkända underlaget.
-- Dokumentationen fortsätter: dagbok, foton, arbetad tid, maskintid, material, UE-kostnader, faktisk framdrift.
-- → **Utför och dokumentera**.
+## 8. Build and document — SEE: site restarts, rock removed; diary, photos, hours, machines, materials, sub costs tick in → **BUILD AND DOCUMENT**
 
-## 9. Följ upp — SEE: 2D före/efter: tidplan, budget, prognos och ÄTA-/UR-register, ursprungligt läge (grått) mot nytt beslutat läge (grönt)
-- Den godkända ändringen arbetas in i produktionstidplan, produktionsbudget, prognos och ÄTA-/UR-register.
-- Skillnaden mellan ursprungligt och nytt beslutat läge syns tydligt.
-- → **Ändringen ska vara spårbar**.
+## 9. Follow up — SEE: schedule, budget, forecast and change register, original vs new approved plan → **TRACEABLE**
 
-## 10. Stäng ärendet — SEE: kameran drar ut, hela kedjan lyser upp nod för nod: Ändring → Dokumentation → Analys → UR → ÄTA → Beslut → Utförande → Uppföljning → Reglerat; status "ÄTA STÄNGD" (grön)
-- Ärendet regleras ekonomiskt och stängs.
-- ÄTA är inte bara pengar: kontrakt + teknik + tid + ekonomi + produktion.
-- Huvudbudskap: Upptäck tidigt. Avisera direkt. Beskriv konsekvensen. Få beslut. Dokumentera utfallet.
-
-Längd: ca 2:30–3:00 (10 steg). Format: 16:9 (intranät/Teams) + 9:16.
+## 10. Close — SEE: the whole chain lights up to SETTLED; status CHANGE CLOSED
+- Not just money: contract + engineering + time + finance + production.
+- Spot it early. Notify right away. Describe the impact. Get a decision. Document the outcome.

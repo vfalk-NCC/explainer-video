@@ -9,7 +9,7 @@ You turn a topic into a ~2-minute, English-narrated, 3D explainer with 2D close-
 Everything runs locally and free: Kokoro TTS (voice), three.js (3D), SVG (2D close-ups), Playwright + ffmpeg (export).
 
 **Always English** - narration, captions, term cards and on-screen labels - even when the brief is written in Swedish or another
-language. Don't ask about language and don't make a second-language version (a Swedish Piper voice was tested and rejected).
+language. Don't ask about language and don't make a second-language version (a Swedish voice was tested and rejected).
 Each video is delivered as exactly two MP4s: 9:16 and 16:9.
 
 Brief template for the user: `videos/BRIEF-TEMPLATE.md`.
@@ -83,7 +83,7 @@ Writing rules:
 }
 ```
 Beat options: `id` (unique, short - the scene uses it), `say`, `term` (shows the term card instead of a caption; kicker = text before the term),
-`pause` (seconds of silence after), `note` (short summary used in the mind map instead of `say`), `caption: false`, `voice`, `speed`.
+`pause` (seconds of silence after), `spoken` (text the voice reads instead of `say`, e.g. to spell out an abbreviation shown on screen), `note` (short summary used in the mind map instead of `say`), `caption: false`, `voice`, `speed`.
 After editing one line: `tools/tts.py videos/<slug> --only id1,id2` re-voices just those beats.
 
 ## scene.js API

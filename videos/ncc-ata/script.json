@@ -1,105 +1,103 @@
 {
-  "title": "Så hanterar NCC ÄTA",
-  "hook": "Från första upptäckten på arbetsplatsen till ett reglerat och stängt ÄTA-ärende – steg för steg.",
-  "engine": "piper",
-  "voice": "sv_SE-nst-medium",
-  "lang": "sv",
+  "title": "How NCC handles change orders (ÄTA)",
+  "hook": "From the first surprise on site to a settled, closed change order - step by step.",
+  "voice": "am_michael",
   "speed": 1.0,
   "leadIn": 0.4,
-  "gap": 0.28,
-  "chapterGap": 0.7,
+  "gap": 0.25,
+  "chapterGap": 0.65,
   "tail": 2.5,
   "chapters": [
     {
-      "title": "1. Ändring upptäcks",
+      "title": "1. A change is discovered",
       "beats": [
-        { "id": "intro", "say": "Det här är ett *ÄTA-ärende*, från första spadtaget till stängt ärende." },
-        { "id": "dig", "say": "Ni schaktar för grundläggningen, precis enligt *bygghandlingen*." },
-        { "id": "rock", "say": "Men berget ligger *två meter högre* än handlingarna visar." },
-        { "id": "trap1", "say": "Det enkla är att lösa det i tysthet och köra vidare. Då blir ändringen *osynlig*." },
-        { "id": "react", "say": "I stället reagerar du *direkt* och flaggar till arbetsledningen." },
-        { "id": "term1", "say": "Steg ett: *ändring upptäcks*.", "term": "ÄNDRING UPPTÄCKS" }
+        { "id": "intro", "say": "This is one *change order*, from the first shovel to a closed case." },
+        { "id": "dig", "say": "You're excavating for the foundation, exactly as the *drawings* say." },
+        { "id": "rock", "say": "But the bedrock sits *two meters higher* than the documents show." },
+        { "id": "trap1", "say": "The easy move is to fix it quietly and keep digging. Then the change becomes *invisible*." },
+        { "id": "react", "say": "Instead, you react *right away* and flag it to site management." },
+        { "id": "term1", "say": "Step one: *change discovered*.", "term": "CHANGE DISCOVERED" }
       ]
     },
     {
-      "title": "2. Dokumentera",
+      "title": "2. Document",
       "beats": [
-        { "id": "freeze", "say": "Produktionen i området *pausar*." },
-        { "id": "collect", "say": "Foto, film, ritning, BIM-modell, inmätning, dagbok och mötesanteckningar." },
-        { "id": "hub", "say": "Allt samlas *digitalt* kring samma ärende." },
-        { "id": "trap2", "say": "Minnesbilder i efterhand håller inte. *Fakta från stunden* gör det." },
-        { "id": "term2", "say": "Steg två: *dokumentera* vad som faktiskt har hänt.", "term": "DOKUMENTERA" }
+        { "id": "freeze", "say": "Work in the area *pauses*." },
+        { "id": "collect", "say": "Photos, video, drawings, the BIM model, survey data, the site diary and meeting notes." },
+        { "id": "hub", "say": "Everything is gathered *digitally* around one single case." },
+        { "id": "trap2", "say": "Memories after the fact don't hold up. *Facts from the moment* do." },
+        { "id": "term2", "say": "Step two: *document* what actually happened.", "term": "DOCUMENT" }
       ]
     },
     {
-      "title": "3. Analysera konsekvensen",
+      "title": "3. Analyse the impact",
       "beats": [
-        { "id": "org", "say": "Projektorganisationen samlas runt *modellen*." },
-        { "id": "four", "say": "Ändringen prövas mot fyra områden: *omfattning, kvalitet, tid och kostnad*." },
-        { "id": "shift", "say": "En aktivitet i tidplanen *flyttas*, och kostnaden börjar *röra sig*." },
-        { "id": "experts", "say": "Projektörer och berörda underentreprenörer kopplas in där det behövs.", "spoken": "Projektörer och berörda underentreprenörer kopplas in där det behövs." },
-        { "id": "term3", "say": "Steg tre: *analysera* konsekvensen.", "term": "ANALYSERA" }
+        { "id": "org", "say": "The project team gathers around the *model*." },
+        { "id": "four", "say": "The change is tested against four areas: *scope, quality, time and cost*." },
+        { "id": "shift", "say": "An activity in the schedule *slides*, and the cost starts to *move*." },
+        { "id": "experts", "say": "Designers and affected subcontractors are brought in where needed." },
+        { "id": "term3", "say": "Step three: *analyse* the impact.", "term": "ANALYSE" }
       ]
     },
     {
-      "title": "4. Avisera beställaren",
+      "title": "4. Notify the client",
       "beats": [
-        { "id": "ur", "say": "Nu skapas en digital *underrättelse*, en UR.", "spoken": "Nu skapas en digital underrättelse." },
-        { "id": "urparts", "say": "Bakgrund, vad som har förändrats, föreslagen åtgärd, kostnad, tidspåverkan och *bilagor*." },
-        { "id": "send", "say": "Den skickas till beställaren *utan dröjsmål*, inte när arbetet redan är gjort." },
-        { "id": "term4", "say": "Steg fyra: *avisera* beställaren.", "term": "AVISERA" }
+        { "id": "ur", "say": "Now you create a digital *notice of change* to the client." },
+        { "id": "urparts", "say": "Background, what changed, the proposed action, cost, time impact, and *evidence*." },
+        { "id": "send", "say": "It goes to the client *without delay*, not after the work is already done." },
+        { "id": "term4", "say": "Step four: *notify* the client.", "term": "NOTIFY" }
       ]
     },
     {
-      "title": "5. Kalkylera ÄTA",
+      "title": "5. Price the change",
       "beats": [
-        { "id": "calc", "say": "Innebär ändringen en kostnad, kopplas en *ÄTA* till underrättelsen." },
-        { "id": "rows", "say": "Arbete, material, maskiner, underentreprenörer och övriga konsekvenser blir en *ÄTA-kostnad*." },
-        { "id": "time", "say": "Samtidigt analyseras *tidplanen*. Tid är också pengar." },
-        { "id": "term5", "say": "Steg fem: kostnad, tid och konsekvens. *Kalkylera*.", "term": "KALKYLERA" }
+        { "id": "calc", "say": "If the change costs money, a *change order* is linked to the notice." },
+        { "id": "rows", "say": "Labour, materials, machines, subcontractors and other effects add up to the *change order cost*." },
+        { "id": "time", "say": "At the same time, the *schedule* is analysed. Time is money too." },
+        { "id": "term5", "say": "Step five: cost, time and consequence. *Estimate*.", "term": "ESTIMATE" }
       ]
     },
     {
-      "title": "6. Beställarens beslut",
+      "title": "6. The client decides",
       "beats": [
-        { "id": "client", "say": "Beställaren har tre vägar: *godkänn, komplettera eller avvakta*." },
-        { "id": "trap6", "say": "Startar ni arbetet innan beslutet finns, står ni *utan stöd* i kontraktet." },
-        { "id": "rule", "say": "Arbetet startar normalt inte utan rätt avisering, beställning eller *dokumenterat godkännande*." },
-        { "id": "approve", "say": "Här kommer ett skriftligt godkännande. Ärendet blir *grönt*." },
-        { "id": "term6", "say": "Steg sex: *skriftligt beslut*.", "term": "SKRIFTLIGT BESLUT" }
+        { "id": "client", "say": "The client has three options: *approve, request more, or wait*." },
+        { "id": "trap6", "say": "Start the work before there's a decision, and the contract *won't back you*." },
+        { "id": "rule", "say": "Work normally doesn't start without proper notice, an order, or *documented approval*." },
+        { "id": "approve", "say": "Here comes a written approval. The case turns *green*." },
+        { "id": "term6", "say": "Step six: a *written decision*.", "term": "WRITTEN DECISION" }
       ]
     },
     {
-      "title": "7. Kommunicera beslutet",
+      "title": "7. Communicate the decision",
       "beats": [
-        { "id": "chain7", "say": "Beslutet går tillbaka genom organisationen: projektledning, projektering, produktion och *underentreprenör*." },
-        { "id": "rev", "say": "Den gamla ritningen *ersätts*. Den nya bygghandlingen är den enda *gällande*." },
-        { "id": "term7", "say": "Steg sju: rätt beslut till *rätt personer*.", "term": "KOMMUNICERA" }
+        { "id": "chain7", "say": "The decision travels back through the team: project management, design, production and the *subcontractor*." },
+        { "id": "rev", "say": "The old drawing is *superseded*. The new revision is the only one *valid*." },
+        { "id": "term7", "say": "Step seven: the right decision to the *right people*.", "term": "COMMUNICATE", "kicker": "STEP SEVEN" }
       ]
     },
     {
-      "title": "8. Utför ändringen",
+      "title": "8. Do the work",
       "beats": [
-        { "id": "restart", "say": "Arbetsplatsen *startar igen*, enligt det godkända underlaget." },
-        { "id": "track", "say": "Och dokumentationen fortsätter: dagbok, foton, arbetad tid, maskintid, material och *UE-kostnader*.", "spoken": "Och dokumentationen fortsätter: dagbok, foton, arbetad tid, maskintid, material och kostnader för underentreprenörer." },
-        { "id": "term8", "say": "Steg åtta: *utför och dokumentera*.", "term": "UTFÖR OCH DOKUMENTERA" }
+        { "id": "restart", "say": "The site *starts up again*, following the approved documents." },
+        { "id": "track", "say": "And the documentation keeps going: diary, photos, labour hours, machine hours, materials and *subcontractor costs*." },
+        { "id": "term8", "say": "Step eight: *build and document*.", "term": "BUILD AND DOCUMENT" }
       ]
     },
     {
-      "title": "9. Följ upp",
+      "title": "9. Follow up",
       "beats": [
-        { "id": "follow", "say": "Ändringen arbetas in i tidplan, budget, prognos och *ÄTA-registret*." },
-        { "id": "diff", "say": "Ursprungligt läge och nytt beslutat läge syns *sida vid sida*." },
-        { "id": "term9", "say": "Steg nio: ändringen ska vara *spårbar*.", "term": "SPÅRBAR" }
+        { "id": "follow", "say": "The change goes into the schedule, the budget, the forecast and the *change register*." },
+        { "id": "diff", "say": "The original plan and the new approved plan sit *side by side*." },
+        { "id": "term9", "say": "Step nine: the change must be *traceable*.", "term": "TRACEABLE" }
       ]
     },
     {
-      "title": "10. Stäng ärendet",
+      "title": "10. Close the case",
       "beats": [
-        { "id": "chain", "say": "Ändring, dokumentation, analys, underrättelse, ÄTA, beslut, utförande, uppföljning och *reglerat*." },
-        { "id": "closed", "say": "Ärendet kan *stängas*.", "term": "ÄTA STÄNGD", "kicker": "STEG TIO" },
-        { "id": "notmoney", "say": "ÄTA handlar inte bara om pengar. Det är *kontrakt, teknik, tid, ekonomi och produktion*." },
-        { "id": "motto", "say": "Upptäck tidigt. Avisera direkt. Beskriv konsekvensen. Få beslut. *Dokumentera utfallet*." }
+        { "id": "chain", "say": "Change, documentation, analysis, notice, change order, decision, execution, follow-up, and *settled*." },
+        { "id": "closed", "say": "The case can be *closed*.", "term": "CHANGE CLOSED", "kicker": "STEP TEN" },
+        { "id": "notmoney", "say": "Change orders aren't just about money. They're *contract, engineering, time, finance and production*." },
+        { "id": "motto", "say": "Spot it early. Notify right away. Describe the impact. Get a decision. *Document the outcome*." }
       ]
     }
   ]

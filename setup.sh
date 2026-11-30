@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 npm install
 python3 -m venv .venv
-.venv/bin/pip install -q kokoro-onnx soundfile piper-tts scipy
+.venv/bin/pip install -q kokoro-onnx soundfile
 mkdir -p models
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do
   [ -s "models/$f" ] || curl -fSL -o "models/$f" "https://huggingface.co/fastrtc/kokoro-onnx/resolve/main/$f"
