@@ -1,0 +1,106 @@
+{
+  "title": "Så hanterar NCC ÄTA",
+  "hook": "Från första upptäckten på arbetsplatsen till ett reglerat och stängt ÄTA-ärende – steg för steg.",
+  "engine": "piper",
+  "voice": "sv_SE-nst-medium",
+  "lang": "sv",
+  "speed": 1.0,
+  "leadIn": 0.4,
+  "gap": 0.28,
+  "chapterGap": 0.7,
+  "tail": 2.5,
+  "chapters": [
+    {
+      "title": "1. Ändring upptäcks",
+      "beats": [
+        { "id": "intro", "say": "Det här är ett *ÄTA-ärende*, från första spadtaget till stängt ärende." },
+        { "id": "dig", "say": "Ni schaktar för grundläggningen, precis enligt *bygghandlingen*." },
+        { "id": "rock", "say": "Men berget ligger *två meter högre* än handlingarna visar." },
+        { "id": "trap1", "say": "Det enkla är att lösa det i tysthet och köra vidare. Då blir ändringen *osynlig*." },
+        { "id": "react", "say": "I stället reagerar du *direkt* och flaggar till arbetsledningen." },
+        { "id": "term1", "say": "Steg ett: *ändring upptäcks*.", "term": "ÄNDRING UPPTÄCKS" }
+      ]
+    },
+    {
+      "title": "2. Dokumentera",
+      "beats": [
+        { "id": "freeze", "say": "Produktionen i området *pausar*." },
+        { "id": "collect", "say": "Foto, film, ritning, BIM-modell, inmätning, dagbok och mötesanteckningar." },
+        { "id": "hub", "say": "Allt samlas *digitalt* kring samma ärende." },
+        { "id": "trap2", "say": "Minnesbilder i efterhand håller inte. *Fakta från stunden* gör det." },
+        { "id": "term2", "say": "Steg två: *dokumentera* vad som faktiskt har hänt.", "term": "DOKUMENTERA" }
+      ]
+    },
+    {
+      "title": "3. Analysera konsekvensen",
+      "beats": [
+        { "id": "org", "say": "Projektorganisationen samlas runt *modellen*." },
+        { "id": "four", "say": "Ändringen prövas mot fyra områden: *omfattning, kvalitet, tid och kostnad*." },
+        { "id": "shift", "say": "En aktivitet i tidplanen *flyttas*, och kostnaden börjar *röra sig*." },
+        { "id": "experts", "say": "Projektörer och berörda underentreprenörer kopplas in där det behövs.", "spoken": "Projektörer och berörda underentreprenörer kopplas in där det behövs." },
+        { "id": "term3", "say": "Steg tre: *analysera* konsekvensen.", "term": "ANALYSERA" }
+      ]
+    },
+    {
+      "title": "4. Avisera beställaren",
+      "beats": [
+        { "id": "ur", "say": "Nu skapas en digital *underrättelse*, en UR.", "spoken": "Nu skapas en digital underrättelse." },
+        { "id": "urparts", "say": "Bakgrund, vad som har förändrats, föreslagen åtgärd, kostnad, tidspåverkan och *bilagor*." },
+        { "id": "send", "say": "Den skickas till beställaren *utan dröjsmål*, inte när arbetet redan är gjort." },
+        { "id": "term4", "say": "Steg fyra: *avisera* beställaren.", "term": "AVISERA" }
+      ]
+    },
+    {
+      "title": "5. Kalkylera ÄTA",
+      "beats": [
+        { "id": "calc", "say": "Innebär ändringen en kostnad, kopplas en *ÄTA* till underrättelsen." },
+        { "id": "rows", "say": "Arbete, material, maskiner, underentreprenörer och övriga konsekvenser blir en *ÄTA-kostnad*." },
+        { "id": "time", "say": "Samtidigt analyseras *tidplanen*. Tid är också pengar." },
+        { "id": "term5", "say": "Steg fem: kostnad, tid och konsekvens. *Kalkylera*.", "term": "KALKYLERA" }
+      ]
+    },
+    {
+      "title": "6. Beställarens beslut",
+      "beats": [
+        { "id": "client", "say": "Beställaren har tre vägar: *godkänn, komplettera eller avvakta*." },
+        { "id": "trap6", "say": "Startar ni arbetet innan beslutet finns, står ni *utan stöd* i kontraktet." },
+        { "id": "rule", "say": "Arbetet startar normalt inte utan rätt avisering, beställning eller *dokumenterat godkännande*." },
+        { "id": "approve", "say": "Här kommer ett skriftligt godkännande. Ärendet blir *grönt*." },
+        { "id": "term6", "say": "Steg sex: *skriftligt beslut*.", "term": "SKRIFTLIGT BESLUT" }
+      ]
+    },
+    {
+      "title": "7. Kommunicera beslutet",
+      "beats": [
+        { "id": "chain7", "say": "Beslutet går tillbaka genom organisationen: projektledning, projektering, produktion och *underentreprenör*." },
+        { "id": "rev", "say": "Den gamla ritningen *ersätts*. Den nya bygghandlingen är den enda *gällande*." },
+        { "id": "term7", "say": "Steg sju: rätt beslut till *rätt personer*.", "term": "KOMMUNICERA" }
+      ]
+    },
+    {
+      "title": "8. Utför ändringen",
+      "beats": [
+        { "id": "restart", "say": "Arbetsplatsen *startar igen*, enligt det godkända underlaget." },
+        { "id": "track", "say": "Och dokumentationen fortsätter: dagbok, foton, arbetad tid, maskintid, material och *UE-kostnader*.", "spoken": "Och dokumentationen fortsätter: dagbok, foton, arbetad tid, maskintid, material och kostnader för underentreprenörer." },
+        { "id": "term8", "say": "Steg åtta: *utför och dokumentera*.", "term": "UTFÖR OCH DOKUMENTERA" }
+      ]
+    },
+    {
+      "title": "9. Följ upp",
+      "beats": [
+        { "id": "follow", "say": "Ändringen arbetas in i tidplan, budget, prognos och *ÄTA-registret*." },
+        { "id": "diff", "say": "Ursprungligt läge och nytt beslutat läge syns *sida vid sida*." },
+        { "id": "term9", "say": "Steg nio: ändringen ska vara *spårbar*.", "term": "SPÅRBAR" }
+      ]
+    },
+    {
+      "title": "10. Stäng ärendet",
+      "beats": [
+        { "id": "chain", "say": "Ändring, dokumentation, analys, underrättelse, ÄTA, beslut, utförande, uppföljning och *reglerat*." },
+        { "id": "closed", "say": "Ärendet kan *stängas*.", "term": "ÄTA STÄNGD", "kicker": "STEG TIO" },
+        { "id": "notmoney", "say": "ÄTA handlar inte bara om pengar. Det är *kontrakt, teknik, tid, ekonomi och produktion*." },
+        { "id": "motto", "say": "Upptäck tidigt. Avisera direkt. Beskriv konsekvensen. Få beslut. *Dokumentera utfallet*." }
+      ]
+    }
+  ]
+}

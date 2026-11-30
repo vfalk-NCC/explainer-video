@@ -26,6 +26,28 @@ def load_kokoro():
     return Kokoro(m, v)
 
 
+class PiperTTS:
+    """Piper (MIT) for languages Kokoro lacks, e.g. Swedish: "engine": "piper", "voice": "sv_SE-nst-medium"."""
+    def __init__(self, voice):
+        from piper import PiperVoice
+        m = os.path.join(ROOT, "models", voice + ".onnx")
+        if not os.path.exists(m):
+            sys.exit(f"Piper voice missing: models/{voice}.onnx (+ .onnx.json) from huggingface.co/rhasspy/piper-voices")
+        self.v = PiperVoice.load(m)
+
+    def create(self, text, voice=None, speed=1.0, lang=None):
+        from piper import SynthesisConfig
+        from scipy.signal import resample_poly
+        cfg = SynthesisConfig(length_scale=1.0 / speed)
+        x = np.concatenate([c.audio_float_array for c in self.v.synthesize(text, syn_config=cfg)])
+        sr = self.v.config.sample_rate
+        if sr != SR:
+            from math import gcd
+            g = gcd(SR, sr)
+            x = resample_poly(x, SR // g, sr // g)
+        return x.astype(np.float32), SR
+
+
 def trim(x, thr=0.004):
     """Trim leading/trailing near-silence so pauses are fully controlled by the script."""
     idx = np.where(np.abs(x) > thr)[0]
@@ -58,7 +80,9 @@ def main():
     chapter_gap = script.get("chapterGap", 0.5)
     only = set(args.only.split(",")) if args.only else None
 
-    kokoro = load_kokoro()
+    engine = script.get("engine", "kokoro")
+    kokoro = PiperTTS(voice) if engine == "piper" else load_kokoro()
+    lang = script.get("lang", "en-us")
     timings = {"voice": voice, "speed": speed, "beats": [], "chapters": []}
     pieces = [np.zeros(int(lead * SR), dtype=np.float32)]
     t = lead
@@ -68,11 +92,11 @@ def main():
         for bi, beat in enumerate(ch["beats"]):
             text = beat["say"]
             # the TTS reads text; strip emphasis markers like *word*
-            spoken = re.sub(r"[*_]", "", text)
+            spoken = beat.get("spoken") or re.sub(r"[*_]", "", text)
             wav_path = os.path.join(beats_dir, f"{beat['id']}.wav")
             if only is None or beat["id"] in only or not os.path.exists(wav_path):
                 samples, sr = kokoro.create(spoken, voice=beat.get("voice", voice),
-                                            speed=beat.get("speed", speed), lang="en-us")
+                                            speed=beat.get("speed", speed), lang=lang)
                 assert sr == SR
                 samples = trim(samples.astype(np.float32))
                 sf.write(wav_path, samples, SR)
