@@ -17,7 +17,9 @@ Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Re
 
 ## Workflow (follow in order, with the two approval stops)
 
-0. **Brief.** The user's input follows `videos/BRIEF-TEMPLATE.md` or is free text (an email, a list). Map it onto the template's
+0. **Brief.** If the skill is started without a topic, or the user asks for the template ("mallen", "brief template"), reply
+   with the full content of `videos/BRIEF-TEMPLATE.md` as a copyable code block and wait for it to come back filled in.
+   The user's input follows `videos/BRIEF-TEMPLATE.md` or is free text (an email, a list). Map it onto the template's
    points. Topic, purpose and audience are needed; for the user's own company process also "must be included". If any of those
    are missing, ask for them all in ONE question, then go on. Never invent internal rules, figures or names; on-screen figures
    the brief doesn't give are labelled EXAMPLE. Respect "must NOT be included". Save the brief as `videos/<slug>/brief.md`.
