@@ -2,6 +2,7 @@
 //
 //   node tools/render.mjs <slug> [--aspect 9x16|16x9|1x1|all] [--fps 30] [--crf 17] [--from 0 --to 10]
 //   node tools/render.mjs <slug> --stills 3,12.5,40      (PNG snapshots for review, no video)
+//   node tools/render.mjs <slug> --check                  (only the z-fighting + collision checks; they also run before every render)
 //   node tools/render.mjs <slug> --workers 3              (parallel browser pages, then lossless concat)
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -32,11 +33,11 @@ const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl', '--disable-web-security'],
 });
 
-async function openPage(aspect) {
+async function openPage(aspect, extra = '') {
   const page = await browser.newPage({ viewport: { width: 100, height: 100 }, deviceScaleFactor: 1 });
   page.on('console', m => { if (!m.text().includes('GL Driver') && (m.type() === 'error' || m.type() === 'warning')) console.log('  [page]', m.text()); });
   page.on('pageerror', e => console.log('  [page error]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/engine/player.html?v=${slug}&render=1&aspect=${aspect}`);
+  await page.goto(`http://127.0.0.1:${port}/engine/player.html?v=${slug}&render=1&aspect=${aspect}${extra}`);
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
   const [w, h] = await page.evaluate(() => window.__size);
   await page.setViewportSize({ width: w, height: h });
@@ -74,11 +75,19 @@ const ticker = setInterval(() => {
 }, 2000);
 
 try {
+  { // z-fighting check: coplanar faces that would flicker in the video
+    const { page } = await openPage(aspects[0], '&zcheck=1');
+    const z = await page.evaluate(() => window.__zfight || []), mo = await page.evaluate(() => window.__motion || []);
+    await page.close();
+    console.log(z.length ? `  !! ${z.length} z-fighting risk(s) - fix before rendering:\n` + z.map(l => '     ' + l).join('\n') : '  z-check: no coplanar faces');
+    console.log(mo.length ? `  !! ${mo.length} collision(s) - fix before rendering:\n` + mo.map(l => '     ' + l).join('\n') : '  motion-check: no collisions');
+    if (argv.includes('--zcheck') || argv.includes('--check')) { clearInterval(ticker); await browser.close(); server.close(); process.exit(z.length || mo.length ? 2 : 0); }
+  }
   if (stills) {
     for (const aspect of aspects) {
       const { page } = await openPage(aspect);
       for (const t of stills.split(',').map(Number)) {
-        const file = path.join(outDir, `still_${aspect}_${t.toFixed(1)}.png`);
+        const file = path.join(outDir, `still_${aspect}_${+t.toFixed(3)}.png`);
         fs.writeFileSync(file, await grab(page, t));
         console.log('  ' + file);
       }

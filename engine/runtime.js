@@ -77,7 +77,7 @@ function need(id) { if (!byId[id]) throw new Error(`Unknown beat id "${id}"`); r
 
 // ---------------------------------------------------------------- three
 const canvas = $('#gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true }); // log depth: no z-fighting flicker between near-coplanar faces
 renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true;
@@ -87,7 +87,7 @@ renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 500);
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.5, 500);
 const kit = createKit(THREE, { scene, renderer, camera, W, H, orient: ORIENT });
 
 const mod = await import(new URL(PATHS.scene, location.href).href);
@@ -234,6 +234,7 @@ function drawSky(sky) {
 // ---------------------------------------------------------------- frame
 const tgt = new THREE.Vector3();
 function frame(t) {
+  kit.time.value = t; // animated materials (water) follow the timeline, so seeking stays deterministic
   const out = sceneApi.update(t) || {};
   const cam = out.camera;
   if (cam) {
@@ -259,6 +260,119 @@ function frame(t) {
   drawLabels(out.labels);
   flashEl.style.opacity = out.flash ?? 0;
 }
+
+// ---------------------------------------------------------------- z-fighting check
+// Two opaque faces that point the same way and lie (almost) in the same plane flicker as the camera moves.
+// Checks every box and every extruded profile's front/back face at a few times and warns once per pair.
+function zFightCheck(times, eps = 0.025) {
+  const faces = [], seen = new Set(), found = [];
+  const box = new THREE.Box3(), v = new THREE.Vector3();
+  const label = (o) => o.name || `${o.geometry.type === 'BoxGeometry' ? 'box' : 'profile'} #${o.material.color?.getHexString() ?? '?'} @(${o.getWorldPosition(v).toArray().map(n => n.toFixed(2)).join(', ')})`;
+  const inPoly = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  // overlap of two z-faces of extruded profiles: sample the shared bounding rectangle against both outlines
+  const profileOverlap = (f, g) => {
+    const x0 = Math.max(f.min.x, g.min.x), x1 = Math.min(f.max.x, g.max.x), y0 = Math.max(f.min.y, g.min.y), y1 = Math.min(f.max.y, g.max.y);
+    const pf = f.o.userData.profile, pg = g.o.userData.profile, N = 48; let n = 0;
+    const off = (o) => o.getWorldPosition(new THREE.Vector3()).applyQuaternion(f.q.clone().invert());
+    const of = off(f.o), og = off(g.o);
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const x = x0 + (i + 0.5) / N * (x1 - x0), y = y0 + (j + 0.5) / N * (y1 - y0);
+      if ((!pf || inPoly(pf, x - of.x, y - of.y)) && (!pg || inPoly(pg, x - og.x, y - og.y))) n++;
+    }
+    return n / (N * N) * (x1 - x0) * (y1 - y0);
+  };
+  for (const t of times) {
+    sceneApi.update(t); scene.updateMatrixWorld(true);
+    faces.length = 0;
+    scene.traverse(o => {
+      if (!o.isMesh || o.isInstancedMesh || !o.visible || !o.geometry) return;
+      let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false;
+      const m = o.material; if (!vis || !m || m.transparent || m.visible === false) return;
+      const type = o.geometry.type;
+      if (type !== 'BoxGeometry' && type !== 'ExtrudeGeometry') return;
+      // measure each part in its own rotated frame, so tilted groups (cards, machines) are checked exactly;
+      // only parts with the same world rotation are compared
+      const q = o.getWorldQuaternion(new THREE.Quaternion());
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const toFrame = new THREE.Matrix4().makeRotationFromQuaternion(q.clone().invert()).multiply(o.matrixWorld);
+      box.copy(o.geometry.boundingBox).applyMatrix4(toFrame);
+      const axes = type === 'BoxGeometry' ? [0, 1, 2] : [2];
+      for (const a of axes) for (const side of [-1, 1]) {
+        const at = side < 0 ? box.min.getComponent(a) : box.max.getComponent(a);
+        faces.push({ o, q, a, side, at, k: o.getWorldScale(new THREE.Vector3()).toArray().reduce((m, x) => Math.min(m, Math.abs(x)), 1), min: box.min.clone(), max: box.max.clone() });
+      }
+    });
+    for (let i = 0; i < faces.length; i++) for (let j = i + 1; j < faces.length; j++) {
+      const f = faces[i], g = faces[j];
+      // tolerance shrinks with the parts' scale: a model shown at 30 % may keep its layers 30 % as far apart
+      const tol = eps * Math.max(0.25, Math.min(f.k, g.k));
+      if (f.o === g.o || f.a !== g.a || f.side !== g.side || Math.abs(f.at - g.at) > tol || Math.abs(f.q.dot(g.q)) < 1 - 1e-9) continue;
+      let area = 1;
+      for (let k = 0; k < 3; k++) if (k !== f.a) area *= Math.max(0, Math.min(f.max.getComponent(k), g.max.getComponent(k)) - Math.max(f.min.getComponent(k), g.min.getComponent(k)));
+      if (area >= 1e-4 && (f.o.userData.profile || g.o.userData.profile) && f.a === 2) area = profileOverlap(f, g);
+      if (area < 1e-3) continue;
+      const key = [f.o.uuid, g.o.uuid, f.a, f.side].sort().join();
+      if (seen.has(key)) continue; seen.add(key);
+      found.push(`z-fighting risk at t=${t.toFixed(1)}: ${label(f.o)} and ${label(g.o)}, ${'xyz'[f.a]}${f.side > 0 ? '+' : '-'} faces ${Math.abs(f.at - g.at).toFixed(3)} apart - move one >= ${eps} out or make it thinner/thicker`);
+    }
+  }
+  return found;
+}
+// ---------------------------------------------------------------- motion check
+// Objects marked with kit.solid(obj, name, mayEnter) must not pass through each other. Samples points inside every part
+// of one solid and tests them against the parts of every other solid (exact outline for profiles, box for the rest).
+function motionCheck(times, inset = 0.05) {
+  const roots = []; scene.traverse(o => { if (o.userData.solid) roots.push(o); });
+  if (roots.length < 2) return [];
+  const found = new Map(), v = new THREE.Vector3(), bb = new THREE.Box3();
+  const inPoly = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const allowOf = (o, root) => { const a = new Set(root.userData.mayEnter || []); for (let p = o; p && p !== root; p = p.parent) (p.userData.mayEnter || []).forEach(x => a.add(x)); return a; };
+  const nameOf = (o, root) => { for (let p = o; p && p !== root; p = p.parent) if (p.name) return p.name; return 'body'; };
+  for (const t of times) {
+    sceneApi.update(t); kit.time.value = t; scene.updateMatrixWorld(true);
+    const parts = roots.map(root => {
+      const list = [];
+      root.traverse(o => {
+        let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false;
+        if (!vis || !o.isMesh || o.isInstancedMesh || !o.geometry) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const g = o.geometry.boundingBox, inv = o.matrixWorld.clone().invert();
+        const world = bb.copy(g).applyMatrix4(o.matrixWorld).clone();
+        const pts = [];
+        const ax = [0, 1, 2].map(k => { const lo = g.min.getComponent(k), hi = g.max.getComponent(k); return hi - lo < 2 * inset + 0.02 ? [(lo + hi) / 2] : [lo + inset, (lo + hi) / 2, hi - inset]; });
+        for (const x of ax[0]) for (const y of ax[1]) for (const z of ax[2]) pts.push(new THREE.Vector3(x, y, z).applyMatrix4(o.matrixWorld));
+        list.push({ o, inv, world, pts, g, allow: allowOf(o, root), label: nameOf(o, root) });
+      });
+      return { root, name: root.userData.solid, list, box: new THREE.Box3().setFromObject(root) };
+    });
+    for (const A of parts) for (const B of parts) {
+      if (A === B || A.name === B.name || !A.box.intersectsBox(B.box)) continue;
+      for (const a of A.list) {
+        if (a.allow.has(B.name)) continue;
+        for (const p of a.pts) {
+          let hit = null;
+          for (const b of B.list) {
+            if (!b.world.containsPoint(p)) continue;
+            v.copy(p).applyMatrix4(b.inv);
+            const pr = b.o.userData.profile, g = b.g;
+            const inside = pr ? inPoly(pr, v.x, v.y + 0.03) && inPoly(pr, v.x, v.y - 0.03) && v.z > g.min.z + inset && v.z < g.max.z - inset
+              : v.x > g.min.x + 0.03 && v.x < g.max.x - 0.03 && v.y > g.min.y + 0.03 && v.y < g.max.y - 0.03 && v.z > g.min.z + 0.03 && v.z < g.max.z - 0.03;
+            if (inside) { hit = b; break; }
+          }
+          if (hit) {
+            const key = `${A.name}.${a.label}>${B.name}.${hit.label}`;
+            if (!found.has(key)) found.set(key, { t, p: p.toArray().map(n => n.toFixed(1)).join(', '), ts: new Set() });
+            found.get(key).ts.add(t); break;
+          }
+        }
+      }
+    }
+  }
+  return [...found].map(([k, f]) => `collision from t=${f.t.toFixed(1)} (at ${f.ts.size} of ${times.length} sampled times): ${k.replace('>', ' goes into ')} at (${f.p})`);
+}
+if (RENDER) window.__debug = { scene, sceneApi, kit };
+window.__motion = qs.has('zcheck') ? motionCheck(Array.from({ length: 120 }, (_, k) => (k + 0.5) / 120 * DURATION)) : null;
+window.__zfight = qs.has('zcheck') ? zFightCheck(Array.from({ length: 40 }, (_, k) => (k + 0.5) / 40 * DURATION)) : null;
 
 // ---------------------------------------------------------------- render API
 await document.fonts.load('900 40px Inter');

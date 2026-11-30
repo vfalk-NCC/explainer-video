@@ -68,7 +68,7 @@ def main():
         for bi, beat in enumerate(ch["beats"]):
             text = beat["say"]
             # the TTS reads text; strip emphasis markers like *word*
-            spoken = re.sub(r"[*_]", "", text)
+            spoken = beat.get("spoken") or re.sub(r"[*_]", "", text)
             wav_path = os.path.join(beats_dir, f"{beat['id']}.wav")
             if only is None or beat["id"] in only or not os.path.exists(wav_path):
                 samples, sr = kokoro.create(spoken, voice=beat.get("voice", voice),
