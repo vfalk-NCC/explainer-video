@@ -1,0 +1,55 @@
+PROMPT: SKAPA EN FÖRKLARINGSVIDEO (explainer-video-skillen)
+==========================================================
+
+Så här använder du den:
+1. Starta en ny Claude Code-session på repot vfalk-ncc/explainer-video
+   (i molnet: välj miljön "explainer-video", den släpper igenom Hugging Face).
+2. Kopiera mallen nedan, fyll i hakparenteserna och skicka den.
+   Stryk rader du inte behöver – ämne och steg räcker gott.
+
+
+--------------------------- KOPIERA HÄRIFRÅN ---------------------------
+
+/explainer-video
+
+Gör en förklaringsvideo om: [ÄMNE, t.ex. "hur losshållning av berg går till i projekt NSV i Gällivare"]
+
+Projekt / kund som får nämnas: [t.ex. "LKAB:s nya sorteringsverk, NCC" – eller "inga namn"]
+
+Visa processen steg för steg:
+1. [steg]
+2. [steg]
+3. [steg]
+...
+[sista steget = det färdiga resultatet och hur det stämmer mot planen/modellen]
+
+Viktigt att få med / fakta från oss (valfritt):
+- [siffror, toleranser, maskintyper, metoder vi använder på plats]
+- [saker som INTE ska visas eller sägas]
+
+Typ av ämne: [process – "hur går det till"]  ELLER  [fysik/design – "varför ser det ut så här"]
+Serie? [nej]  ELLER  [ja, X avsnitt: avsnitt 1 = ..., avsnitt 2 = ...]
+
+Arbeta enligt skillen:
+- Engelsk berättarröst (Kokoro) och engelska textremsor, även om jag skriver på svenska.
+- Husstilen: kapitel som "frestande genväg -> går fel (skak + spola tillbaka) -> så görs det på riktigt
+  -> gul term-skylt", du-form i presens, stora textremsor med gula nyckelord, 2D-närbilder,
+  avslutning som kopplar till något man sett i verkligheten. Ca 2–2,5 min.
+- Ta med alla mina steg i min ordning (gruppera dem i 5–6 kapitel).
+- Mindmap: publicera den som HTML, ge mig länken och kör vidare utan att vänta.
+- Stanna EN gång: visa ett kontaktark med granskningsbilder innan fullrendering.
+- Rendera båda formaten: 9:16 (Reels/Shorts/TikTok) och 16:9 (YouTube).
+- Leverera: båda MP4-filerna, HTML-versionen som länk, chapters.txt (YouTube-beskrivning) och mindmap.
+- Committa och pusha till main när det är klart.
+
+---------------------------- KOPIERA HIT -------------------------------
+
+
+TIPS
+- Ju konkretare steg, desto bättre video. Skriv stegen som du skulle förklara dem för en ny kollega.
+- Siffror visas bara om de går att belägga. Ge egna siffror om du vill ha dem med.
+- Vill du ändra något efteråt räcker t.ex.:
+  "Ändra repliken i kapitel 3 till ... och rendera om" eller
+  "Kameran är för nära i steget med borriggen – dra ut den och rendera om 9:16".
+- Referensvideor i repot: videos/dam-engineering (varför-ämnen) och
+  videos/nsv-rock-excavation (process/byggarbetsplats).
