@@ -15,6 +15,10 @@ export default function build({ THREE, kit, scene, T }) {
   const hill = kit.box(XR - XL, 12, 5, mat.rock, [(XL + XR) / 2, 0.5, Z0 - 2.5]);
   const hillTop = kit.box(XR - XL + 0.06, 0.25, 5.06, mat.grass, [(XL + XR) / 2, 6.63, Z0 - 2.5]); // sits on the hill, sides 3 cm proud: no shared faces
   scene.add(hill, hillTop);
+  for (let i = 0; i < 9; i++) { // trees along the ridge behind the valley
+    const tr = kit.models.tree({ seed: i * 7 + 3, height: 1.3 + rand(i, 61) * 0.9, color: i % 3 ? 0x5f9e4f : 0x4f8a45 });
+    tr.position.set(XL + 1.5 + i * (XR - XL - 3) / 8 + (rand(i, 62) - 0.5), 6.75, Z0 - 1.2 - rand(i, 63) * 2.6); scene.add(tr);
+  }
 
   const mud = kit.profile(mat.mud, Z0, Z1);
   const bedrock = kit.profile(mat.bedrock, Z0, Z1);
@@ -30,10 +34,10 @@ export default function build({ THREE, kit, scene, T }) {
   const cutoff = kit.profile(mat.concreteLight, Z0 - 0.09, Z1 + 0.09);
   scene.add(trench, cutoff);
 
-  const lake = kit.profile(mat.water, Z0, Z1 - 0.01, { cast: false, receive: false });
-  const river = kit.profile(mat.water, Z0, Z1 - 0.01, { cast: false, receive: false });
-  const sheet = kit.profile(mat.water.clone(), Z0, Z1 - 0.01, { cast: false, receive: false });
-  const chuteWater = kit.profile(mat.water.clone(), -SZ + 0.02, SZ - 0.02, { cast: false, receive: false });
+  const lake = kit.profile(kit.water({ top: 5, bottom: -0.5 }), Z0, Z1 - 0.01, { cast: false, receive: false });
+  const river = kit.profile(kit.water({ top: 1.4, bottom: -1.5 }), Z0, Z1 - 0.01, { cast: false, receive: false });
+  const sheet = kit.profile(kit.water({ top: 5, bottom: 0, waves: 2.5 }), Z0, Z1 - 0.01, { cast: false, receive: false });
+  const chuteWater = kit.profile(kit.water({ top: 5, bottom: 0, waves: 2.5 }), -SZ + 0.02, SZ - 0.02, { cast: false, receive: false });
   scene.add(lake, river, sheet, chuteWater);
 
   // pressure arrows on the cut face (chapter 1) + weight arrow
