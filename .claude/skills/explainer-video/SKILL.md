@@ -8,6 +8,10 @@ description: Produce a short 3D explainer video (HTML/three.js -> MP4 for Reels,
 You turn a topic into a ~2-minute, English-narrated, 3D explainer with 2D close-ups and burned-in captions, rendered to MP4.
 Everything runs locally and free: Kokoro TTS (voice), three.js (3D), SVG (2D close-ups), Playwright + ffmpeg (export).
 
+**Always English** - narration, captions, term cards and on-screen labels - even when the brief is written in Swedish or another
+language. Don't ask about language and don't make a second-language version (a Swedish Piper voice was tested and rejected).
+Each video is delivered as exactly two MP4s: 9:16 and 16:9.
+
 Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Read both before writing a new video - copy its patterns.
 
 ## Workflow (follow in order, with the two approval stops)
@@ -19,11 +23,13 @@ Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Re
 3. **Script.** Write `videos/<slug>/script.json` (schema below) from the approved map. Read it aloud in your head: 2nd person, short, concrete.
 4. **Voice.** `.venv/bin/python tools/tts.py videos/<slug>` -> `out/<slug>/narration.wav` + `timings.json`. Audio drives timing; never hard-code seconds in the scene.
 5. **Scene.** Write `videos/<slug>/scene.js` with the kit (API below). Animate relative to beats: `T.start('id')`, `T.end('id')`, `T.dur('id')`.
-6. **Review stills -> STOP for approval.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 9x16`, one still per beat that matters, then tile them:
+6. **Review stills -> STOP for approval.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 16x9,9x16`, one still per beat that matters, then tile each aspect:
    `ffmpeg -pattern_type glob -i 'out/<slug>/still_9x16_*.png' -vf "scale=360:-1,tile=8x2" -frames:v 1 sheet.png`. Look at the sheet yourself, fix what's wrong
    (subject cropped or hidden behind captions/close-up, something floating, an object that never resets, particles
    falling through the ground or drifting outside the diorama's cut face - clamp particle positions to the model's bounds), re-check, then show the user.
-7. **Render.** `node tools/render.mjs <slug> --aspect 9x16` (and `--aspect 16x9` for YouTube) -> `out/<slug>/<slug>_<aspect>.mp4`.
+   9:16 shows a much narrower slice of a scene authored for 16:9, and the close-up panel covers its top third: check the 9:16 sheet
+   separately, and where the subject falls outside, give portrait its own camera target (`build` receives `orient`; branch on `orient === 'portrait'`).
+7. **Render.** `node tools/render.mjs <slug> --aspect 16x9,9x16` -> `out/<slug>/<slug>_16x9.mp4` + `out/<slug>/<slug>_9x16.mp4`.
    Run it in the background; ~2.5 fps on a CPU-only cloud box (≈30 min for 2:20), far faster on a machine with a GPU.
 8. **HTML version.** `node tools/bundle.mjs <slug>` -> `out/<slug>/web/` (standalone player: three.js + font from CDN, everything else beside
    `index.html`). Publish that folder as a private Artifact (index.html as the page, the other files via `files`) so the user can watch it in a browser.
