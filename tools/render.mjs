@@ -118,7 +118,11 @@ try {
       const args = ['-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt')];
       if (fs.existsSync(audio)) {
         args.push('-ss', String(tFrom), '-t', String(tTo - tFrom), '-i', audio);
-        if (music) {
+        const bed = path.join(outDir, 'soundbed.wav'); // optional: generated music/SFX bed, mixed at unity
+        if (fs.existsSync(bed)) {
+          args.push('-ss', String(tFrom), '-t', String(tTo - tFrom), '-i', bed, '-filter_complex',
+            '[1:a][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]', '-map', '0:v', '-map', '[a]');
+        } else if (music) {
           args.push('-stream_loop', '-1', '-i', music, '-filter_complex',
             `[2:a]volume=0.12,afade=t=out:st=${Math.max(0, tTo - tFrom - 2)}:d=2[m];[1:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]`,
             '-map', '0:v', '-map', '[a]');

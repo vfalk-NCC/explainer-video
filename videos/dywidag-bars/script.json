@@ -1,0 +1,73 @@
+{
+  "title": "The hidden steel holding a concrete tower together",
+  "shortTitle": "Hidden steel in a concrete tower",
+  "hook": "This concrete tower is held together by steel bars you will never see. Here's why they're there, and how they get inside solid walls.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.5,
+  "chapters": [
+    {
+      "title": "Post-tensioning",
+      "beats": [
+        { "id": "hook", "say": "This concrete tower is held together by steel bars you will *never see*." },
+        { "id": "slip", "say": "You build it by *slipforming*: a mould that climbs the walls nonstop, day and night." },
+        { "id": "push", "say": "But up near the top, the loads inside *shove* the walls outward." },
+        { "id": "pull", "say": "Concrete loves being squeezed, but it hates being *pulled*." },
+        { "id": "crack", "say": "Your walls bulge, and long *cracks* rip open between the cross walls." },
+        { "id": "ring", "say": "So you run steel bars right around the building, through every wall, and pull them *tight*." },
+        { "id": "squeeze", "say": "Now the concrete is squeezed *before* the load arrives. Near the crest, some walls get *vertical* bars too." },
+        { "id": "term1", "say": "That's *post-tensioning*.", "term": "POST-TENSIONING" }
+      ]
+    },
+    {
+      "title": "Ducts",
+      "beats": [
+        { "id": "how", "say": "But how do you get a bar through a whole wall of *finished* concrete?" },
+        { "id": "drill", "say": "Drill it afterward, and you hit *rebar* after rebar, chewing through the steel that holds the wall up." },
+        { "id": "lay", "say": "So you plan ahead. Each time the form passes a bar level, workers lay a plastic *tube* into the rebar, bent right round the corners." },
+        { "id": "term2", "say": "That's the *duct*.", "term": "DUCT" }
+      ]
+    },
+    {
+      "title": "Stressing pockets",
+      "beats": [
+        { "id": "grab", "say": "But a bar needs something to *pull against*." },
+        { "id": "stick", "say": "Anchor it on the surface, and every plate and nut sticks out of the facade, *rusting* in the rain." },
+        { "id": "recess", "say": "So you cast small, wedge-shaped *recesses* into the wall, right where the bars end." },
+        { "id": "term3", "say": "That's a *stressing pocket*.", "term": "STRESSING POCKET" },
+        { "id": "parts", "say": "Inside go threaded steel bars, joined with *couplers*, and locked with an anchor plate and a nut." },
+        { "id": "insert", "say": "Once the concrete is strong enough, you push them into the ducts, and *couple* them to length." }
+      ]
+    },
+    {
+      "title": "Stressing sequence",
+      "beats": [
+        { "id": "jack", "say": "Now a hydraulic *jack* grabs the bar end and stretches it, like a giant steel rubber band." },
+        { "id": "record", "say": "You measure how far it stretches, and *record* it, for every single bar." },
+        { "id": "oneside", "say": "But stress all the bars on one side first, and the building bends like a drawn *bow*." },
+        { "id": "order", "say": "So you follow a strict order: a level here, the *opposite side* there, until every wall is evenly squeezed." },
+        { "id": "term4", "say": "That's the *stressing sequence*.", "term": "STRESSING SEQUENCE" }
+      ]
+    },
+    {
+      "title": "Grouting",
+      "beats": [
+        { "id": "hollow", "say": "One problem left: the duct around the bar is still *hollow*." },
+        { "id": "rust", "say": "Water creeps in, the steel *rusts*, and one day, a bar snaps." },
+        { "id": "pump", "say": "So you pump cement *grout* into the duct, until it pours out of a vent at the far end." },
+        { "id": "fill", "say": "Then you fill the pocket, *flush* with the wall." },
+        { "id": "term5", "say": "That's *grouting*.", "term": "GROUTING" }
+      ]
+    },
+    {
+      "title": "What you'll notice now",
+      "beats": [
+        { "id": "outro1", "say": "Next time you pass a smooth concrete tower, look for rows of small square *patches* near the top." },
+        { "id": "outro2", "say": "Those are filled pockets. Behind each one, a steel bar is still pulling the walls *together*." }
+      ]
+    }
+  ]
+}

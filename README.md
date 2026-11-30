@@ -3,7 +3,7 @@
 Automated 3D explainer videos: topic → mind map → script → free AI voice → three.js scenes with 2D close-ups → MP4 for Reels / Shorts / TikTok / YouTube.
 
 Built as a Claude Code skill: open this repo in Claude Code and say e.g. *"Make an explainer video about how a tunnel boring machine works"*.
-The skill (`.claude/skills/explainer-video/SKILL.md`) runs the whole pipeline with two approval stops (mind map, review stills).
+The skill (`.claude/skills/explainer-video/SKILL.md`) runs the whole pipeline: it publishes the mind map as an HTML link and carries on, with one approval stop at the review stills.
 
 ## Setup (once)
 ```bash
@@ -18,6 +18,7 @@ node tools/serve.mjs                                        # preview: http://lo
 node tools/render.mjs dam-engineering --stills 5,20,60      # review frames
 node tools/render.mjs dam-engineering --aspect 9x16         # → out/dam-engineering/dam-engineering_9x16.mp4
 node tools/render.mjs dam-engineering --aspect 16x9         # YouTube version
+node tools/mindmap.mjs dam-engineering                      # mind map as HTML (out/<slug>/mindmap.html)
 node tools/meta.mjs dam-engineering                         # YouTube chapters + mind map
 node tools/bundle.mjs dam-engineering                       # standalone HTML player → out/dam-engineering/web/
 ```
@@ -26,7 +27,7 @@ node tools/bundle.mjs dam-engineering                       # standalone HTML pl
 | Path | What |
 |---|---|
 | `engine/` | player page, runtime (timeline, captions, term cards, 2D close-ups, camera), `kit.js` scene helpers |
-| `tools/` | `tts.py` (Kokoro), `render.mjs` (Playwright → ffmpeg), `serve.mjs`, `meta.mjs`, `bundle.mjs` |
+| `tools/` | `tts.py` (Kokoro), `render.mjs` (Playwright → ffmpeg), `serve.mjs`, `mindmap.mjs`, `meta.mjs`, `bundle.mjs` |
 | `videos/<slug>/` | `script.json` (narration, beats, terms) + `scene.js` (3D animation) — one folder per video |
 | `videos/dam-engineering/` | reference: "why is it shaped like this" (physics, failure modes) |
 | `videos/nsv-rock-excavation/` | reference: "how is it done" (work process on a construction site, machines, scan vs. design model) |

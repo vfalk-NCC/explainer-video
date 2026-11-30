@@ -22,7 +22,10 @@ sceneSrc = sceneSrc.replace(/from '\.\.\/([\w.-]+\.js)'/g, (m, f) => { fs.copyFi
 fs.writeFileSync(path.join(web, 'scene.js'), sceneSrc);
 fs.copyFileSync(path.join(ROOT, 'videos', slug, 'script.json'), path.join(web, 'script.json'));
 fs.copyFileSync(path.join(out, 'timings.json'), path.join(web, 'timings.json'));
-execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(out, 'narration.wav'), '-c:a', 'libmp3lame', '-b:a', '128k', path.join(web, 'narration.mp3')]);
+const bed = path.join(out, 'soundbed.wav'); // generated music/SFX bed, mixed in when present
+execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(out, 'narration.wav'),
+  ...(fs.existsSync(bed) ? ['-i', bed, '-filter_complex', '[0:a]aresample=48000[v];[v][1:a]amix=inputs=2:duration=first:normalize=0'] : []),
+  '-c:a', 'libmp3lame', '-b:a', '128k', path.join(web, 'narration.mp3')]);
 
 const css = fs.readFileSync(path.join(ROOT, 'engine/player.css'), 'utf8').replace(/@font-face[^\n]*\n/g, '')
   .replace('html, body {', ':root { color-scheme: dark; }\nhtml, body {')
