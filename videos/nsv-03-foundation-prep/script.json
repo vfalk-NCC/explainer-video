@@ -1,0 +1,146 @@
+{
+ "title": "Why you can't pour concrete straight on blasted rock",
+ "shortTitle": "03 Foundation prep",
+ "hook": "Pour concrete straight onto a blasted floor, and your building will sink. Here's what you do first.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "leadIn": 0.6,
+ "gap": 0.22,
+ "chapterGap": 0.55,
+ "tail": 3.4,
+ "series": {
+  "label": "NSV · PRODUCTION METHOD",
+  "index": 3,
+  "total": 7
+ },
+ "next": {
+  "title": "04 · CONCRETE FOUNDATION"
+ },
+ "chapters": [
+  {
+   "title": "Rock cleaning",
+   "beats": [
+    {
+     "id": "intro",
+     "say": "Your pit is blasted and secured. Time to *build* on the floor."
+    },
+    {
+     "id": "pour",
+     "say": "Just pour concrete straight onto it? Look *closer*."
+    },
+    {
+     "id": "layer",
+     "say": "The blast has left a layer of *crushed* rock, gravel and mud on top."
+    },
+    {
+     "id": "sink",
+     "say": "Under the weight of a building, that layer *squeezes* like a cushion, and the foundation sinks and tilts."
+    },
+    {
+     "id": "wash",
+     "say": "So you strip every loose piece, then *wash* the rock with high-pressure water and air."
+    },
+    {
+     "id": "grip",
+     "say": "Now the concrete grips *bare, sound* rock."
+    },
+    {
+     "id": "term1",
+     "say": "That's *rock cleaning*.",
+     "term": "ROCK CLEANING",
+     "termSub": "BERGRENSNING"
+    }
+   ]
+  },
+  {
+   "title": "Levelling concrete",
+   "beats": [
+    {
+     "id": "bumpy",
+     "say": "But a blasted floor is *bumpy*, full of humps and hollows."
+    },
+    {
+     "id": "flat",
+     "say": "Your formwork and rebar need a *flat* surface, at exactly the right height."
+    },
+    {
+     "id": "fill",
+     "say": "So you pour a thin layer of concrete that fills the hollows and sets *level*."
+    },
+    {
+     "id": "term2",
+     "say": "That's *levelling concrete*.",
+     "term": "LEVELLING CONCRETE",
+     "termSub": "AVJÄMNINGSBETONG"
+    }
+   ]
+  },
+  {
+   "title": "Rock anchors",
+   "beats": [
+    {
+     "id": "wind",
+     "say": "But a tall steel building catches the *wind* like a sail."
+    },
+    {
+     "id": "pull",
+     "say": "On the windward side, it doesn't push down. It *pulls up*."
+    },
+    {
+     "id": "lift",
+     "say": "Heavy machines *rock* it too, and the foundation starts to *lift* off the rock."
+    },
+    {
+     "id": "bars",
+     "say": "So you drill deep holes and grout in long steel *bars*, sticking up where the foundation will be."
+    },
+    {
+     "id": "hold",
+     "say": "The concrete will grab them, and the mountain itself *holds the building down*."
+    },
+    {
+     "id": "term3",
+     "say": "That's a *rock anchor*.",
+     "term": "ROCK ANCHOR",
+     "termSub": "BERGFÖRANKRING"
+    }
+   ]
+  },
+  {
+   "title": "Setting out",
+   "beats": [
+    {
+     "id": "exact",
+     "say": "Next, everything has to land in *exactly* the right place."
+    },
+    {
+     "id": "fit",
+     "say": "A few centimetres off, and the steel won't *fit* later on."
+    },
+    {
+     "id": "station",
+     "say": "So a surveyor with a total station marks every line and height, straight from the *model*."
+    },
+    {
+     "id": "term4",
+     "say": "That's *setting out*.",
+     "term": "SETTING OUT",
+     "termSub": "UTSÄTTNING"
+    }
+   ]
+  },
+  {
+   "title": "Outro",
+   "beats": [
+    {
+     "id": "outro1",
+     "say": "Clean rock, a level base, anchors, and marks."
+    },
+    {
+     "id": "outro2",
+     "say": "Now you can build the *foundation*."
+    }
+   ]
+  }
+ ]
+}

@@ -39,6 +39,22 @@ body.render #stage { left: 0; top: 0; transform: none; }
   font-weight: 900; font-size: calc(var(--u) * 8.6); letter-spacing: .01em; color: #111; background: #ffd23f;
   border-radius: calc(var(--u) * 1.6); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0,0,0,.45); }
 
+.term-sub { margin-top: calc(var(--u) * 1.4); font-weight: 800; font-size: calc(var(--u) * 3.2); letter-spacing: .14em; color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.term-sub:empty { display: none; }
+
+/* ---- series badge + "next up" end card ---- */
+#badge { position: absolute; left: calc(var(--u) * 3); top: calc(var(--u) * 2.6); font-weight: 800; font-size: calc(var(--u) * 2.3);
+  letter-spacing: .14em; color: #fff; padding: calc(var(--u) * .6) calc(var(--u) * 1.4); border-radius: 999px; background: rgba(10,14,20,.62); }
+#badge:empty { display: none; }
+#badge b { color: #ffd23f; font-weight: 900; }
+#nextup { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+.portrait #nextup { top: 72%; }
+.landscape #nextup, .square #nextup { bottom: 10%; }
+#nextup .k { font-weight: 800; font-size: calc(var(--u) * 3); letter-spacing: .2em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+#nextup .n { display: inline-block; margin-top: calc(var(--u) * .8); padding: calc(var(--u) * .9) calc(var(--u) * 2.6); font-weight: 900;
+  font-size: calc(var(--u) * 5.4); color: #111; background: #ffd23f; border-radius: calc(var(--u) * 1.4); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0,0,0,.45); }
+
 /* ---- 2D detail zoom ---- */
 #detail { position: absolute; opacity: 0; border-radius: calc(var(--u) * 3); overflow: hidden;
   background: #f7f5ef; box-shadow: 0 calc(var(--u) * 1.5) calc(var(--u) * 6) rgba(0,0,0,.5);

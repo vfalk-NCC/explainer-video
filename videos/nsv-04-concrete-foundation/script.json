@@ -1,0 +1,165 @@
+{
+ "title": "What's hidden inside a concrete foundation",
+ "shortTitle": "04 Concrete foundation",
+ "hook": "Concrete looks simple. But a foundation that holds a plant is full of hidden tricks.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "leadIn": 0.6,
+ "gap": 0.22,
+ "chapterGap": 0.55,
+ "tail": 3.4,
+ "series": {
+  "label": "NSV · PRODUCTION METHOD",
+  "index": 4,
+  "total": 7
+ },
+ "next": {
+  "title": "05 · STEEL ERECTION"
+ },
+ "chapters": [
+  {
+   "title": "Formwork",
+   "beats": [
+    {
+     "id": "intro",
+     "say": "Now you cast the *foundation* your plant will stand on."
+    },
+    {
+     "id": "liquid",
+     "say": "Fresh concrete is a *liquid*, so first it needs a mould."
+    },
+    {
+     "id": "boards",
+     "say": "Nail some boards around the edge and pour? The concrete *shoves* outward, more than twice as heavy as water."
+    },
+    {
+     "id": "burst",
+     "say": "The boards *bulge*, burst, and your foundation spills across the floor."
+    },
+    {
+     "id": "panels",
+     "say": "So you build stiff panels, pulled together by steel *ties*, and braced from the outside."
+    },
+    {
+     "id": "term1",
+     "say": "That's *formwork*.",
+     "term": "FORMWORK",
+     "termSub": "FORM"
+    }
+   ]
+  },
+  {
+   "title": "Reinforcement",
+   "beats": [
+    {
+     "id": "weak",
+     "say": "But concrete has a secret *weakness*."
+    },
+    {
+     "id": "squeeze",
+     "say": "Squeeze it, and it's incredibly strong. *Pull* it, and it cracks at about a tenth of the load."
+    },
+    {
+     "id": "cone",
+     "say": "When a column pulls on its bolts, a whole cone of concrete just *rips out*."
+    },
+    {
+     "id": "cage",
+     "say": "So you tie a cage of steel bars inside the form, wherever the concrete will be *stretched*."
+    },
+    {
+     "id": "cover",
+     "say": "Spacers keep the cage a few centimetres in, so the concrete *covers* the steel and stops rust."
+    },
+    {
+     "id": "term2",
+     "say": "That's *reinforcement*.",
+     "term": "REINFORCEMENT",
+     "termSub": "ARMERING"
+    }
+   ]
+  },
+  {
+   "title": "Cast-in items",
+   "beats": [
+    {
+     "id": "bolt",
+     "say": "Later, steel columns must bolt *onto* this foundation."
+    },
+    {
+     "id": "drillafter",
+     "say": "Drill the holes after casting, and you hit *rebar*, crack the edges, and miss the spot."
+    },
+    {
+     "id": "template",
+     "say": "So before the pour, you hang the bolts in a steel *template*, measured in to the millimetre."
+    },
+    {
+     "id": "lock",
+     "say": "The concrete locks them in *for good*."
+    },
+    {
+     "id": "term3",
+     "say": "Those are *cast-in items*.",
+     "term": "CAST-IN ITEMS",
+     "termSub": "INGJUTNINGSGODS"
+    }
+   ]
+  },
+  {
+   "title": "Compaction",
+   "beats": [
+    {
+     "id": "pump",
+     "say": "Now the pour. A pump fills the form, layer by *layer*."
+    },
+    {
+     "id": "air",
+     "say": "But concrete traps *air*. Strip the form, and it's full of holes, like a sponge."
+    },
+    {
+     "id": "vibrate",
+     "say": "So you push a *vibrator* into every layer. Bubbles rise, and the concrete settles dense and solid."
+    },
+    {
+     "id": "term4",
+     "say": "That's *compaction*.",
+     "term": "COMPACTION",
+     "termSub": "VIBRERING"
+    }
+   ]
+  },
+  {
+   "title": "Curing",
+   "beats": [
+    {
+     "id": "frost",
+     "say": "And up here in the north, there's one more enemy: *frost*."
+    },
+    {
+     "id": "freeze",
+     "say": "If the water in young concrete freezes, it *destroys* it from the inside."
+    },
+    {
+     "id": "heat",
+     "say": "So you cover it, *heat* it, and keep it moist until it's strong enough."
+    },
+    {
+     "id": "term5",
+     "say": "That's *curing*.",
+     "term": "CURING",
+     "termSub": "HÄRDNING"
+    }
+   ]
+  },
+  {
+   "title": "Outro",
+   "beats": [
+    {
+     "id": "outro1",
+     "say": "Strip the forms, and there it is: a solid foundation, with the *bolts* ready."
+    }
+   ]
+  }
+ ]
+}
