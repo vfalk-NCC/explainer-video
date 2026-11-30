@@ -221,6 +221,7 @@ function drawSky(sky) {
 // ---------------------------------------------------------------- frame
 const tgt = new THREE.Vector3();
 function frame(t) {
+  kit.time.value = t; // animated materials (water) follow the timeline, so seeking stays deterministic
   const out = sceneApi.update(t) || {};
   const cam = out.camera;
   if (cam) {

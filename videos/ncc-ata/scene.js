@@ -21,9 +21,9 @@ export default function build({ THREE, kit, scene, T }) {
 
   // ---------------------------------------------------------------- materials
   const M = kit.M;
-  const soilMat = M({ color: 0x8c6d4f });
-  const gravelMat = M({ color: 0xa49478 });
-  const rockMat = M({ color: 0x6c727a, flatShading: true });
+  const soilMat = kit.surface(0x8c6d4f, 'soil', { scale: 0.5 });
+  const gravelMat = kit.surface(0xa89c86, 'gravel', { scale: 0.45, bump: 1.6 });
+  const rockMat = kit.surface(0x6c727a, 'rock', { scale: 0.25, bump: 2.2, flatShading: true });
   const concrete = mat.concrete, concreteL = mat.concreteLight;
   const navyMat = M({ color: 0x12325c, roughness: 0.6 });
   const whiteMat = M({ color: 0xf4f5f7, roughness: 0.6 });
@@ -76,18 +76,18 @@ export default function build({ THREE, kit, scene, T }) {
   scene.add(struct);
 
   // site cabins
-  for (const [y, x] of [[0.65, -10.2], [0.65, -7.6], [1.95, -10.2]]) {
-    scene.add(kit.box(2.5, 1.25, 1.4, whiteMat, [x, y, -5.7]));
-    scene.add(kit.box(2.56, 0.16, 1.46, navyMat, [x, y + 0.3, -5.7]));
+  for (const [y, x] of [[0, -10.2], [0, -7.6], [1.32, -10.2]]) {
+    const cb = kit.models.cabin(); cb.position.set(x, y, -5.7); scene.add(cb);
   }
+  // trees around the site
+  [[-11.2, -2.0], [-11.4, 2.6], [11.3, -6.3], [8.6, -6.4], [-0.6, -6.5]].forEach(([x, z], i) => {
+    const tr = kit.models.tree({ seed: i * 5 + 2, height: 1.5 + 0.5 * kit.rand(i, 71) }); tr.position.set(x, 0, z); scene.add(tr);
+  });
 
   // tower crane
-  const crane = new THREE.Group();
-  crane.add(kit.box(0.45, 11, 0.45, yellowMat, [0, 5.5, 0]));
-  const jib = new THREE.Group(); jib.position.y = 11;
-  jib.add(kit.box(11, 0.35, 0.35, yellowMat, [2.5, 0, 0]), kit.box(1.4, 0.8, 0.9, darkMat, [-2.4, -0.2, 0]), kit.box(0.6, 0.6, 0.6, darkMat, [0, 0.4, 0]));
-  const hook = kit.box(0.05, 4, 0.05, darkMat, [5.5, -2, 0]); jib.add(hook);
-  crane.add(jib); crane.position.set(-3.2, 0, -5.6);
+  const crane = kit.models.crane({ height: 11, jibLength: 10 });
+  const jib = crane.jib;
+  crane.position.set(-3.2, 0, -5.6);
   scene.add(crane);
 
   // survey instrument (inmätning)
@@ -97,21 +97,13 @@ export default function build({ THREE, kit, scene, T }) {
   tripod.position.set(-0.6, 0, 3.6); scene.add(tripod);
 
   // excavator
-  const exc = new THREE.Group();
-  exc.add(kit.box(2.3, 0.5, 0.45, darkMat, [0, 0.25, 0.6]), kit.box(2.3, 0.5, 0.45, darkMat, [0, 0.25, -0.6]));
-  const house = new THREE.Group(); house.position.y = 0.55; exc.add(house);
-  house.add(kit.box(1.9, 0.85, 1.5, yellowMat, [0.3, 0.45, 0]), kit.box(0.8, 0.8, 0.7, glassMat, [-0.3, 1.25, 0.35]), kit.box(0.6, 0.6, 1.4, darkMat, [1.15, 0.45, 0]));
-  const boom = new THREE.Group(); boom.position.set(-0.6, 0.8, -0.25); house.add(boom);
-  boom.add(kit.box(2.8, 0.3, 0.3, yellowMat, [-1.4, 0, 0]));
-  const stick = new THREE.Group(); stick.position.set(-2.8, 0, 0); boom.add(stick);
-  stick.add(kit.box(0.24, 2.0, 0.24, yellowMat, [0, -1.0, 0]));
-  const bucket = kit.box(0.55, 0.45, 0.7, darkMat, [-0.2, -2.15, 0]); stick.add(bucket);
+  const exc = kit.models.excavator();
+  const { house, boom, stick, bucket } = exc;
   exc.position.set(10.6, 0, 1.6);
   scene.add(exc);
 
   // traffic cones around the pit (production paused)
-  const coneMat = M({ color: 0xff6a1a, emissive: 0x401000 });
-  const cones = kit.particles(14, { geometry: new THREE.ConeGeometry(0.16, 0.5, 12), material: coneMat, cast: true }); scene.add(cones);
+  const cones = Array.from({ length: 14 }, () => { const c = kit.models.cone(); scene.add(c); return c; });
   const conePos = Array.from({ length: 14 }, (_, i) => i < 7 ? [PA - 0.4 + i * ((PB - PA + 0.8) / 6), ZP - 0.4] : (i < 10 ? [PA - 0.5, ZP + 0.6 + (i - 7) * 1.8] : [PB + 0.5, ZP + 0.6 + (i - 10) * 1.4]));
 
   // rock spoil pile + dust
@@ -120,16 +112,7 @@ export default function build({ THREE, kit, scene, T }) {
   const dust = kit.particles(120, { radius: 0.12, material: dustMat }); scene.add(dust);
 
   // people
-  const person = (vest) => {
-    const g = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.6, 4, 12), M({ color: vest, roughness: 0.7 }));
-    body.position.y = 0.55; body.castShadow = true;
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), M({ color: 0xe0b48f }));
-    head.position.y = 1.15;
-    const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.19, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), whiteMat);
-    helmet.position.y = 1.2;
-    g.add(body, head, helmet); scene.add(g); return g;
-  };
+  const person = (vest) => { const g = kit.models.person({ vest }); scene.add(g); return g; };
   const P = {
     prod: { g: person(0xff7a1a), pos: [-1.2, 0, 2.4], name: 'PRODUCTION' },
     pl: { g: person(0x12325c), pos: [-5.6, 0, -4.4], name: 'PROJECT MANAGEMENT' },
@@ -185,7 +168,7 @@ export default function build({ THREE, kit, scene, T }) {
   // connection lines + pulses (org around the model, decision chain)
   const lineMat = new THREE.LineBasicMaterial({ color: 0xf2994a, transparent: true, opacity: 0.9 });
   const mkLine = (a, b) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), lineMat.clone()); scene.add(l); return l; };
-  const headOf = (k) => [P[k].pos[0], P[k].pos[1] + 1.5, P[k].pos[2]];
+  const headOf = (k) => [P[k].pos[0], P[k].pos[1] + 1.75, P[k].pos[2]];
   const orgKeys = ['prod', 'pl', 'proj', 'ue'];
   const orgLines = Object.fromEntries(orgKeys.map(k => [k, mkLine(headOf(k), [H[0], H[1] - 0.9, H[2]])]));
   const chainOrder = ['pl', 'proj', 'prod', 'ue'];
@@ -421,8 +404,7 @@ export default function build({ THREE, kit, scene, T }) {
 
     // ---------- crane, excavator
     jib.rotation.y = 0.6 * Math.sin(t * 0.18) * (1 - freeze) + 0.2;
-    hook.scale.y = 1 + 0.25 * Math.sin(t * 0.4) * (1 - freeze);
-    hook.position.y = -2 * hook.scale.y; // hangs from the jib's centre line, never through its top face
+    crane.setHook(4 * (1 + 0.25 * Math.sin(t * 0.4) * (1 - freeze)));
     const cyc = t * 0.55;
     const dig1 = Math.sin(cyc * Math.PI * 2), dig2 = Math.sin(cyc * Math.PI * 2 + 1.2);
     const restB = 0.55, restS = 0.25;
@@ -432,13 +414,11 @@ export default function build({ THREE, kit, scene, T }) {
     bucket.rotation.z = 0.5 * Math.sin(cyc * Math.PI * 2 + 2) * run;
 
     // ---------- cones (production paused)
-    cones.begin();
-    for (let i = 0; i < conePos.length; i++) {
+    cones.forEach((c, i) => {
       const a = ramp(freeze, i * 0.04, i * 0.04 + 0.4, 'outBack');
       const [x, z] = conePos[i];
-      cones.push(x, 0.25 + (1 - a) * 1.5, z, a);
-    }
-    cones.end();
+      c.visible = a > 0.01; c.position.set(x, (1 - a) * 1.5, z); c.scale.setScalar(Math.max(0.001, a) * 1.1);
+    });
 
     // ---------- dust while digging, spoil pile during the rock excavation
     dust.begin();
@@ -478,7 +458,7 @@ export default function build({ THREE, kit, scene, T }) {
     // the person who discovers it walks to the pit edge and waves
     const walk = ramp(t, S('rock') + 0.5, S('react') + 0.8);
     P.prod.g.position.set(lerp(-1.2, 0.3, walk), 0, lerp(2.4, 3.4, walk));
-    P.prod.g.position.y = 0.12 * Math.abs(Math.sin(t * 9)) * win(t, S('react'), E('react'), 0.2, 0.3);
+    P.prod.g.wave(win(t, S('react'), E('react'), 0.3, 0.4) * (0.75 + 0.25 * Math.sin(t * 12)));
 
     // ---------- documents
     DOCS.forEach((d, i) => {

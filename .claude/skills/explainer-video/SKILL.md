@@ -108,6 +108,17 @@ export default function build({ THREE, kit, scene, camera, T, orient }) {
   bedrock, grass, rock, water, foam, accent, danger).
 - **Cutaway convention:** cut the model open on the camera side (front face) and draw flows/particles/arrows on that face, so the viewer sees
   inside. Put labels (`labels`) on the cut layers.
+- **Materials** - `kit.mat.*` are textured: concrete, concreteLight, mud, mudDark, bedrock, rock, grass, gravel (procedural detail mapped in
+  world space, so boxes and profiles need no UVs), plus steel, glass, rubber, `paint(color)`. Any other ground/stone/concrete colour:
+  `kit.surface(color, 'concrete'|'soil'|'gravel'|'rock'|'grass', { scale, bump })`. Never use a flat `kit.M` for ground, rock or concrete.
+- **Water** - `kit.water({ top, bottom, waves })`, one per water body (`top`/`bottom` = world heights for the depth colour on the cut
+  face). Waves, sun glints, sky reflection and caustics animate from the timeline by themselves (`kit.time`).
+- **Model library** - `kit.models.excavator()` (joints `house`, `boom`, `stick`, `bucket`), `person({ vest })` (`.wave(k)`),
+  `crane({ height, jibLength })` (`jib`, `setHook(len)`), `tree({ seed, height })`, `cone()`, `cabin()`. Use these instead of bare boxes.
+  When a video needs a new object (truck, bridge, tunnel boring machine...), build it as a new detailed asset in `makeModels()` in
+  `engine/kit.js` - real proportions, 20-60 parts, joints as named groups, details >= 3 cm proud - so every later video can reuse it.
+- **Reflections** cost render time on a CPU box: only steel, glass and water get the sky map (`kit.reflect(material)` to add one).
+  Detailed scenes render ~40-80 % slower than flat ones; budget for it.
 - **2D close-up** (`detail`): a crisp SVG diagram (1000x700 viewBox via `kit.svg(body)`) that pops up with a leader line to `anchor` (3D point).
   Use it for what 3D can't show clearly: pressure distributions, numbers, cross-section details, before/after bars. Animate with `p`
   (`kit.draw(p)` for stroke reveal, `kit.fade(p)`). Max one at a time, 3-5 per video, never on top of a term card.
