@@ -1,0 +1,94 @@
+{
+  "title": "How DYWIDAG bars hold a slipformed building together",
+  "shortTitle": "DYWIDAG bars in slipformed concrete",
+  "hook": "A slipformed concrete building on a rock cut, held together by post-tensioned DYWIDAG bars. Here's where they go, and how they're installed.",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "captions": false,
+  "leadIn": 1.2,
+  "gap": 0.35,
+  "chapterGap": 0.8,
+  "tail": 2.5,
+  "chapters": [
+    {
+      "title": "Establishing",
+      "plate": "Slipformed concrete – post-tensioned with DYWIDAG bars",
+      "beats": [
+        { "id": "est", "say": "This slipformed building is held together by post-tensioned *Dywidag* bars, in the upper part of its walls.", "note": "Held together by post-tensioned DYWIDAG bars in the upper walls." }
+      ]
+    },
+    {
+      "title": "From reality to model",
+      "plate": "7–8 levels of horizontal bars around the whole building",
+      "beats": [
+        { "id": "levels", "say": "In the upper half, the bars run horizontally, in several levels around the whole building," },
+        { "id": "cross", "say": "both in the outer walls, and right through the inner *cross walls*." }
+      ]
+    },
+    {
+      "title": "Why?",
+      "plate": "The bars hold the walls together – the concrete is pre-compressed",
+      "beats": [
+        { "id": "push", "say": "Forces in the upper part try to push the walls *apart*." },
+        { "id": "squeeze", "say": "So the bars are tensioned, squeezing the concrete together *in advance*." },
+        { "id": "hold", "say": "That way the structure holds together, without *cracking*." }
+      ]
+    },
+    {
+      "title": "The components",
+      "beats": [
+        { "id": "parts", "say": "Each bar is a threaded steel bar, inside a cast-in *duct*." },
+        { "id": "lock", "say": "It's joined with *couplers*, and locked off with an anchor plate and a nut." }
+      ]
+    },
+    {
+      "title": "Slipforming",
+      "plate": "Ducts and pockets placed level by level",
+      "beats": [
+        { "id": "climb", "say": "During slipforming, the form climbs the wall *continuously*, on hydraulic jacks." },
+        { "id": "duct", "say": "Each time it reaches a new bar level, a duct is laid horizontally into the *rebar*, and bent around the corner." },
+        { "id": "pocket", "say": "Recesses for the stressing, called *pockets*, are cast in at the same time." }
+      ]
+    },
+    {
+      "title": "Vertical bars at the crest",
+      "plate": "Vertical bars at the crest – four groups",
+      "beats": [
+        { "id": "vert", "say": "At the crest, in four groups, *vertical bars* cross the horizontal ones," },
+        { "id": "both", "say": "so those walls are post-tensioned in *both directions*." }
+      ]
+    },
+    {
+      "title": "Inserting the bars",
+      "plate": "Bars inserted and coupled",
+      "beats": [
+        { "id": "insert", "say": "Once the concrete is strong enough, the bars are pushed into the ducts from the pockets," },
+        { "id": "couple", "say": "and coupled to the *right length*." }
+      ]
+    },
+    {
+      "title": "Stressing",
+      "plate": "Stressed in the specified order – elongation recorded",
+      "beats": [
+        { "id": "jack", "say": "Each bar is tensioned with a hydraulic *jack*." },
+        { "id": "measure", "say": "The elongation is measured, and *recorded* for every single bar." },
+        { "id": "order", "say": "The bars are stressed in a set *sequence*, so the walls are loaded evenly." }
+      ]
+    },
+    {
+      "title": "Grouting and filling",
+      "plate": "Grouting and filling of pockets",
+      "beats": [
+        { "id": "grout", "say": "Finally, the ducts are filled with cement *grout*, which protects the steel from corrosion." },
+        { "id": "fill", "say": "And the pockets are *filled in*, flush with the wall." }
+      ]
+    },
+    {
+      "title": "Close",
+      "plate": "Post-tensioned, tied together and protected",
+      "beats": [
+        { "id": "end", "say": "The result: a slipformed structure, held together by post-tensioned bars, for many years to come." }
+      ]
+    }
+  ]
+}

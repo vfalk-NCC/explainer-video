@@ -99,7 +99,7 @@ const ORIENT_K = { landscape: 1.15, square: 1.3, portrait: 1.5 };
 const VIEW_SHIFT = { landscape: 0, square: 0.04, portrait: 0.09 };
 
 // ---------------------------------------------------------------- overlays
-const captionEl = $('#caption'), termEl = $('#term'), detailEl = $('#detail'), labelsEl = $('#labels');
+const plateEl = $('#plate'), captionEl = $('#caption'), termEl = $('#term'), detailEl = $('#detail'), labelsEl = $('#labels');
 const leaders = $('#leaders'), flashEl = $('#flash'), skyEl = $('#sky');
 leaders.setAttribute('viewBox', `0 0 ${W} ${H}`);
 
@@ -107,7 +107,7 @@ const captionChunks = buildCaptionChunks();
 function buildCaptionChunks() {
   const out = [];
   beats.forEach((b, i) => {
-    if (b.term || b.caption === false) return;
+    if (b.term || b.caption === false || script.captions === false) return;
     const words = []; let em = false;
     for (const raw of b.say.split(/\s+/)) {
       let w = raw, open = w.startsWith('*'), close = w.replace(/[.,!?;:]+$/, '').endsWith('*');
@@ -212,6 +212,19 @@ function drawLabels(list = []) {
   });
 }
 
+// text plates: chapter.plate shows for the whole chapter; a scene may override with out.plate = {text, p}
+const plates = script.chapters.map((c, i) => c.plate && timings.chapters?.[i] ? { text: c.plate, a: timings.chapters[i].start, b: timings.chapters[i].end } : null).filter(Boolean);
+let lastPlate = null;
+function drawPlate(t, over) {
+  let text = null, p = 0;
+  if (over) ({ text, p } = over);
+  else { const c = plates.find(c => t >= c.a - 0.1 && t < c.b); if (c) { text = c.text; p = kit.window(t, c.a + 0.15, c.b - 0.05, 0.45, 0.35); } }
+  if (!text || p <= 0.001) { plateEl.style.opacity = 0; return; }
+  if (text !== lastPlate) { plateEl.textContent = text; lastPlate = text; }
+  plateEl.style.opacity = p;
+  plateEl.style.transform = `translateY(${(1 - kit.ease.out(p)) * 12}px)`;
+}
+
 let lastSky = '';
 function drawSky(sky) {
   const s = sky ? `linear-gradient(180deg, ${sky[0]} 0%, ${sky[1]} 100%)` : 'linear-gradient(180deg,#9cc9ec,#e9f1f4)';
@@ -240,6 +253,7 @@ function frame(t) {
   renderer.render(scene, camera);
   drawSky(out.sky);
   drawCaption(t);
+  drawPlate(t, out.plate);
   drawTerm(t);
   drawDetail(out.detail);
   drawLabels(out.labels);
