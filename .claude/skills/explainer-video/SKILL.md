@@ -27,7 +27,7 @@ multi-part series, where the last frame of one film must be the first frame of t
 - **Check the seams.** Render the last frame of N and the first of N+1 and compare them side by side (SSIM ≈ 1).
 - The final episode can end with a recap that lights up every earlier layer in turn (see `nsv-07-finished-plant`).
 
-## Workflow (follow in order, with the two approval stops)
+## Workflow (follow in order; one approval stop, at the review stills)
 
 0. **Brief.** If the skill is started without a topic, or the user asks for the template ("mallen", "brief template"), reply
    with the full content of `videos/BRIEF-TEMPLATE.md` as a copyable code block and wait for it to come back filled in.
@@ -36,10 +36,14 @@ multi-part series, where the last frame of one film must be the first frame of t
    are missing, ask for them all in ONE question, then go on. Never invent internal rules, figures or names; on-screen figures
    the brief doesn't give are labelled EXAMPLE. Respect "must NOT be included". Save the brief as `videos/<slug>/brief.md`.
 1. **Research the topic** until you can name the 4-6 real problems the thing must overcome, and the real engineering term for each fix. Prefer the true term over a cute one. Check numbers you put on screen.
-2. **Mind map -> STOP for approval.** Write `videos/<slug>/mindmap.md` in the format of the user's planning maps:
-   root = title; one branch per chapter; 2-4 leaves per chapter, each one sentence. Show it to the user and wait.
-   Chapters follow the story engine below. Note in one line per chapter what the viewer will SEE (the 3D gag).
-3. **Script.** Write `videos/<slug>/script.json` (schema below) from the approved map. Read it aloud in your head: 2nd person, short, concrete.
+2. **Mind map -> HTML link, then keep going.** Write `videos/<slug>/mindmap.md` in the format of the user's planning maps:
+   root = title; one branch per chapter (`## N. Title (time) — SEE: the shot`); 2-4 leaves per chapter, each one sentence.
+   Chapters ALWAYS follow the story engine below. If the user hands you their own scene brief, keep its facts and shots but rebuild it into
+   story-engine chapters (fail -> fix -> term card), 2nd person, big captions on - never switch to a plain scene-by-scene format. Note in one line per chapter what the viewer will SEE (the 3D gag).
+   Then ALWAYS: `node tools/mindmap.mjs <slug>` -> `out/<slug>/mindmap.html`, publish it as a private Artifact (same file path on
+   later changes, so the link stays) and give the user the link. Do NOT wait for approval - continue straight to the script.
+   If the user later comments on the map, update mindmap.md, re-run the tool, republish, and adjust the script/scene.
+3. **Script.** Write `videos/<slug>/script.json` (schema below) from the mind map. Read it aloud in your head: 2nd person, short, concrete.
 4. **Voice.** `.venv/bin/python tools/tts.py videos/<slug>` -> `out/<slug>/narration.wav` + `timings.json`. Audio drives timing; never hard-code seconds in the scene.
 5. **Scene.** Write `videos/<slug>/scene.js` with the kit (API below). Animate relative to beats: `T.start('id')`, `T.end('id')`, `T.dur('id')`.
 6. **Review stills -> STOP for approval.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 16x9,9x16`, one still per beat that matters, then tile each aspect:
@@ -57,7 +61,7 @@ multi-part series, where the last frame of one film must be the first frame of t
 
 Use `node tools/serve.mjs` and `http://localhost:8080/engine/player.html?v=<slug>` for live preview with audio (space = play, arrows = ±2s, aspect switch).
 
-## The story engine (this is what makes it work)
+## The story engine (this is what makes it work - mandatory for every video, see `videos/dam-engineering` and `videos/dywidag-bars`)
 
 Every chapter is one loop of:
 
