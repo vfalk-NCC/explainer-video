@@ -27,6 +27,7 @@ Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Re
    `ffmpeg -pattern_type glob -i 'out/<slug>/still_9x16_*.png' -vf "scale=360:-1,tile=8x2" -frames:v 1 sheet.png`. Look at the sheet yourself, fix what's wrong
    (subject cropped or hidden behind captions/close-up, something floating, an object that never resets, particles
    falling through the ground or drifting outside the diorama's cut face - clamp particle positions to the model's bounds), re-check, then show the user.
+   The z-check (see No flicker) prints at the top of the output: it must say `no coplanar faces` before you show stills.
    9:16 shows a much narrower slice of a scene authored for 16:9, and the close-up panel covers its top third: check the 9:16 sheet
    separately, and where the subject falls outside, give portrait its own camera target (`build` receives `orient`; branch on `orient === 'portrait'`).
 7. **Render.** `node tools/render.mjs <slug> --aspect 16x9,9x16` -> `out/<slug>/<slug>_16x9.mp4` + `out/<slug>/<slug>_9x16.mp4`.
@@ -104,6 +105,19 @@ export default function build({ THREE, kit, scene, camera, T, orient }) {
   Use it for what 3D can't show clearly: pressure distributions, numbers, cross-section details, before/after bars. Animate with `p`
   (`kit.draw(p)` for stroke reveal, `kit.fade(p)`). Max one at a time, 3-5 per video, never on top of a term card.
 - Overlays handled by the runtime: captions (from `say`), term cards (from `term`). Don't draw text in 3D.
+
+## No flicker (z-fighting)
+Two opaque faces that point the same way and lie in (almost) the same plane flicker as the camera drifts - a stripe on a wall,
+a detail panel on a card, a trench drawn on the mud face, a part sliding into the ground. The engine uses a logarithmic depth
+buffer, but geometry must still keep clear:
+- Parts that sit on or in each other keep **>= 0.025** between same-facing faces: make the detail 3 cm proud of what it sits on
+  (thicker/wider box, or a profile with `z0 - 0.03 .. z1 + 0.03`), or keep it 3 cm inside. Equal widths/heights also count
+  (a header bar as wide as its card shares its side faces). Moving parts must not pass through a face either (hang a hook from
+  inside the jib, not from its top face).
+- Profiles drawn over another profile (trench over mud, wall over ground) step out on the cut faces; stack them 3 cm apart each.
+- Transparent volumes (water, glass, highlight boxes): `depthWrite: false`, and avoid two of them intersecting.
+- **The z-check runs before every render and every stills call** and lists each offending pair (part colour, position, axis,
+  gap). Fix every line before rendering; `node tools/render.mjs <slug> --zcheck` runs only the check.
 
 ## Look & layout rules
 - Clean low-poly diorama, soft daylight, sky gradient; one accent colour (yellow #ffd23f) for highlights, red #e0453a for forces/danger.

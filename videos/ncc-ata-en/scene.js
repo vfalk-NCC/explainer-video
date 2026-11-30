@@ -78,7 +78,7 @@ export default function build({ THREE, kit, scene, T }) {
   // site cabins
   for (const [y, x] of [[0.65, -10.2], [0.65, -7.6], [1.95, -10.2]]) {
     scene.add(kit.box(2.5, 1.25, 1.4, whiteMat, [x, y, -5.7]));
-    scene.add(kit.box(2.52, 0.16, 1.42, navyMat, [x, y + 0.3, -5.7]));
+    scene.add(kit.box(2.56, 0.16, 1.46, navyMat, [x, y + 0.3, -5.7]));
   }
 
   // tower crane
@@ -105,7 +105,7 @@ export default function build({ THREE, kit, scene, T }) {
   boom.add(kit.box(2.8, 0.3, 0.3, yellowMat, [-1.4, 0, 0]));
   const stick = new THREE.Group(); stick.position.set(-2.8, 0, 0); boom.add(stick);
   stick.add(kit.box(0.24, 2.0, 0.24, yellowMat, [0, -1.0, 0]));
-  const bucket = kit.box(0.55, 0.45, 0.7, darkMat, [-0.15, -2.15, 0]); stick.add(bucket);
+  const bucket = kit.box(0.55, 0.45, 0.7, darkMat, [-0.2, -2.15, 0]); stick.add(bucket);
   exc.position.set(10.6, 0, 1.6);
   scene.add(exc);
 
@@ -156,8 +156,8 @@ export default function build({ THREE, kit, scene, T }) {
   ].map((d, i) => {
     const g = new THREE.Group();
     g.add(kit.box(1.1, 0.8, 0.05, whiteMat, [0, 0, 0]));
-    g.add(kit.box(0.92, 0.42, 0.06, M({ color: d.c, emissive: d.c, emissiveIntensity: 0.25 }), [0, 0.08, 0]));
-    g.add(kit.box(0.6, 0.06, 0.06, M({ color: 0xb8bec8 }), [-0.15, -0.24, 0]));
+    g.add(kit.box(0.92, 0.42, 0.11, M({ color: d.c, emissive: d.c, emissiveIntensity: 0.25 }), [0, 0.08, 0]));
+    g.add(kit.box(0.6, 0.06, 0.11, M({ color: 0xb8bec8 }), [-0.15, -0.24, 0]));
     scene.add(g);
     const a = (i / 7) * Math.PI * 2 + Math.PI / 2;
     return { ...d, g, ring: [H[0] + Math.cos(a) * 3.3, H[1] + Math.sin(a) * 1.9, H[2] + 0.2] };
@@ -166,20 +166,20 @@ export default function build({ THREE, kit, scene, T }) {
   // the case card (ÄTA-ärendet)
   const card = new THREE.Group();
   const frameMat = M({ color: 0x2f80ed, emissive: 0x2f80ed, emissiveIntensity: 0.55 });
-  card.add(kit.box(2.7, 1.75, 0.08, frameMat, [0, 0, -0.02]));
+  card.add(kit.box(2.7, 1.75, 0.04, frameMat, [0, 0, -0.12]));
   card.add(kit.box(2.45, 1.5, 0.1, whiteMat, [0, 0, 0]));
-  const cardHead = kit.box(2.45, 0.32, 0.11, frameMat, [0, 0.59, 0]); card.add(cardHead);
-  for (let i = 0; i < 4; i++) card.add(kit.box(1.7 - (i % 2) * 0.5, 0.08, 0.11, M({ color: 0xc5ccd6 }), [-0.25 + (i % 2) * -0.25, 0.22 - i * 0.22, 0]));
+  const cardHead = kit.box(2.39, 0.3, 0.16, frameMat, [0, 0.57, 0]); card.add(cardHead);
+  for (let i = 0; i < 4; i++) card.add(kit.box(1.7 - (i % 2) * 0.5, 0.08, 0.16, M({ color: 0xc5ccd6 }), [-0.25 + (i % 2) * -0.25, 0.22 - i * 0.22, 0]));
   const thumbs = [];
-  for (let i = 0; i < 3; i++) { const th = kit.box(0.32, 0.24, 0.11, M({ color: DOCS[i * 2].c }), [0.75, 0.2 - i * 0.3, 0]); card.add(th); thumbs.push(th); }
+  for (let i = 0; i < 3; i++) { const th = kit.box(0.32, 0.24, 0.16, M({ color: DOCS[i * 2].c }), [0.75, 0.2 - i * 0.3, 0]); card.add(th); thumbs.push(th); }
   card.position.set(...H);
   scene.add(card);
 
   // envelope (UR to the client, decision back)
   const env = new THREE.Group();
   const envMat = M({ color: 0xe0453a, emissive: 0xe0453a, emissiveIntensity: 0.4 });
-  env.add(kit.box(1.0, 0.66, 0.06, whiteMat), kit.box(1.06, 0.72, 0.04, envMat, [0, 0, -0.02]));
-  const flap = kit.box(0.72, 0.06, 0.07, envMat, [0, 0.12, 0.01]); flap.rotation.z = 0; env.add(flap);
+  env.add(kit.box(1.0, 0.66, 0.06, whiteMat), kit.box(1.06, 0.72, 0.02, envMat, [0, 0, -0.05]));
+  const flap = kit.box(0.72, 0.06, 0.04, envMat, [0, 0.12, 0.05]); flap.rotation.z = 0; env.add(flap);
   scene.add(env);
 
   // connection lines + pulses (org around the model, decision chain)
@@ -399,7 +399,7 @@ export default function build({ THREE, kit, scene, T }) {
       return plannedDepth;
     };
     const soilTop = xs.map(x => [x, Math.max(-pitDepth(x), rockTop(x) - (pitShape(x) > 0.5 ? 0 : 0.0))]);
-    soil.set([...soilTop, ...xs.slice().reverse().map(x => [x, rockTop(x) - 0.002])]);
+    soil.set([...soilTop, ...xs.slice().reverse().map(x => [x, rockTop(x)])]);
     // where the pit has dug into the rock level, the excavation stops on top of the rock; after the blast it goes to formation level
     rock.set([...xs.map(x => [x, Math.min(rockTop(x), Math.max(-pitDepth(x), rockTop(x)))]), [XR, -6], [XL, -6]]);
 
@@ -422,6 +422,7 @@ export default function build({ THREE, kit, scene, T }) {
     // ---------- crane, excavator
     jib.rotation.y = 0.6 * Math.sin(t * 0.18) * (1 - freeze) + 0.2;
     hook.scale.y = 1 + 0.25 * Math.sin(t * 0.4) * (1 - freeze);
+    hook.position.y = -2 * hook.scale.y; // hangs from the jib's centre line, never through its top face
     const cyc = t * 0.55;
     const dig1 = Math.sin(cyc * Math.PI * 2), dig2 = Math.sin(cyc * Math.PI * 2 + 1.2);
     const restB = 0.55, restS = 0.25;
