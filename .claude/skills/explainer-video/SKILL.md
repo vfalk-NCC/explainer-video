@@ -15,7 +15,8 @@ Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Re
 1. **Research the topic** until you can name the 4-6 real problems the thing must overcome, and the real engineering term for each fix. Prefer the true term over a cute one. Check numbers you put on screen.
 2. **Mind map -> HTML link, then keep going.** Write `videos/<slug>/mindmap.md` in the format of the user's planning maps:
    root = title; one branch per chapter (`## N. Title (time) — SEE: the shot`); 2-4 leaves per chapter, each one sentence.
-   Chapters follow the story engine below (or the user's own scene brief, if they gave one). Note in one line per chapter what the viewer will SEE (the 3D gag).
+   Chapters ALWAYS follow the story engine below. If the user hands you their own scene brief, keep its facts and shots but rebuild it into
+   story-engine chapters (fail -> fix -> term card), 2nd person, big captions on - never switch to a plain scene-by-scene format. Note in one line per chapter what the viewer will SEE (the 3D gag).
    Then ALWAYS: `node tools/mindmap.mjs <slug>` -> `out/<slug>/mindmap.html`, publish it as a private Artifact (same file path on
    later changes, so the link stays) and give the user the link. Do NOT wait for approval - continue straight to the script.
    If the user later comments on the map, update mindmap.md, re-run the tool, republish, and adjust the script/scene.
@@ -34,7 +35,7 @@ Reference implementation: `videos/dam-engineering/` (script.json + scene.js). Re
 
 Use `node tools/serve.mjs` and `http://localhost:8080/engine/player.html?v=<slug>` for live preview with audio (space = play, arrows = ±2s, aspect switch).
 
-## The story engine (this is what makes it work)
+## The story engine (this is what makes it work - mandatory for every video, see `videos/dam-engineering` and `videos/dywidag-bars`)
 
 Every chapter is one loop of:
 
