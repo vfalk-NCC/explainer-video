@@ -1,0 +1,235 @@
+{
+ "title": "How a plant gets built on time",
+ "shortTitle": "Scheduling in NSV",
+ "hook": "Master schedule, detail schedule, lookahead plan and one weekly meeting: how NSV turns a deadline into Monday morning.",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "leadIn": 0.4,
+ "gap": 0.22,
+ "chapterGap": 0.55,
+ "tail": 2.6,
+ "chapters": [
+  {
+   "title": "Who owns time",
+   "beats": [
+    {
+     "id": "intro",
+     "say": "Here's how a whole plant gets built *on time*. One week at a time."
+    },
+    {
+     "id": "site",
+     "say": "Six areas, from section pockets to switchgear, all building at once."
+    },
+    {
+     "id": "levels",
+     "say": "Above them hang three plans: *master*, *detail*, and the next few weeks."
+    },
+    {
+     "id": "trap1",
+     "say": "Let two of them disagree. The detail plan slides past a *milestone*..."
+    },
+    {
+     "id": "fail1",
+     "say": "...and half the site works to the *wrong date*."
+    },
+    {
+     "id": "fix1",
+     "say": "So one level owns time. When plans disagree, the master *wins*."
+    },
+    {
+     "id": "term1",
+     "say": "That's the *master schedule*.",
+     "term": "MASTER SCHEDULE",
+     "termSub": "Huvudtidplan"
+    }
+   ]
+  },
+  {
+   "title": "One ID all the way down",
+   "beats": [
+    {
+     "id": "detail",
+     "say": "The detail schedule splits the work into activities per area, with *dependencies*."
+    },
+    {
+     "id": "thread",
+     "say": "Follow one activity all the way down to the ground."
+    },
+    {
+     "id": "trap2",
+     "say": "Now update the schedule and give everything *new numbers*."
+    },
+    {
+     "id": "fail2",
+     "say": "Every link *snaps*. Plan, 4D model and status images lose track.",
+     "spoken": "Every link snaps. Plan, four D model and status images lose track."
+    },
+    {
+     "id": "fix2",
+     "say": "So one ID follows the activity *through the whole chain*.",
+     "spoken": "So one I D follows the activity through the whole chain."
+    },
+    {
+     "id": "check",
+     "say": "And durations get a sanity check. Thirteen foundations in *two days*? No."
+    },
+    {
+     "id": "term2",
+     "say": "That's the *activity ID*.",
+     "spoken": "That's the activity I D.",
+     "term": "ACTIVITY ID",
+     "termSub": "Aktivitets-ID"
+    }
+   ]
+  },
+  {
+   "title": "Break it down",
+   "beats": [
+    {
+     "id": "dump",
+     "say": "Now hand the site the *whole* detail schedule?"
+    },
+    {
+     "id": "bury",
+     "say": "Hundreds of activities land at once. Nobody finds *Monday*."
+    },
+    {
+     "id": "window",
+     "say": "Instead, cut a window: this week plus three to five ahead."
+    },
+    {
+     "id": "tabs",
+     "say": "One tab per area, one row per activity."
+    },
+    {
+     "id": "roll",
+     "say": "Every week, the window *rolls* forward by one."
+    },
+    {
+     "id": "term3",
+     "say": "That's the *lookahead plan*.",
+     "term": "LOOKAHEAD PLAN",
+     "termSub": "4–6-veckorsplan"
+    }
+   ]
+  },
+  {
+   "title": "Ready to start?",
+   "beats": [
+    {
+     "id": "crew",
+     "say": "Monday. A crew arrives to erect steel in the crushing hall."
+    },
+    {
+     "id": "fail4",
+     "say": "But the crane is busy, and the steel *isn't here*. Everyone waits."
+    },
+    {
+     "id": "checks",
+     "say": "So every activity is checked first: drawings, materials, crane, space, and the step before."
+    },
+    {
+     "id": "flag",
+     "say": "Anything missing is *flagged* for the meeting."
+    },
+    {
+     "id": "term4",
+     "say": "Those are the *prerequisites*.",
+     "term": "PREREQUISITES",
+     "termSub": "Förutsättningar"
+    },
+    {
+     "id": "ue",
+     "say": "Every row gets a *responsible subcontractor*."
+    },
+    {
+     "id": "clash",
+     "say": "On the month's *stage plan*, two crews in one spot show up as a *clash*, early."
+    }
+   ]
+  },
+  {
+   "title": "The weekly meeting",
+   "beats": [
+    {
+     "id": "prep",
+     "say": "Every week, the same *five inputs* are ready before the meeting."
+    },
+    {
+     "id": "room",
+     "say": "The production planner leads. LKAB and the subcontractors attend."
+    },
+    {
+     "id": "areas",
+     "say": "You go *area by area*, busiest first."
+    },
+    {
+     "id": "overdue",
+     "say": "Overdue actions *first*: closed, or a new date and owner."
+    },
+    {
+     "id": "status",
+     "say": "Then progress: done, ongoing, planned, or *delayed*."
+    },
+    {
+     "id": "ahead",
+     "say": "Then the next four weeks. Every *obstacle* gets an owner and a date."
+    },
+    {
+     "id": "decide",
+     "say": "Decisions go *straight into the minutes*."
+    },
+    {
+     "id": "term5",
+     "say": "That's the *production planning meeting*.",
+     "term": "PRODUCTION PLANNING MEETING",
+     "termSub": "Produktionsplaneringsmöte"
+    }
+   ]
+  },
+  {
+   "title": "Close the loop",
+   "beats": [
+    {
+     "id": "update",
+     "say": "Same day, the lookahead gets its new progress and forecast."
+    },
+    {
+     "id": "trap6",
+     "say": "Stop there, and the master schedule shows a plant that *doesn't exist*."
+    },
+    {
+     "id": "up",
+     "say": "So status goes up to the detail schedule, and milestones on to the *master*."
+    },
+    {
+     "id": "send",
+     "say": "Then the plan and the minutes go out to everyone."
+    },
+    {
+     "id": "term6",
+     "say": "That's *feedback*. The loop is closed.",
+     "term": "FEEDBACK",
+     "termSub": "Återföring"
+    }
+   ]
+  },
+  {
+   "title": "Every week",
+   "beats": [
+    {
+     "id": "loop",
+     "say": "Prepare, meet, update, send. Every week."
+    },
+    {
+     "id": "outro",
+     "say": "Next time a crew starts Monday with drawings, steel and a crane waiting, that's not *luck*."
+    },
+    {
+     "id": "outro2",
+     "say": "It was decided the week before, *area by area*."
+    }
+   ]
+  }
+ ]
+}
