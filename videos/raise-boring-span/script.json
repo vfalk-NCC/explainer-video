@@ -1,0 +1,65 @@
+{
+  "title": "Raise boring, alternative: bridge the overbreak",
+  "shortTitle": "Bridge the overbreak",
+  "hook": "The top of your shaft has broken out. Instead of filling the hole, you can bridge it. Here's how.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.5,
+  "series": { "label": "RAISE BORING · ALTERNATIVE", "index": 2, "total": 2 },
+  "chapters": [
+    {
+      "title": "Spanning collar",
+      "sub": "Reach past the overbreak to sound rock",
+      "cardAt": "rim",
+      "beats": [
+        { "id": "hook", "say": "Same shaft, same *broken-out* top. Last time, you filled the hole. This time, you *bridge* it." },
+        { "id": "rim", "say": "Make the ring just wide enough to touch the rim, right?" },
+        { "id": "tip", "say": "But the rim is cracked. It *crumbles*, and your ring tips into the hole." },
+        { "id": "wide", "say": "So you scan for where the rock turns *solid*, and make the collar wide enough to rest on it all the way round." },
+        { "id": "term1", "say": "That's a *spanning collar*.", "term": "SPANNING COLLAR", "termSub": "FRISPÄNNANDE KRAGE" }
+      ]
+    },
+    {
+      "title": "Rock support",
+      "sub": "Secure the hollow you leave behind",
+      "beats": [
+        { "id": "bare", "say": "But now the hollow stays *open*, under your collar, for years." },
+        { "id": "drop", "say": "Bare, broken rock keeps loosening, until one day a block *drops* down the shaft." },
+        { "id": "bolt", "say": "So first, you scale off the loose rock, *bolt* the walls, and spray them with concrete." },
+        { "id": "term2", "say": "That's *rock support*.", "term": "ROCK SUPPORT", "termSub": "BERGFÖRSTÄRKNING" }
+      ]
+    },
+    {
+      "title": "Stay-in-place form",
+      "sub": "Something to pour on, over a hole",
+      "beats": [
+        { "id": "ply", "say": "Wet concrete needs something to lie on while it hardens. Plywood across the hole?" },
+        { "id": "sag", "say": "It *sags* under the weight, and the whole pour drops into the shaft." },
+        { "id": "deck", "say": "So you lay steel beams across, resting on *sound rock*, and cover them with a steel deck that never comes out." },
+        { "id": "term3", "say": "That's a *stay-in-place form*.", "term": "STAY-IN-PLACE FORM", "termSub": "KVARSITTANDE FORM" }
+      ]
+    },
+    {
+      "title": "Rock anchors",
+      "sub": "Tie the collar down into the rock",
+      "beats": [
+        { "id": "load", "say": "Your collar will carry *equipment* that pulls and shoves." },
+        { "id": "slide", "say": "Just lying on rock, it *lifts* at one side, and slides." },
+        { "id": "anchor", "say": "So you drill deep holes through the outer edge, and grout steel *anchors* into sound rock." },
+        { "id": "pour", "say": "Rebar goes in, the concrete is *poured*, and the collar is tied to the mountain." },
+        { "id": "term4", "say": "Those are *rock anchors*.", "term": "ROCK ANCHORS", "termSub": "BERGSTAG" }
+      ]
+    },
+    {
+      "title": "Fill it or bridge it",
+      "card": false,
+      "beats": [
+        { "id": "outro1", "say": "So you can *fill* the overbreak, or *bridge* it." },
+        { "id": "outro2", "say": "How deep it goes, and what the collar must carry, decide which, and your designer makes the *call*." }
+      ]
+    }
+  ]
+}
