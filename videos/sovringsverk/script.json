@@ -1,0 +1,84 @@
+{
+  "title": "Building the screening plant, step by step",
+  "shortTitle": "Building the screening plant",
+  "hook": "A screening plant, built week by week from the stage plan. Here's the order, and why.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.5,
+  "chapters": [
+    {
+      "title": "A way in",
+      "sub": "Temporary bridge · from 26 Aug 2026",
+      "cardAt": "ravine",
+      "beats": [
+        { "id": "hook", "say": "This is the screening plant, built week by week, *straight* from the stage plan." },
+        { "id": "ravine", "say": "Before anything is built, trucks and cranes must get *in*. Just drive down and across?" },
+        { "id": "stuck", "say": "A loaded truck slides into the ravine, and *sticks*." },
+        { "id": "bridge", "say": "So the first job, back in August, is a *bridge*, laid across the gap until summer." },
+        { "id": "term1", "say": "That's the *temporary bridge*.", "term": "TEMPORARY BRIDGE", "termSub": "TILLFÄLLIG BRO" }
+      ]
+    },
+    {
+      "title": "Buttresses",
+      "sub": "Bin walls braced · from 11 Feb",
+      "beats": [
+        { "id": "walls", "say": "In February, the tall concrete walls of the *bins* rise. They will be filled with ore." },
+        { "id": "bulge", "say": "Full bins shove their walls outward, until a wall *bulges* and cracks." },
+        { "id": "butt", "say": "So short walls are cast at right angles behind them, bracing them like *ribs*." },
+        { "id": "term2", "say": "Those are *buttresses*.", "term": "BUTTRESSES", "termSub": "KONTRAFORER" }
+      ]
+    },
+    {
+      "title": "Wear plates",
+      "sub": "Section bins · 22 Feb to 1 Jun",
+      "beats": [
+        { "id": "wear", "say": "But falling ore is like sandpaper. It grinds straight through *concrete*." },
+        { "id": "roof", "say": "So the bins get precast roof slabs and a topping, and hard steel plates are *lifted* in." },
+        { "id": "fit", "say": "A scaffold goes up inside, and the plates are fitted, one by one, until *June*." },
+        { "id": "term3", "say": "Those are the *wear plates*.", "term": "WEAR PLATES", "termSub": "HARDOX-MONTAGE" }
+      ]
+    },
+    {
+      "title": "Winter post-tensioning",
+      "sub": "Above plus five · 2 to 27 Mar",
+      "beats": [
+        { "id": "tension", "say": "The bin walls are squeezed together with steel *tendons*." },
+        { "id": "frost", "say": "But in March frost, the grout around them *freezes*, and the work fails." },
+        { "id": "tent", "say": "So a tent goes over the bins, and heaters keep them above plus five *degrees*, all month." },
+        { "id": "term4", "say": "That's a *heated enclosure*.", "term": "HEATED ENCLOSURE", "termSub": "TÄLT + UPPVÄRMNING" }
+      ]
+    },
+    {
+      "title": "Prefab, section by section",
+      "sub": "Screening hall and fan house · from 1 Mar",
+      "beats": [
+        { "id": "crane", "say": "Now the steel and concrete frame is lifted in. Set the crane up anywhere?" },
+        { "id": "sink", "say": "On loose ground, an outrigger *sinks*, and the crane tips." },
+        { "id": "prep", "say": "So the ground is levelled first, and pinned with *rock anchors*." },
+        { "id": "lift", "say": "Then precast columns and beams are lifted in, section by section: lines ten to fourteen, then fourteen to *eighteen*." },
+        { "id": "term5", "say": "That's *prefab*.", "term": "PREFAB", "termSub": "S1 · S2 · FH1" }
+      ]
+    },
+    {
+      "title": "Fill where rock fell out",
+      "sub": "The red items · 13 Mar to 14 Apr",
+      "beats": [
+        { "id": "drawn", "say": "Now the red items on the plan. Cast the plinths at drawing level," },
+        { "id": "air", "say": "and they hang over a hole. The blasted rock broke out *deeper* than designed." },
+        { "id": "fill", "say": "So the hollows are filled with concrete first, under the plinths, and along the *whole* bin." },
+        { "id": "term6", "say": "That's *fill concrete*.", "term": "FILL CONCRETE", "termSub": "FYLL PGA BERGUTFALL" }
+      ]
+    },
+    {
+      "title": "What the plan shows",
+      "card": false,
+      "beats": [
+        { "id": "last", "say": "Last come the crane girders and walkways, running into *2028*." },
+        { "id": "outro", "say": "Every week, the model shows it: *green* is done, *yellow* is under way, and *red* is what can't slip." }
+      ]
+    }
+  ]
+}

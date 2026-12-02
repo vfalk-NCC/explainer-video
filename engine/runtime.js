@@ -252,6 +252,15 @@ function drawChapter(t) {
   chapterEl.style.transform = `translateY(${(1 - kit.ease.out(inA)) * -14}px) scale(${(0.85 + 0.15 * kit.ease.outBack(inA)) * (1 - 0.45 * small)})`;
 }
 
+// date clock: the scene returns out.clock = "v.11 · 16 mar 2027" (or {text, p}); the part before " · " is drawn in yellow
+const clockEl = $('#dateclock'); let lastClock = null;
+function drawClock(c) {
+  const text = typeof c === 'string' ? c : c?.text, p = typeof c === 'string' ? 1 : (c?.p ?? 0);
+  if (!text || p <= 0.001) { clockEl.style.opacity = 0; return; }
+  if (text !== lastClock) { const [a, ...r] = text.split(' · '); clockEl.innerHTML = r.length ? `<b>${a}</b> · ${r.join(' · ')}` : a; lastClock = text; }
+  clockEl.style.opacity = p;
+}
+
 // text plates: chapter.plate shows for the whole chapter; a scene may override with out.plate = {text, p}
 const plates = script.chapters.map((c, i) => c.plate && timings.chapters?.[i] ? { text: c.plate, a: timings.chapters[i].start, b: timings.chapters[i].end } : null).filter(Boolean);
 let lastPlate = null;
@@ -298,6 +307,7 @@ function frame(t) {
   drawTerm(t);
   drawNext(t);
   drawChapter(t);
+  drawClock(out.clock);
   drawDetail(out.detail);
   drawLabels(out.labels);
   flashEl.style.opacity = out.flash ?? 0;
