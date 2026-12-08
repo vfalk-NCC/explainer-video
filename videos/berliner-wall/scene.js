@@ -33,7 +33,7 @@ export default function build({ THREE, kit, scene, T, orient }) {
   const tendonM = kit.mat.paint(0x9aa3ab, { metalness: 0.4, roughness: 0.4 });
   const groutM = kit.surface(0xb9b4aa, 'concrete', { scale: 1.2 });
   const yellowM = kit.M({ color: 0xffd23f, emissive: 0x6a5200, emissiveIntensity: 0.5 });
-  const waterFilm = new THREE.MeshBasicMaterial({ color: 0x3d9be9, transparent: true, opacity: 0, depthWrite: false });
+  const waterFilm = new THREE.MeshBasicMaterial({ color: 0x3aa0ff, transparent: true, opacity: 0, depthWrite: false });
   const waterLine = new THREE.MeshBasicMaterial({ color: 0x7fd0ff, transparent: true, opacity: 0, depthWrite: false });
   const flowM = new THREE.MeshStandardMaterial({ color: 0x8fd0ff, emissive: 0x1d5f99, emissiveIntensity: 0.5, roughness: 0.2 });
   const sandM = kit.surface(0xc9a66b, 'soil', { scale: 1.5 });
@@ -226,7 +226,7 @@ export default function build({ THREE, kit, scene, T, orient }) {
       <text x="250" y="685" text-anchor="middle" font-size="22" font-weight="700" fill="#f2e6d6">grips firm ground</text></g>
       <g ${kit.fade(p * 3 - 1.6)}><text x="930" y="210" text-anchor="middle" font-size="28" font-weight="900" fill="#e0453a">JACK</text>
       <text x="930" y="370" text-anchor="middle" font-size="24" font-weight="900" fill="#2b2b2b">LOCK-OFF</text></g>
-      <text x="40" y="60" font-size="26" font-weight="900" fill="#2b2b2b">${k > 0.5 ? 'TENSIONED, THEN LOCKED' : 'DRILLED AND GROUTED'}</text>`);
+      <text x="960" y="60" text-anchor="end" font-size="26" font-weight="900" fill="#2b2b2b">${k > 0.5 ? 'TENSIONED, THEN LOCKED' : 'DRILLED AND GROUTED'}</text>`);
   };
   const detailStruts = (p) => { // plan of the pit with struts between walers
     const s = clamp(p * 1.5);
@@ -323,7 +323,7 @@ export default function build({ THREE, kit, scene, T, orient }) {
       leftPts = [[X0, BASE], [0.02, BASE], ...face.slice(0, -1).map(([x, y]) => [x, y]), face.at(-1), ...[...XS].reverse().map(x => [x, topL(x)]), [X0, 0]];
     }
     soilL.set(leftPts.filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 1e-3));
-    soilMatL.opacity = 1 - 0.68 * xray; soilMatL.depthWrite = xray < 0.05;
+    soilMatL.opacity = 1 - 0.55 * xray; soilMatL.depthWrite = xray < 0.05;
     // the ch1 wedge: slides into the pit as a heap
     wedge.visible = w1; slab.visible = w1;
     if (w1) {
@@ -345,7 +345,7 @@ export default function build({ THREE, kit, scene, T, orient }) {
 
     // ---------------- groundwater (on the cut face)
     const WXl = []; for (let x = X0; x <= 0.02; x += 0.5) WXl.push(x); WXl.push(0.02);
-    waterFilm.opacity = 0.32 * wOn; waterLine.opacity = 0.95 * wOn;
+    waterFilm.opacity = 0.5 * wOn; waterLine.opacity = 0.95 * wOn;
     filmL.visible = filmR.visible = wline.visible = wOn > 0.01;
     if (wOn > 0.01) {
       filmL.set([[X0, BASE], [0.02, BASE], ...[...WXl].reverse().map(x => [x, WT(x)])]);
@@ -423,7 +423,7 @@ export default function build({ THREE, kit, scene, T, orient }) {
           if (i === 0 && t < b + 0.3) head = lerp(4, PILE_TOP - ROOF - 0.35, ramp(t, b - 0.05, b + 0.3));
         } else z = lerp(PZ[5], -9.5, ramp(t, S('outro2') + 0.2, S('outro2') + 1.5));
       }
-      rig.visible = vis; rig.position.set(x, y, z); rig.setHead(head);
+      rig.visible = vis && z > Z0 - 1.2; rig.position.set(x, y, z); rig.setHead(head);
     }
 
     // ---------------- anchors: drilling rig on the pit floor, grout bodies, tension
@@ -436,7 +436,7 @@ export default function build({ THREE, kit, scene, T, orient }) {
       else if (t < AN1) { const i = Math.min(BAYS.length - 1, Math.floor((t - AN0) / ANS)), a = AN0 + i * ANS; arZ = i === 0 ? BAYS[0] : lerp(BAYS[i - 1], BAYS[i], ramp(t, a, a + 0.3)); }
       else arZ = lerp(BAYS.at(-1), -9.5, ramp(t, S('struts') + 0.2, E('struts') + 0.3));
     }
-    arig.visible = arVis; arig.position.set(ARX, D, arZ + 0.3); arig.setTilt(-(Math.PI / 2 - 0.35));
+    arig.visible = arVis && arZ > Z0 - 1.2; arig.position.set(ARX, D, arZ + 0.3); arig.setTilt(-(Math.PI / 2 - 0.35));
     const entryOf = (z) => [0.5, WALER_Y, z];
     const drillDepth = (i) => { const a = AN0 + i * ANS; return ANCH_L * ramp(t, a + 0.35, a + ANS - 0.35, 'linear'); };
     drillRod.visible = false;
@@ -522,9 +522,9 @@ export default function build({ THREE, kit, scene, T, orient }) {
     const leaveK = ramp(t, S('term5') + 0.3, S('basement') + 0.5);
     exRot = -Math.PI / 2 * ramp(t, S('term5') + 0.3, S('term5') + 0.7);
     if (leaveK > 0) ex = [EXC_PARK[0], lerp(EXC_PARK[1], -10, ramp(t, S('term5') + 0.7, S('basement') + 0.5))];
-    exc.visible = exVis && ex[1] > -9.5;
+    exc.visible = exVis && ex[1] > Z0 - 1.0;
     exc.position.set(ex[0], D, ex[1]); exc.rotation.y = exRot;
-    truck.visible = t < S('basement') && TRUCK_POS[1] - 9 * ramp(t, S('term5'), S('term5') + 1.4) > -9.5;
+    truck.visible = t < S('basement') && TRUCK_POS[1] - 9 * ramp(t, S('term5'), S('term5') + 1.4) > Z0 - 0.5;
     truck.position.set(TRUCK_POS[0], D, TRUCK_POS[1] - 9 * ramp(t, S('term5'), S('term5') + 1.4));
     exc.updateMatrixWorld(true); truck.updateMatrixWorld(true);
     // work cycle
@@ -568,8 +568,8 @@ export default function build({ THREE, kit, scene, T, orient }) {
     let t2x = -1.45, t2z = lerp(-9.5, 0.6, truckIn);
     if (t >= R5[1]) { t2x = -3.7; t2z = lerp(-9.5, 0.6, keepK); }
     t2z -= 10 * ramp(t, S('term5') + 1.1, S('basement') + 0.9);
-    truck2.visible = t > S('load') && t < S('basement') + 1.0 && t2z > -9.4;
-    truck2.position.set(t2x, topL(t2x) + 0.1, t2z);
+    truck2.visible = t > S('load') && t < S('basement') + 1.0 && t2z > Z0 - 2.0;
+    truck2.position.set(t2x, Math.max(topL(t2x - 0.95), topL(t2x + 0.95)) + 0.1 + 0.06 * k5, t2z);
 
     // ---------------- survey: prisms and the total station
     const sOn = t > S('prisms') - 0.2 && t < S('term5') + 1.0;
@@ -641,7 +641,7 @@ export default function build({ THREE, kit, scene, T, orient }) {
       { t: S('outro1') + 2.0, pos: [10, 2.2, 13], target: [-1.5, 0.2, 0], move: 2.0 },
       { t: E('outro2') + 0.8, pos: [14, 7.5, 20], target: [-0.6, -0.8, 0], move: 3.0 },
     ]);
-    if (P) { cam.target = [cam.target[0] + 0.6, cam.target[1] + 0.2, cam.target[2]]; cam.pos = cam.pos.map((v, i) => cam.target[i] + (v - cam.target[i]) * 1.12); cam.pos[1] += 0.6; }
+    if (P) { cam.target = [cam.target[0] + 0.3, cam.target[1] - 0.4, cam.target[2]]; cam.pos = cam.pos.map((v, i) => cam.target[i] + (v - cam.target[i]) * 1.3); cam.pos[1] += 2.2; }
 
     // ---------------------------------------------------------------- close-ups + labels
     let detail = null;

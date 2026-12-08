@@ -1,0 +1,86 @@
+{
+  "title": "How you build a scaffold on rough, uneven rock",
+  "shortTitle": "Scaffold on rock",
+  "hook": "Sloping rock, cracks and a lumpy face: here's how a scaffold still ends up level, solid and safe.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.5,
+  "chapters": [
+    {
+      "title": "Solid feet",
+      "sub": "Every leg needs a flat, firm footing",
+      "cardAt": "naive",
+      "beats": [
+        { "id": "hook", "say": "How do you build a scaffold up a *rough rock face*?" },
+        { "id": "naive", "say": "The ground is bare, sloping rock. Just stand the steel tubes *on it*, right?" },
+        { "id": "skid", "say": "But a tube on sloping rock *skids* as soon as it takes load, and the whole frame goes over." },
+        { "id": "jack", "say": "So every leg gets a flat base plate, on a *screw jack* you can wind up or down," },
+        { "id": "pad", "say": "standing on a timber sole board, or a small pad *bolted* to the rock, levelled one by one." },
+        { "id": "term1", "say": "Those are *base jacks*.", "term": "BASE JACKS", "termSub": "Bottenskruv" }
+      ]
+    },
+    {
+      "title": "Stepped base",
+      "sub": "Each leg starts at its own level",
+      "beats": [
+        { "id": "uneven", "say": "Now the rock is high here, and a metre *lower* over there." },
+        { "id": "stones", "say": "Pack loose stones under the short leg? They *roll out*, and the leg drops." },
+        { "id": "system", "say": "Instead, you use a scaffold system with a *connection* every half metre." },
+        { "id": "step", "say": "Each leg starts on its own rock level, and the decks still come out *dead level*." },
+        { "id": "term2", "say": "That's a *system scaffold*.", "term": "SYSTEM SCAFFOLD", "termSub": "Systemställning" }
+      ]
+    },
+    {
+      "title": "Bridge the gap",
+      "sub": "No rock? Span over it",
+      "beats": [
+        { "id": "crack", "say": "Sometimes there's no rock at all where a leg must go: a *crack*, or a hole." },
+        { "id": "plank", "say": "Lay a board across and stand the leg on it, and it *snaps* into the gap." },
+        { "id": "beam", "say": "So you span over it, with a steel *beam* resting on two solid legs," },
+        { "id": "carry", "say": "and the leg above the crack *hangs* from that beam." },
+        { "id": "term3", "say": "That's a *lattice beam*.", "term": "LATTICE BEAM", "termSub": "Fackverksbalk" }
+      ]
+    },
+    {
+      "title": "Follow the face",
+      "sub": "Close the gap to the rock",
+      "beats": [
+        { "id": "bulge", "say": "The rock face bulges *in and out*, but your decks are straight." },
+        { "id": "drop", "say": "That leaves wide gaps, where *tools*, and feet, go straight through." },
+        { "id": "brackets", "say": "So brackets carry extra boards *inward*, right up close to the rock," },
+        { "id": "rails", "say": "and the open side gets *guardrails* and toe boards." },
+        { "id": "term4", "say": "Those are *inside brackets*.", "term": "INSIDE BRACKETS", "termSub": "Konsoler" }
+      ]
+    },
+    {
+      "title": "Tie it to the rock",
+      "sub": "Tall and narrow wants to tip",
+      "beats": [
+        { "id": "wind", "say": "A tall, narrow scaffold wants to tip, and wind on the netting *shoves* it hard." },
+        { "id": "sway", "say": "It sways out, and *leans* away from the face." },
+        { "id": "brace", "say": "So diagonal *braces* stiffen every bay," },
+        { "id": "anchor", "say": "and anchors drilled into *solid rock* hold it back, level after level." },
+        { "id": "term5", "say": "Those are *ties*.", "term": "TIES", "termSub": "Förankring" }
+      ]
+    },
+    {
+      "title": "Check before use",
+      "sub": "No tag, no climbing",
+      "beats": [
+        { "id": "inspect", "say": "Before anyone climbs, a competent person checks the feet, ties and decks," },
+        { "id": "tag", "say": "and hangs a *green tag* at the ladder. Again after every storm, or change." }
+      ]
+    },
+    {
+      "title": "Outro",
+      "card": false,
+      "beats": [
+        { "id": "outro1", "say": "So next time you see a scaffold clinging to a rough rock face," },
+        { "id": "outro2", "say": "look down. Every leg stands on its *own level*, on a solid foot." }
+      ]
+    }
+  ]
+}
