@@ -1,0 +1,76 @@
+{
+  "title": "Raise boring, part 2: casting a collar ring over overbreak",
+  "shortTitle": "Collar ring over overbreak",
+  "hook": "The rock around the top of your new shaft has broken away. Here's how you still cast a concrete ring on top.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.5,
+  "series": { "label": "RAISE BORING", "index": 2, "total": 2 },
+  "chapters": [
+    {
+      "title": "Overbreak",
+      "sub": "When the rock breaks out past the line",
+      "cardAt": "scanred",
+      "beats": [
+        { "id": "hook", "say": "Your shaft is bored. Now it needs a concrete *ring* at the top." },
+        { "id": "scanred", "say": "But the scan comes back *red*. Around the top, the rock has broken away, metres past the line." },
+        { "id": "asdrawn", "say": "Cast the ring as drawn, and it sits on *nothing*." },
+        { "id": "runs", "say": "Fresh concrete pours into the hollow, and straight down your *shaft*." },
+        { "id": "term1", "say": "That missing rock is called *overbreak*.", "term": "OVERBREAK", "termSub": "BERGBORTFALL" }
+      ]
+    },
+    {
+      "title": "Inner form",
+      "sub": "Keep the shaft open while you fill",
+      "beats": [
+        { "id": "fillall", "say": "So fill the hollow first? Pour concrete in, and you *plug* the shaft you just bored." },
+        { "id": "form", "say": "Instead, you lower a round steel form into the hole, as wide as the *shaft*." },
+        { "id": "sections", "say": "Section by section, *bolted* on top, it hangs from steel beams across the opening." },
+        { "id": "term2", "say": "That's the *inner form*.", "term": "INNER FORM", "termSub": "INNERFORM" }
+      ]
+    },
+    {
+      "title": "Finding rock",
+      "sub": "Lower the form until it lands on rock",
+      "beats": [
+        { "id": "depth", "say": "But how deep does it go? Stop at the depth on the *drawing*," },
+        { "id": "leak", "say": "and concrete *leaks* out under the edge, straight down the shaft." },
+        { "id": "lower", "say": "So you keep lowering, until the form's bottom flange *lands* on solid rock." },
+        { "id": "seal", "say": "The chains go slack, and you *seal* the last gap underneath." },
+        { "id": "term3", "say": "Now it stands on *sound rock*.", "term": "SOUND ROCK", "termSub": "FAST BERG" }
+      ]
+    },
+    {
+      "title": "Rough pour",
+      "sub": "Fill the hollow, layer by layer",
+      "beats": [
+        { "id": "allatonce", "say": "Now you fill the hollow behind the form. All at once?" },
+        { "id": "crush", "say": "Fresh concrete pushes like a heavy liquid, and *crushes* the form inward." },
+        { "id": "layers", "say": "So you brace the form from inside, and pour in *layers*, letting each one stiffen." },
+        { "id": "rise", "say": "Layer by layer, the concrete climbs to the *underside* of the ring." },
+        { "id": "term4", "say": "That's the *rough pour*.", "term": "ROUGH POUR", "termSub": "GROVGJUTNING" }
+      ]
+    },
+    {
+      "title": "Concrete ring",
+      "sub": "Now the ring has something to stand on",
+      "beats": [
+        { "id": "rebar", "say": "Now you place the rebar, with steel *dowels* tying it into the fill below." },
+        { "id": "pour", "say": "Set the outer form, and pour the ring on *top*." },
+        { "id": "strip", "say": "Once it's hard, the forms come out, and the shaft is *open* again." },
+        { "id": "term5", "say": "That's your *shaft collar*.", "term": "SHAFT COLLAR", "termSub": "BETONGRING" }
+      ]
+    },
+    {
+      "title": "What you'll notice now",
+      "card": false,
+      "beats": [
+        { "id": "outro1", "say": "Scan it again: everything *green*." },
+        { "id": "outro2", "say": "Next time you see a neat concrete ring around a shaft, remember: underneath, there may be metres of concrete, filling a hole you'll never *see*." }
+      ]
+    }
+  ]
+}

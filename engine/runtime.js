@@ -225,6 +225,42 @@ function drawNext(t) {
   nextEl.style.transform = `scale(${0.8 + 0.2 * kit.ease.outBack(a)})`;
 }
 
+// numbered chapter cards (on by default; script "chapterCards": false turns them off, chapter "card": false skips one).
+// Big card with number, title and chapter.sub (one explaining line) from the chapter start (or the beat chapter.cardAt)
+// for ~3 s, then it shrinks into a small "N. Title" tag in the corner for the rest of the chapter.
+const chapterEl = $('#chapter');
+let chN = 0;
+const cards = script.chapterCards === false ? [] : script.chapters.map((c, i) => {
+  const tc = timings.chapters?.[i]; if (!tc || c.card === false) return null;
+  const a = c.cardAt ? (beats.find(b => b.id === c.cardAt)?.start ?? tc.start) : tc.start;
+  return { num: ++chN, title: c.cardTitle ?? c.title.replace(/^\d+\.\s*/, ''), sub: c.sub ?? '', a, b: tc.end };
+}).filter(Boolean);
+if (script.series) chapterEl.style.marginTop = 'calc(var(--u) * 5)';
+let lastCard = null;
+function drawChapter(t) {
+  const c = cards.find(c => t >= c.a - 0.1 && t < c.b);
+  if (!c) { chapterEl.style.opacity = 0; return; }
+  if (c !== lastCard) {
+    chapterEl.querySelector('.ch-num').textContent = c.num + '.';
+    chapterEl.querySelector('.ch-title').textContent = c.title;
+    chapterEl.querySelector('.ch-sub').textContent = c.sub;
+    lastCard = c;
+  }
+  const inA = kit.ramp(t, c.a, c.a + 0.45), small = kit.ramp(t, c.a + 3.2, c.a + 3.8), out = 1 - kit.ramp(t, c.b - 0.4, c.b);
+  chapterEl.style.opacity = Math.min(inA, out);
+  chapterEl.querySelector('.ch-sub').style.opacity = 1 - small;
+  chapterEl.style.transform = `translateY(${(1 - kit.ease.out(inA)) * -14}px) scale(${(0.85 + 0.15 * kit.ease.outBack(inA)) * (1 - 0.45 * small)})`;
+}
+
+// date clock: the scene returns out.clock = "v.11 · 16 mar 2027" (or {text, p}); the part before " · " is drawn in yellow
+const clockEl = $('#dateclock'); let lastClock = null;
+function drawClock(c) {
+  const text = typeof c === 'string' ? c : c?.text, p = typeof c === 'string' ? 1 : (c?.p ?? 0);
+  if (!text || p <= 0.001) { clockEl.style.opacity = 0; return; }
+  if (text !== lastClock) { const [a, ...r] = text.split(' · '); clockEl.innerHTML = r.length ? `<b>${a}</b> · ${r.join(' · ')}` : a; lastClock = text; }
+  clockEl.style.opacity = p;
+}
+
 // text plates: chapter.plate shows for the whole chapter; a scene may override with out.plate = {text, p}
 const plates = script.chapters.map((c, i) => c.plate && timings.chapters?.[i] ? { text: c.plate, a: timings.chapters[i].start, b: timings.chapters[i].end } : null).filter(Boolean);
 let lastPlate = null;
@@ -270,6 +306,8 @@ function frame(t) {
   drawPlate(t, out.plate);
   drawTerm(t);
   drawNext(t);
+  drawChapter(t);
+  drawClock(out.clock);
   drawDetail(out.detail);
   drawLabels(out.labels);
   flashEl.style.opacity = out.flash ?? 0;

@@ -517,7 +517,105 @@ export function createKit(THREE, ctx) {
       return g;
     }
 
-    return { excavator, truck, person, tree, cone, crane, cabin };
+    /**
+     * Underground loader (LHD: load-haul-dump) facing +x, ~5.2 m long, 2 m high: low rear engine frame, side cab,
+     * articulated front frame with boom and bucket. Joints: front (articulation, rotation.y), boom / bucket (rotation.z).
+     * setLoad(k) fills the bucket (0..1). bucketTip() = world point at the bucket lip.
+     */
+    function loader({ color = 0xf2b630 } = {}) {
+      const g = new THREE.Group(), paint = mat.paint(color), dark = mat.paint(0x2c3036, { roughness: 0.6 }), grey = mat.paint(0x59616a, { roughness: 0.5 });
+      const wheel = (x, z, parent) => { const w = new THREE.Group(); w.position.set(x, 0.55, z);
+        w.add(cyl(0.55, 0.55, 0.42, rubber, [0, 0, 0], Z, 22), cyl(0.3, 0.3, 0.46, steel, [0, 0, 0], Z, 14), cyl(0.12, 0.12, 0.5, dark, [0, 0, 0], Z, 10));
+        for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; w.add(bx(0.08, 0.06, 0.44, dark, [Math.cos(a) * 0.53, Math.sin(a) * 0.53, 0], [0, 0, a])); }
+        parent.add(w); return w; };
+      // rear frame: engine hood, radiator grille, counterweight, cab on the left side
+      g.add(bx(2.3, 0.55, 1.6, paint, [-1.45, 0.95, 0]), bx(1.7, 0.45, 1.4, paint, [-1.7, 1.45, 0]));
+      g.add(bx(0.2, 0.7, 1.5, dark, [-2.66, 1.1, 0]), bx(0.06, 0.5, 1.2, grey, [-2.79, 1.15, 0]));
+      for (let i = 0; i < 5; i++) g.add(bx(0.04, 0.42, 0.06, dark, [-2.84, 1.15, -0.5 + i * 0.25]));
+      g.add(cyl(0.07, 0.07, 0.5, dark, [-1.2, 1.9, 0.45]));                                     // exhaust
+      const cab = new THREE.Group(); cab.position.set(-0.55, 1.26, -0.62); g.add(cab);
+      cab.add(bx(0.9, 0.85, 0.62, paint, [0, 0.42, 0]), bx(1.0, 0.08, 0.72, dark, [0, 0.88, 0]));
+      cab.add(bx(0.04, 0.5, 0.5, mat.glass, [0.47, 0.5, 0]), bx(0.6, 0.45, 0.04, mat.glass, [0, 0.5, -0.33]));
+      for (const z of [-0.88, 0.88]) for (const x of [-1.6]) g.add(bx(0.95, 0.14, 0.2, dark, [x, 0.95, z]));  // fenders
+      wheel(-1.6, -0.78, g); wheel(-1.6, 0.78, g);
+      // articulation hinge
+      g.add(cyl(0.16, 0.16, 0.5, steel, [0, 0.9, 0], [0, 0, 0], 12));
+      const front = new THREE.Group(); g.add(front);
+      front.add(bx(1.6, 0.45, 1.3, paint, [0.9, 0.85, 0]), bx(0.35, 0.8, 1.5, paint, [0.22, 1.13, 0]));
+      for (const z of [-0.88, 0.88]) front.add(bx(0.95, 0.14, 0.2, dark, [1.05, 0.95, z]));
+      wheel(1.05, -0.78, front); wheel(1.05, 0.78, front);
+      // lights on the front frame
+      for (const z of [-0.5, 0.5]) front.add(bx(0.06, 0.14, 0.2, mat.paint(0xfff2c0, { emissive: 0xfff2c0, emissiveIntensity: 0.6 }), [0.45, 1.5, z]));
+      const boom = new THREE.Group(); boom.position.set(0.45, 1.35, 0); front.add(boom);
+      for (const z of [-0.55, 0.55]) boom.add(bx(1.75, 0.22, 0.16, paint, [0.85, 0, z]));
+      boom.add(bx(0.18, 0.14, 1.06, paint, [0.95, 0, 0]));
+      for (const z of [-0.3, 0.3]) front.add(rod([0.5, 0.75, z], [1.3, 1.25, z], 0.07, steel)); // lift cylinders
+      const bucket = new THREE.Group(); bucket.position.set(1.75, 0, 0); boom.add(bucket);
+      const bw = 1.82, bt = 0.06;
+      bucket.add(bx(0.98, bt, bw, grey, [0.46, -0.6, 0]), bx(bt, 0.72, bw, grey, [-0.06, -0.21, 0]), bx(0.5, bt, bw - 0.1, grey, [0.2, 0.2, 0], [0, 0, -0.5]));
+      for (const z of [-bw / 2 - 0.035, bw / 2 + 0.035]) bucket.add(bx(1.11, 0.7, bt, grey, [0.435, -0.25, z]));
+      bucket.add(bx(0.1, 0.12, bw - 0.08, steel, [1.0, -0.6, 0]));                               // cutting edge
+      const heap = part(new THREE.SphereGeometry(0.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat.gravel, [0.42, -0.57, 0]); bucket.add(heap);
+      g.setLoad = (k) => { heap.visible = k > 0.02; heap.scale.set(1.7 * Math.min(1, k + 0.3), Math.max(0.01, 1.0 * k), 3.4 * Math.min(1, k + 0.3) * 0.5); };
+      g.setLoad(0);
+      g.bucketTip = () => bucket.localToWorld(new THREE.Vector3(0.95, -0.6, 0)).toArray();
+      Object.assign(g, { front, boom, bucket });
+      return g;
+    }
+
+    /**
+     * Mobile (truck) crane facing +x, ~6.4 m carrier. Joints: house (slew, rotation.y), boom (luffing, rotation.z).
+     * setBoom(angle, length) luffs and telescopes (length 4..14), setOutriggers(k) extends the four pads (0..1),
+     * setHook(len) pays out the hook below the boom tip, tip() = world point of the boom head.
+     */
+    function mobileCrane({ color = 0xf2b928 } = {}) {
+      const g = new THREE.Group(), paint = mat.paint(color), dark = mat.paint(0x2c3036, { roughness: 0.6 }), grey = mat.paint(0x59616a, { roughness: 0.5 });
+      g.add(bx(6.4, 0.5, 2.2, dark, [0, 0.95, 0]), bx(6.0, 0.3, 2.3, paint, [0, 1.3, 0]));
+      for (const x of [-2.3, -1.1, 1.3, 2.5]) for (const z of [-0.95, 0.95]) {
+        const w = new THREE.Group(); w.position.set(x, 0.55, z);
+        w.add(cyl(0.55, 0.55, 0.42, rubber, [0, 0, 0], Z, 20), cyl(0.3, 0.3, 0.46, steel, [0, 0, 0], Z, 12)); g.add(w);
+      }
+      const cab = new THREE.Group(); cab.position.set(3.05, 1.45, 0.55); g.add(cab);
+      cab.add(bx(1.0, 1.0, 1.0, paint, [0, 0.5, 0]), bx(0.05, 0.5, 0.8, mat.glass, [0.52, 0.62, 0]));
+      const outs = [];
+      for (const x of [-2.6, 2.0]) for (const z of [-1, 1]) {
+        const o = new THREE.Group(); o.position.set(x, 1.0, z * 1.0); g.add(o);
+        const beam = bx(0.3, 0.26, 1.0, grey, [0, 0, z * 0.5]); o.add(beam);
+        const leg = new THREE.Group(); o.add(leg);
+        leg.add(bx(0.2, 0.9, 0.2, grey, [0, -0.45, 0]), bx(0.6, 0.06, 0.6, dark, [0, -0.93, 0]));
+        outs.push({ o, beam, leg, z });
+      }
+      g.setOutriggers = (k) => outs.forEach(({ beam, leg, z }) => { const r = 0.5 + 1.3 * k; beam.scale.z = r / 0.5 + 0.0001; beam.position.z = z * r / 2; leg.position.z = z * r; leg.position.y = 0.06 * (1 - k); });
+      g.setOutriggers(0);
+      const house = new THREE.Group(); house.position.set(-0.6, 1.45, 0); g.add(house);
+      house.add(cyl(0.9, 0.9, 0.25, grey, [0, 0.12, 0], [0, 0, 0], 20));
+      house.add(bx(2.6, 0.9, 1.8, paint, [-0.4, 0.7, 0]), bx(1.0, 0.9, 1.9, dark, [-1.5, 0.75, 0]));            // body + counterweight
+      house.add(bx(0.9, 0.9, 0.7, paint, [0.6, 0.75, -0.75]), bx(0.05, 0.45, 0.55, mat.glass, [1.06, 0.85, -0.75]));
+      const boom = new THREE.Group(); boom.position.set(0.3, 1.2, 0.2); house.add(boom);
+      const secs = [0, 1, 2].map(i => { const w = 0.62 - i * 0.12; const b = bx(4.4, w, w, i % 2 ? mat.paint(0xe0a820) : paint, [2.2, 0, 0]); boom.add(b); return b; });
+      const head = new THREE.Group(); boom.add(head); head.add(cyl(0.22, 0.22, 0.5, grey, [0, 0, 0], Z, 12));
+      house.add(rod([0.5, 0.4, 0.2], [1.6, 1.25, 0.2], 0.12, steel));                                          // luffing cylinder
+      const line = cyl(0.025, 0.025, 1, mat.paint(0x1f2328), [0, 0, 0], [0, 0, 0], 6); g.add(line);
+      const block = new THREE.Group(); g.add(block); block.add(bx(0.32, 0.4, 0.22, mat.paint(0xe0453a), [0, 0, 0]), part(new THREE.TorusGeometry(0.11, 0.03, 6, 12, Math.PI * 1.4), steel, [0, -0.3, 0], [0, 0, 2.4]));
+      let hookLen = 3;
+      g.tip = () => head.localToWorld(new THREE.Vector3(0, -0.2, 0));
+      const place = () => {
+        g.updateMatrixWorld(true);
+        const t = g.worldToLocal(g.tip());
+        line.position.set(t.x, t.y - hookLen / 2, t.z); line.scale.y = hookLen; block.position.set(t.x, t.y - hookLen - 0.2, t.z);
+      };
+      g.setBoom = (angle, len = 8) => {
+        boom.rotation.z = angle; const L = Math.max(4.4, len);
+        secs.forEach((b, i) => { b.position.x = 2.2 + i * (L - 4.4) / 2; });
+        head.position.x = L; place();
+      };
+      g.setHook = (len) => { hookLen = Math.max(0.3, len); place(); };
+      g.setBoom(0.9, 8);
+      Object.assign(g, { house, boom });
+      return g;
+    }
+
+    return { excavator, truck, person, tree, cone, crane, cabin, loader, mobileCrane };
   }
 
   return { THREE, scene, renderer, time, keys, cycles, solid, reflect, surface, water, surfaceTexture, models: makeModels(), clamp, lerp, lerp3, ease, ramp, window: window_, rand, fract, camKeys, drift, mat, M, lights, profile, box, arrow, particles, wobble, svg, draw, fade };

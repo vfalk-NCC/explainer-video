@@ -1,0 +1,179 @@
+{
+  "title": "Raise boring: how you drill a shaft from the bottom up",
+  "shortTitle": "Raise boring",
+  "hook": "This shaft was drilled from the bottom up, by a machine standing at the top. Here's how raise boring works.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.5,
+  "chapters": [
+    {
+      "title": "Drill pad",
+      "beats": [
+        {
+          "id": "hook",
+          "say": "This shaft was drilled from the *bottom up*, by a machine standing at the *top*."
+        },
+        {
+          "id": "rig",
+          "say": "Meet the *raise borer*: a spinning drill head, pushed and pulled by two huge hydraulic cylinders."
+        },
+        {
+          "id": "park",
+          "say": "So you just park it on the rock floor and start drilling, right?"
+        },
+        {
+          "id": "pull",
+          "say": "But later, this machine pulls *upward* with the force of hundreds of tonnes."
+        },
+        {
+          "id": "tilt",
+          "say": "On bare, uneven rock, one side *lifts*, the rig tilts, and your hole starts crooked."
+        },
+        {
+          "id": "pad",
+          "say": "So first, you cast a flat concrete foundation, with anchor bolts cast right into it, and bolt the rig *down*."
+        },
+        {
+          "id": "term1",
+          "say": "That's the *drill pad*.",
+          "term": "DRILL PAD"
+        }
+      ],
+      "sub": "Anchor the rig before it pulls",
+      "cardAt": "park"
+    },
+    {
+      "title": "Pilot hole",
+      "beats": [
+        {
+          "id": "thin",
+          "say": "Now you drill a *thin* hole, about as wide as a dinner plate, down to a tunnel below."
+        },
+        {
+          "id": "rods",
+          "say": "Rod after rod, the drill string grows, *screwed* on one at a time."
+        },
+        {
+          "id": "wander",
+          "say": "But a long string bends like spaghetti, and the bit *wanders* along cracks in the rock."
+        },
+        {
+          "id": "miss",
+          "say": "Deep down, you come out metres *off target*."
+        },
+        {
+          "id": "steer",
+          "say": "So you stiffen the string with *stabilisers* behind the bit, and measure the hole as you go, steering it back on line."
+        },
+        {
+          "id": "term2",
+          "say": "That's the *pilot hole*.",
+          "term": "PILOT HOLE"
+        }
+      ],
+      "sub": "A thin, straight hole down to the tunnel"
+    },
+    {
+      "title": "Raise boring",
+      "beats": [
+        {
+          "id": "wide",
+          "say": "But you need the shaft *wide*. Why not drill the full size straight down?"
+        },
+        {
+          "id": "choke",
+          "say": "Every cut makes broken rock. It piles up on your cutter, and you'd have to *lift* every ton back out."
+        },
+        {
+          "id": "swap",
+          "say": "So you flip it. Down in the tunnel, the crew swaps the bit for a *reamer*, as wide as the whole shaft."
+        },
+        {
+          "id": "ream",
+          "say": "The rig spins it and *pulls* it up, rod by rod, while steel roller cutters crush the rock."
+        },
+        {
+          "id": "fall",
+          "say": "The broken rock simply *falls* down the hole, and a loader below hauls it away."
+        },
+        {
+          "id": "term3",
+          "say": "That's *raise boring*.",
+          "term": "RAISE BORING"
+        }
+      ],
+      "sub": "Ream upward – the rock falls away"
+    },
+    {
+      "title": "Shaft collar",
+      "beats": [
+        {
+          "id": "weak",
+          "say": "But the last metres are the *weakest*. Rock near the top is cracked from blasting."
+        },
+        {
+          "id": "crumble",
+          "say": "As the reamer breaks through, the edge *crumbles*, and the pad loses its footing."
+        },
+        {
+          "id": "collar",
+          "say": "So before you drill, you dig out the top, and cast a reinforced concrete *ring*."
+        },
+        {
+          "id": "clean",
+          "say": "Now the reamer breaks through into solid concrete, with a *clean* edge."
+        },
+        {
+          "id": "term4",
+          "say": "That's the *shaft collar*.",
+          "term": "SHAFT COLLAR"
+        }
+      ],
+      "sub": "Secure the top before breakthrough"
+    },
+    {
+      "title": "As-built scan",
+      "beats": [
+        {
+          "id": "model",
+          "say": "Next, you build concrete and steel around the shaft, to the *design model*."
+        },
+        {
+          "id": "air",
+          "say": "But real rock never matches the drawing. Pour blind, and your concrete hangs in thin *air*."
+        },
+        {
+          "id": "scan",
+          "say": "So you send a laser scanner down the shaft, and capture millions of *points*."
+        },
+        {
+          "id": "compare",
+          "say": "You lay that point cloud over the model: *green* where it fits, *red* where it doesn't, before anything is poured."
+        },
+        {
+          "id": "term5",
+          "say": "That's an *as-built scan*.",
+          "term": "AS-BUILT SCAN"
+        }
+      ],
+      "sub": "Check the real shaft against the model"
+    },
+    {
+      "title": "What you'll notice now",
+      "beats": [
+        {
+          "id": "outro1",
+          "say": "Next time you stand under a perfectly *round* hole in a tunnel roof, look at its walls."
+        },
+        {
+          "id": "outro2",
+          "say": "Those ring-shaped grooves mean it wasn't blasted. It was cut from *below*, by a machine standing at the *top*."
+        }
+      ],
+      "card": false
+    }
+  ]
+}

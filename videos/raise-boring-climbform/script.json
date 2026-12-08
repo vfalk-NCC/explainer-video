@@ -1,0 +1,132 @@
+{
+  "title": "Raise boring: lining the shaft top with a self-climbing ring form",
+  "shortTitle": "Self-climbing ring form",
+  "hook": "No ties into broken rock, no props in the shaft. How a round form lines a raise-bored shaft top, lift by lift.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.5,
+  "chapters": [
+    {
+      "title": "Single-sided formwork",
+      "sub": "The rock is the other side",
+      "cardAt": "twosides",
+      "beats": [
+        {
+          "id": "hook",
+          "say": "The top of your raise-bored shaft is wide, and the rock behind it is *broken*. It needs a concrete lining."
+        },
+        {
+          "id": "twosides",
+          "say": "A normal wall form has two faces, *tied* together through the wall."
+        },
+        {
+          "id": "ties",
+          "say": "Here the rock is the outside. So you drill ties into it, but in broken rock they *pull out*, and the form blows in."
+        },
+        {
+          "id": "oneside",
+          "say": "So you put a form on the *inside* only, and drill nothing into the rock."
+        },
+        {
+          "id": "term1",
+          "say": "That's *single-sided formwork*.",
+          "term": "SINGLE-SIDED FORMWORK",
+          "termSub": "ENSIDIG FORM"
+        }
+      ]
+    },
+    {
+      "title": "Self-supporting ring",
+      "sub": "The circle carries the push",
+      "beats": [
+        {
+          "id": "flat",
+          "say": "But wet concrete pushes on that form. Flat panels *bow* inward,"
+        },
+        {
+          "id": "props",
+          "say": "and holding them back takes a forest of props, right across the *shaft*."
+        },
+        {
+          "id": "ring",
+          "say": "So you make the form *round*. The push turns into squeeze, running round the ring, like the hoop on a barrel."
+        },
+        {
+          "id": "term2",
+          "say": "That's a *self-supporting ring form*.",
+          "term": "SELF-SUPPORTING RING FORM",
+          "termSub": "SJÄLVBÄRANDE RINGFORM"
+        }
+      ]
+    },
+    {
+      "title": "Self-climbing",
+      "sub": "Lift by lift, on its own concrete",
+      "beats": [
+        {
+          "id": "tall",
+          "say": "Why not one tall form, and one big *pour*?"
+        },
+        {
+          "id": "burst",
+          "say": "Fresh concrete pushes harder the deeper it gets, and the bottom of the form *bursts*."
+        },
+        {
+          "id": "lifts",
+          "say": "So you pour short lifts. When one has hardened, the form *climbs* on brackets fixed to it."
+        },
+        {
+          "id": "platform",
+          "say": "The working platform rides along, and a stair tower takes the crew *down*."
+        },
+        {
+          "id": "term3",
+          "say": "That's *self-climbing formwork*.",
+          "term": "SELF-CLIMBING FORMWORK",
+          "termSub": "KLÄTTERFORM"
+        }
+      ]
+    },
+    {
+      "title": "Our shaft",
+      "sub": "Overbreak filled as you climb",
+      "beats": [
+        {
+          "id": "overbreak",
+          "say": "Now look behind the form. Where the rock broke out, there's no pile wall, just *hollows*."
+        },
+        {
+          "id": "fills",
+          "say": "Each lift fills them as it goes: *thick* where rock is missing, thin where it's sound."
+        },
+        {
+          "id": "both",
+          "say": "The rough pour and the lining become one *wall*, and the raise-bored hole below stays open."
+        },
+        {
+          "id": "term4",
+          "say": "That's a *cast-in-place shaft lining*.",
+          "term": "CAST-IN-PLACE LINING",
+          "termSub": "PLATSGJUTEN INKLÄDNAD"
+        }
+      ]
+    },
+    {
+      "title": "Why it fits",
+      "card": false,
+      "beats": [
+        {
+          "id": "outro1",
+          "say": "No ties into broken rock. No props in the way."
+        },
+        {
+          "id": "outro2",
+          "say": "Just a round form, climbing on its own *concrete*, until the shaft is lined."
+        }
+      ]
+    }
+  ]
+}

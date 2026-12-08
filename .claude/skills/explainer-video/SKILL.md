@@ -112,6 +112,12 @@ Writing rules:
   ]
 }
 ```
+**Numbered chapter cards are mandatory** (the user asked for them in every film): each story chapter gets `"sub"`, one short
+explaining line (e.g. `"title": "Drill pad", "sub": "Anchor the rig before it pulls"`). The runtime shows a big card "1. Drill pad" +
+sub at the chapter start for ~3 s, then a small "1. Drill pad" tag in the corner for the rest of the chapter. `"cardAt": "<beat id>"`
+starts the card later (e.g. after the hook), `"card": false` skips a chapter (the outro), `"chapterCards": false` turns them off.
+Numbers count only chapters with a card. Check in the stills that a card never covers the subject or a close-up.
+
 Beat options: `id` (unique, short - the scene uses it), `say`, `term` (shows the term card instead of a caption; kicker = text before the term),
 `pause` (seconds of silence after), `spoken` (text the voice reads instead of `say`, e.g. to spell out an abbreviation shown on screen), `note` (short summary used in the mind map instead of `say`), `caption: false`, `voice`, `speed`.
 After editing one line: `tools/tts.py videos/<slug> --only id1,id2` re-voices just those beats.
@@ -153,7 +159,7 @@ export default function build({ THREE, kit, scene, camera, T, orient }) {
 - **2D close-up** (`detail`): a crisp SVG diagram (1000x700 viewBox via `kit.svg(body)`) that pops up with a leader line to `anchor` (3D point).
   Use it for what 3D can't show clearly: pressure distributions, numbers, cross-section details, before/after bars. Animate with `p`
   (`kit.draw(p)` for stroke reveal, `kit.fade(p)`). Max one at a time, 3-5 per video, never on top of a term card.
-- Overlays handled by the runtime: captions (from `say`), term cards (from `term`). Don't draw text in 3D.
+- Overlays handled by the runtime: captions (from `say`), term cards (from `term`), numbered chapter cards (from chapter `title` + `sub`). Don't draw text in 3D.
 
 ## No flicker (z-fighting)
 Two opaque faces that point the same way and lie in (almost) the same plane flicker as the camera drifts - a stripe on a wall,
