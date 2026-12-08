@@ -1,0 +1,112 @@
+{
+  "title": "From excavation to finished foundation",
+  "hook": "Every concrete foundation is five layers that only go together in one order. Here's the whole chain, from excavation bottom to a column standing on its bolts.",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.4,
+  "chapters": [
+    {
+      "title": "Five layers, one order",
+      "beats": [
+        { "id": "hook", "say": "Every concrete foundation is built from *five layers*, and they only go together in *one order*." },
+        { "id": "layers", "say": "The *ground*, then the *formwork*, the *steel*, the *cast-in bolts*, and finally the *concrete*." },
+        { "id": "locked", "say": "Concrete goes in last, because once it's in, everything underneath is *locked forever*." },
+        { "id": "real", "say": "Now let's build it for real, on one spot, with the *crew* and the *machines*." }
+      ]
+    },
+    {
+      "title": "Prepared ground",
+      "beats": [
+        { "id": "pit", "say": "The excavator has dug down to the *excavation bottom*." },
+        { "id": "naive1", "say": "Pour straight onto that loose, wet soil, and your foundation *sinks unevenly*, and cracks." },
+        { "id": "stone", "say": "So you spread *crushed stone* in thin layers, and pound each one flat with a *plate compactor*." },
+        { "id": "level", "say": "A *laser level* checks the height, before anything else arrives." },
+        { "id": "term1", "say": "That's the *compacted sub-base*.", "term": "COMPACTED SUB-BASE" }
+      ]
+    },
+    {
+      "title": "Formwork",
+      "beats": [
+        { "id": "box", "say": "Next, you build a box of plywood panels to give the concrete its *shape*." },
+        { "id": "liquid", "say": "Wet concrete behaves like a heavy *liquid*. It shoves outward, hardest at the *bottom*." },
+        { "id": "burst", "say": "Plain panels *bulge*, then burst, and your concrete runs out across the site." },
+        { "id": "brace", "say": "So you tie the sides together, brace them against the ground, and *oil* the faces so they'll release later." },
+        { "id": "term2", "say": "That's *formwork*, built to hold the formwork pressure.", "term": "FORMWORK" }
+      ]
+    },
+    {
+      "title": "Reinforcement",
+      "beats": [
+        { "id": "tension", "say": "Concrete is great at being squeezed, but it *cracks* when it's pulled apart." },
+        { "id": "steel", "say": "Steel bars take that *tension*, tied into a mesh near the bottom, where the load stretches the foundation." },
+        { "id": "rust", "say": "But a bar lying on the stone has no concrete around it. It *rusts*, swells, and blows the concrete off." },
+        { "id": "spacers", "say": "So *spacers* lift every bar to an exact distance from each face." },
+        { "id": "term3", "say": "That protective layer is the *concrete cover*.", "term": "CONCRETE COVER" }
+      ]
+    },
+    {
+      "title": "Cast-in items",
+      "beats": [
+        { "id": "carry", "say": "This foundation exists to carry one thing: a *precast column*." },
+        { "id": "bolts", "say": "The column stands on *anchor bolts*, and they must go in now. You can't add them properly later." },
+        { "id": "miss", "say": "If the bolts drift even slightly during the pour, the column's steel shoes *won't fit*." },
+        { "id": "template", "say": "So a steel *template* locks the bolts in place, measured from the grid lines, at exactly the right height." },
+        { "id": "term4", "say": "Bolts, plates and sleeves like these are *cast-in items*.", "term": "CAST-IN ITEMS" }
+      ]
+    },
+    {
+      "title": "Check before you pour",
+      "beats": [
+        { "id": "stop", "say": "Now, *stop*. After this moment, every mistake is cast in concrete." },
+        { "id": "chkform", "say": "Check the *formwork*: dimensions, ties, braces, tight joints, and clean inside." },
+        { "id": "chkrebar", "say": "Check the *rebar*: the right bars, the right spacing, the cover, the laps, and everything tied tight." },
+        { "id": "redx", "say": "Find one missing spacer, and the pump truck *waits* until it's fixed." },
+        { "id": "chkbolts", "say": "Check the *cast-in items*: position, height, and firmly fixed." },
+        { "id": "sign", "say": "Only when all three are *signed off* does the pour begin." },
+        { "id": "term5", "say": "That's the *pre-pour inspection*.", "term": "PRE-POUR INSPECTION" }
+      ]
+    },
+    {
+      "title": "Pouring and vibration",
+      "beats": [
+        { "id": "pump", "say": "The *pump truck* swings its boom over the form, and the concrete arrives." },
+        { "id": "pour", "say": "You pour in even *layers*, and keep the hose low, so the stones don't separate from the paste." },
+        { "id": "air", "say": "But fresh concrete is full of trapped *air*." },
+        { "id": "honey", "say": "Left alone, it hardens full of holes, rough *honeycombing*, and bare steel." },
+        { "id": "poker", "say": "So you push a *poker vibrator* straight down, into the layer below, and pull it slowly up." },
+        { "id": "bubbles", "say": "The air bubbles rise, and the concrete settles *dense* and tight around every bar." },
+        { "id": "term6", "say": "That's *vibration*.", "term": "VIBRATION" }
+      ]
+    },
+    {
+      "title": "Curing",
+      "beats": [
+        { "id": "react", "say": "Concrete doesn't harden by drying. It hardens by reacting with *water*." },
+        { "id": "crack", "say": "Sun, wind or frost steal that water, and the surface *cracks*." },
+        { "id": "cover", "say": "So you cover it, keep it *moist*, and keep it warm through the first days." },
+        { "id": "term7", "say": "That's *curing*.", "term": "CURING" }
+      ]
+    },
+    {
+      "title": "Stripping and the finished foundation",
+      "beats": [
+        { "id": "early", "say": "Strip the forms too early, and the edges *crumble*." },
+        { "id": "wait", "say": "So you wait, until the concrete has reached the *strength* it needs." },
+        { "id": "strip", "say": "Then the ties come out, the panels come off, and you check the surfaces and the *bolt positions*." },
+        { "id": "term8", "say": "That's *stripping*.", "term": "STRIPPING" },
+        { "id": "column", "say": "Now the crane lowers the column onto its bolts. You level it, tighten the nuts, and *grout* the gap underneath." },
+        { "id": "backfill", "say": "Backfill around it, and your *foundation* is finished." }
+      ]
+    },
+    {
+      "title": "Why it matters",
+      "beats": [
+        { "id": "outro1", "say": "So next time you see a column standing on a plain grey block," },
+        { "id": "outro2", "say": "remember: it stands straight because five layers went in, in the right order, and someone *checked* before the pour." }
+      ]
+    }
+  ]
+}
