@@ -615,7 +615,54 @@ export function createKit(THREE, ctx) {
       return g;
     }
 
-    return { excavator, truck, person, tree, cone, crane, cabin, loader, mobileCrane };
+    /**
+     * Piling / drilling rig facing -x: tracked carrier, house with cab and counterweight, a leader (mast) at the front
+     * with a sliding drive head (vibrator / rotary head). Joints: house (slew, rotation.y), mast (tilt about its foot,
+     * rotation.z: 0 = vertical, +angle leans the top towards -x), head (slides along the mast).
+     * setHead(s) puts the head s units up the mast (0..mastLength); headPoint() = world point under the head (where a
+     * pile top or drill rod is gripped); mastDir() = world unit vector from the head down the mast (drilling direction).
+     */
+    function pileRig({ color = 0xf2b928, mastLength = 9, mastY = 0.35, mastZ = 0 } = {}) {
+      const g = new THREE.Group(), paint = mat.paint(color), dark = mat.paint(0x2c3036, { roughness: 0.6 }), grey = mat.paint(0x59616a, { roughness: 0.5 });
+      for (const z of [0.62, -0.62]) { // tracks
+        const tr = new THREE.Group(); tr.position.z = z;
+        tr.add(bx(2.2, 0.5, 0.44, rubber, [0, 0.25, 0]), cyl(0.25, 0.25, 0.44, rubber, [1.1, 0.25, 0], Z, 20), cyl(0.25, 0.25, 0.44, rubber, [-1.1, 0.25, 0], Z, 20));
+        for (let i = 0; i < 6; i++) tr.add(cyl(0.1, 0.1, 0.5, steel, [-0.85 + i * 0.34, 0.17, 0], Z, 12));
+        for (let i = 0; i < 12; i++) tr.add(bx(0.07, 0.05, 0.44, rubber, [-1.0 + i * 0.18, 0.525, 0]));
+        g.add(tr);
+      }
+      g.add(bx(1.5, 0.28, 0.78, dark, [0, 0.42, 0]));
+      const house = new THREE.Group(); house.position.y = 0.56; g.add(house);
+      house.add(bx(2.1, 0.85, 1.5, paint, [0.35, 0.5, 0]), bx(0.45, 0.8, 1.56, dark, [1.45, 0.5, 0]));        // body + counterweight
+      for (let i = 0; i < 4; i++) house.add(bx(0.6, 0.04, 0.06, dark, [0.75, 0.95, -0.45 + i * 0.3]));     // grille
+      const cab = new THREE.Group(); cab.position.set(-0.35, 0.93, 0.42); house.add(cab);
+      cab.add(bx(0.75, 0.85, 0.62, paint, [0, 0.42, 0]), bx(0.81, 0.06, 0.68, dark, [0, 0.88, 0]));
+      cab.add(bx(0.04, 0.5, 0.5, mat.glass, [-0.4, 0.5, 0]), bx(0.56, 0.46, 0.04, mat.glass, [0, 0.5, 0.34]));
+      house.add(rod([0.9, 0.93, -0.4], [0.9, 1.35, -0.4], 0.04, dark));                                         // exhaust
+      // kinematics: two rams from the house to the mast, a mast foot bracket at the front
+      if (mastY < 0.6) house.add(bx(0.5, 0.35, 0.9, grey, [-0.85, 0.35, 0]));                                 // mast foot bracket
+      else house.add(bx(0.3, mastY + 0.1, 0.3, grey, [-1.0, (mastY + 0.1) / 2, mastZ]));                     // raised feed-beam post (anchor drilling)
+      const mast = new THREE.Group(); mast.position.set(-1.15, mastY, mastZ); house.add(mast);
+      const L = mastLength;
+      mast.add(bx(0.34, L, 0.42, paint, [0, L / 2, 0]));                                                       // leader box
+      mast.add(bx(0.06, L - 0.4, 0.1, grey, [-0.2, L / 2, 0]));                                                 // guide rail (3 cm+ proud)
+      for (let i = 1; i < L; i += 1.2) mast.add(bx(0.4, 0.05, 0.48, dark, [0, i, 0]));                        // stiffener bands
+      mast.add(bx(0.5, 0.35, 0.5, dark, [0, L + 0.17, 0]), cyl(0.12, 0.12, 0.56, steel, [0, L + 0.25, 0], Z, 12)); // top sheave
+      const ram = rod([0.6, 0.8, 0], [0.05, 2.6, 0], 0.07, steel); house.add(ram);
+      const head = new THREE.Group(); mast.add(head);
+      head.add(bx(0.5, 0.7, 0.56, mat.paint(0xe0453a), [-0.38, 0, 0]), bx(0.36, 0.2, 0.36, dark, [-0.38, -0.45, 0]));
+      head.add(cyl(0.09, 0.09, 0.3, steel, [-0.38, 0.5, 0], [0, 0, 0], 10));
+      g.setHead = (s) => { head.position.y = clamp(s, 0.05, L - 0.4); };
+      g.setTilt = (a) => { mast.rotation.z = a; ram.visible = Math.abs(a) < 0.25; };
+      g.headPoint = () => { g.updateMatrixWorld(true); return head.localToWorld(new THREE.Vector3(-0.45, -0.56, 0)).toArray(); };
+      g.mastDir = () => { g.updateMatrixWorld(true); const d = new THREE.Vector3(0, -1, 0).applyQuaternion(mast.getWorldQuaternion(new THREE.Quaternion())); return d.toArray(); };
+      g.setHead(L - 1); g.setTilt(0);
+      house.name = 'house'; mast.name = 'mast'; head.name = 'head';
+      Object.assign(g, { house, mast, head, mastLength: L });
+      return g;
+    }
+
+    return { excavator, truck, person, tree, cone, crane, cabin, loader, mobileCrane, pileRig };
   }
 
   return { THREE, scene, renderer, time, keys, cycles, solid, reflect, surface, water, surfaceTexture, models: makeModels(), clamp, lerp, lerp3, ease, ramp, window: window_, rand, fract, camKeys, drift, mat, M, lights, profile, box, arrow, particles, wobble, svg, draw, fade };

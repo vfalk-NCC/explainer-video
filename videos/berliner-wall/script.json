@@ -1,0 +1,87 @@
+{
+  "title": "How a Berliner wall holds back the street",
+  "shortTitle": "Berliner wall",
+  "hook": "Steel beams, wooden boards and anchors under the street: here's how a Berliner wall lets you dig a deep pit right next to the pavement.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "leadIn": 0.3,
+  "gap": 0.22,
+  "chapterGap": 0.55,
+  "tail": 2.5,
+  "chapters": [
+    {
+      "title": "Piles first",
+      "sub": "Steel goes in before you dig",
+      "cardAt": "naive",
+      "beats": [
+        { "id": "hook", "say": "How do you dig a deep pit right next to a *street*?" },
+        { "id": "naive", "say": "There's no room to slope the sides, so you just dig *straight down*, right?" },
+        { "id": "slump", "say": "But soil can't stand on its own. The face *slumps* into the hole, and takes the pavement with it." },
+        { "id": "piles", "say": "So before you dig, *steel H-beams* go into the ground, a couple of metres apart," },
+        { "id": "deep", "say": "reaching well *below* the future floor. Near houses, they go into pre-drilled holes, to keep vibrations down." },
+        { "id": "term1", "say": "Those are *soldier piles*.", "term": "SOLDIER PILES", "termSub": "H-balkar" }
+      ]
+    },
+    {
+      "title": "Boards as you dig",
+      "sub": "Never dig far ahead of the boards",
+      "beats": [
+        { "id": "gaps", "say": "Now dig between them. All the way down, *in one go*?" },
+        { "id": "run", "say": "The soil between the beams just *runs out*, and the street above sags." },
+        { "id": "lift", "say": "So you dig one short *lift*, about a metre," },
+        { "id": "boards", "say": "and close the gap with *timber boards*, slid in between the flanges and wedged tight against the soil." },
+        { "id": "repeat", "say": "Then the next lift, and the next. *Board by board*, down to the floor." },
+        { "id": "term2", "say": "That's *timber lagging*. Piles plus boards make a *Berliner wall*.", "term": "BERLINER WALL", "termSub": "Berlinerspont" }
+      ]
+    },
+    {
+      "title": "Hold it back",
+      "sub": "Earth pressure grows with depth",
+      "beats": [
+        { "id": "deeper", "say": "But the deeper you go, the harder the soil *pushes*." },
+        { "id": "lean", "say": "The whole wall *leans* into the pit, and the house next door starts to crack." },
+        { "id": "waler", "say": "So you bolt a steel beam across the piles, and drill *anchors* back under the street," },
+        { "id": "grout", "say": "grout their ends into firm ground, pull them tight with a *jack*, and lock them off." },
+        { "id": "struts", "say": "Where you can't drill under the neighbours, steel *struts* brace across the pit instead." },
+        { "id": "term3", "say": "Those are *tieback anchors*.", "term": "TIEBACK ANCHORS", "termSub": "Stag" }
+      ]
+    },
+    {
+      "title": "Water",
+      "sub": "A Berliner wall is not watertight",
+      "beats": [
+        { "id": "table", "say": "Down here, the soil is full of *groundwater*." },
+        { "id": "leak", "say": "Dig below it, and water *jets* through the gaps between the boards, carrying sand with it, until the street *caves in*." },
+        { "id": "wells", "say": "So first you lower the water, with *wells* pumping outside the wall." },
+        { "id": "sheet", "say": "In soft clay with lots of water, you pick a *watertight* sheet pile wall instead." },
+        { "id": "term4", "say": "That's *dewatering*.", "term": "DEWATERING", "termSub": "Grundvattensänkning" }
+      ]
+    },
+    {
+      "title": "Watch the edge",
+      "sub": "Loads stay back, the wall gets measured",
+      "beats": [
+        { "id": "load", "say": "Park a loaded truck right at the edge, and it *pushes* on the wall like extra soil." },
+        { "id": "keep", "say": "So heavy loads stay *back*, behind a barrier." },
+        { "id": "prisms", "say": "And small *prisms* on the wall are measured often, against set *alarm limits*." },
+        { "id": "term5", "say": "That's *monitoring*.", "term": "MONITORING", "termSub": "Rörelsemätning" }
+      ]
+    },
+    {
+      "title": "Take it back out",
+      "sub": "The wall is only temporary",
+      "beats": [
+        { "id": "basement", "say": "Once the basement is built, you *backfill* the gap," },
+        { "id": "pull", "say": "release the anchors, and pull the piles back *out*, to use again." }
+      ]
+    },
+    {
+      "title": "Outro",
+      "card": false,
+      "beats": [
+        { "id": "outro1", "say": "So next time you walk past a city pit, lined with steel beams and wooden planks," },
+        { "id": "outro2", "say": "that's a Berliner wall, holding back the street, *one board at a time*." }
+      ]
+    }
+  ]
+}
