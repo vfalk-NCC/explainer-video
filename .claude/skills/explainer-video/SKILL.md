@@ -66,7 +66,7 @@ multi-part series, where the last frame of one film must be the first frame of t
 8. **HTML version.** `node tools/bundle.mjs <slug>` -> `out/<slug>/web/` (standalone player: three.js + font from CDN, everything else beside
    `index.html`). Publish that folder as a private Artifact (index.html as the page, the other files via `files`) so the user can watch it in a browser.
 9. **Publish kit.** `node tools/meta.mjs <slug>` -> `chapters.txt` (YouTube description with chapters) and `mindmap.svg`. Hand over MP4s + these.
-10. **YouTube (when asked).** Shorts per chapter + upload: follow the `youtube-publish` skill (`tools/shorts.mjs`, `tools/release.sh`, `tools/youtube_upload.py`).
+10. **YouTube (when asked).** Shorts per chapter + upload: follow the `youtube-publish` skill (`tools/shorts.mjs`, `tools/pack.sh`, `tools/youtube_upload.py`).
 
 Use `node tools/serve.mjs` and `http://localhost:8080/engine/player.html?v=<slug>` for live preview with audio (space = play, arrows = ±2s, aspect switch).
 

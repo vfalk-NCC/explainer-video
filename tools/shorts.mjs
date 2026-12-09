@@ -43,13 +43,15 @@ script.chapters.forEach((c, ci) => {
   const n = ci + 1;
   const ch = timings.chapters[ci];
   const t0 = ci === 0 ? 0 : Math.max(0, ch.start - 0.1);
-  const t1 = Math.min(timings.duration, ch.end + 0.2);
+  // stop just after the chapter's last beat (term card still up), before the next chapter's card appears
+  const lastEnd = Math.max(...timings.beats.filter(b => b.chapter === ci).map(b => b.end));
+  const t1 = Math.min(timings.duration, ch.end - 0.12, lastEnd + 0.4);
   const len = t1 - t0, total = len + TAIL;
   const file = `${slug}_short${n}.mp4`;
   const term = c.beats.find(b => b.term);
   const entry = {
     n, file, chapter: c.title, term: term?.term ?? null, duration: +total.toFixed(2),
-    title: `${c.title}${term ? ': ' + term.term.toLowerCase() : ''} | ${name} #Shorts`.slice(0, 100),
+    title: `${c.title}${term ? ': ' + term.term.toLowerCase() : ''}${term?.term.toLowerCase() === name.toLowerCase() ? '' : ' | ' + name} #Shorts`.slice(0, 100),
     description: [clean(c.beats[0].say) + ' ' + clean(c.beats[1]?.say ?? ''), '', 'Full video: {FULL_URL}', '',
       `Part ${n} of ${script.chapters.filter(x => x.card !== false).length} from "${script.title}".`, '', '#Shorts #construction #engineering'].join('\n'),
   };

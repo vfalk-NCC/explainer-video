@@ -13,7 +13,7 @@ One finished video becomes:
 
 Rendering happens in the cloud session; **uploading happens on the user's own computer** (Google sign-in in their browser,
 token kept locally - never put Google credentials in the cloud environment or in git). `out/` is not in git, so rendered
-files travel through a GitHub release (`video-<slug>`).
+files travel as one zip per video, sent to the user with SendUserFile (GitHub releases are refused in cloud sessions).
 
 ## Part 1 - in the cloud session (right after the explainer's MP4s are rendered)
 
@@ -21,15 +21,15 @@ files travel through a GitHub release (`video-<slug>`).
    `--only 2,4` re-cuts some, `--tail 3` makes the end card longer.
 2. Check it: grab a frame from the middle and one from the end card of one Short and look at them
    (`ffmpeg -ss <t> -i <file> -frames:v 1 -vf scale=360:-1 x.png`). Durations must be under 60 s (they are ~15-30 s).
-3. `tools/release.sh <slug>` - uploads both MP4s, the Shorts, `shorts.json`, `chapters.txt`, `mindmap.svg` to the release
-   `video-<slug>` (re-running replaces the files). Give the user the release link.
+3. `tools/pack.sh <slug>` -> `out/<slug>/<slug>_youtube.zip` (both MP4s, the Shorts, `shorts.json`, `chapters.txt`,
+   `mindmap.svg`; ~200 MB). Send it with SendUserFile (`display: attach`).
 4. Tell the user to run Part 2 on their computer (or to ask Claude Code there: "publicera <slug> på YouTube").
 
 ## Part 2 - on the user's computer
 
 ```bash
 git pull                                   # gets tools/ + videos/<slug>/script.json
-tools/fetch_video.sh <slug>                # gh release download -> out/<slug>/ and out/<slug>/shorts/
+tools/unpack.sh ~/Downloads/<slug>_youtube.zip   # -> out/<slug>/ and out/<slug>/shorts/
 python3 -m venv .venv-yt && .venv-yt/bin/pip install -r tools/requirements-youtube.txt   # first time only
 .venv-yt/bin/python tools/youtube_upload.py <slug> --dry-run      # shows titles/descriptions, uploads nothing
 .venv-yt/bin/python tools/youtube_upload.py <slug>                # private by default
