@@ -26,11 +26,14 @@ SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googlea
 CATEGORY_EDUCATION = '27'
 
 
-def youtube(client_secret: Path):
+def youtube(client_secret: Path, via_proxy=False):
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
     from googleapiclient.discovery import build
+
+    if via_proxy:  # cloud session: the network proxy injects the real access token for youtube.googleapis.com
+        return build('youtube', 'v3', credentials=Credentials(token='injected-by-proxy'), cache_discovery=False)
 
     token = CONF / 'youtube_token.json'
     creds = Credentials.from_authorized_user_file(str(token), SCOPES) if token.exists() else None
@@ -80,6 +83,8 @@ def main():
     ap.add_argument('--no-shorts', action='store_true')
     ap.add_argument('--no-comment', action='store_true', help="don't post a 'Full video' comment on each Short")
     ap.add_argument('--client-secret', type=Path, default=CONF / 'client_secret.json')
+    ap.add_argument('--token-via-proxy', action='store_true',
+                    help='cloud session only: an access token saved as a network secret for youtube.googleapis.com is injected by the proxy')
     ap.add_argument('--dry-run', action='store_true', help='print what would be uploaded, touch nothing')
     a = ap.parse_args()
 
@@ -115,7 +120,7 @@ def main():
             print(f'[dry-run] short {s["n"]}: "{s["title"]}" <- {s["file"]}\n{s["description"]}\n')
         return
 
-    yt = youtube(a.client_secret)
+    yt = youtube(a.client_secret, a.token_via_proxy)
     save = lambda: state_file.write_text(json.dumps(state, indent=2) + '\n')
 
     if not state.get('main'):
