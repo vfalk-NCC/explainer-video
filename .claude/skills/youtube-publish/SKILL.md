@@ -11,9 +11,10 @@ One finished video becomes:
   "WATCH THE FULL VIDEO" card. The outro (`card: false`) is skipped. Each Short's description and a comment link to the main video.
 - The main video's description gets a "Short clips:" list at the end.
 
-Rendering happens in the cloud session; **uploading happens on the user's own computer** (Google sign-in in their browser,
-token kept locally - never put Google credentials in the cloud environment or in git). `out/` is not in git, so rendered
-files travel as one zip per video, sent to the user with SendUserFile (GitHub releases are refused in cloud sessions).
+**Uploading happens on the user's own computer**: Google refuses YouTube API calls from the cloud session's network
+(403 "Permission denied on the service", even with a valid token - tested 2026-12-09), so never try to upload from the
+cloud. `out/` is not in git, so each video travels as one self-contained zip (uploader + script.json + rendered files)
+sent with SendUserFile; the user needs only Python. Google credentials stay on their machine.
 
 ## Part 1 - in the cloud session (right after the explainer's MP4s are rendered)
 
@@ -21,19 +22,19 @@ files travel as one zip per video, sent to the user with SendUserFile (GitHub re
    `--only 2,4` re-cuts some, `--tail 3` makes the end card longer.
 2. Check it: grab a frame from the middle and one from the end card of one Short and look at them
    (`ffmpeg -ss <t> -i <file> -frames:v 1 -vf scale=360:-1 x.png`). Durations must be under 60 s (they are ~15-30 s).
-3. `tools/pack.sh <slug>` -> `out/<slug>/<slug>_youtube.zip` (both MP4s, the Shorts, `shorts.json`, `chapters.txt`,
-   `mindmap.svg`; ~200 MB). Send it with SendUserFile (`display: attach`).
+3. `tools/pack.sh <slug>` -> `out/<slug>/<slug>_youtube.zip` (~200 MB; folder `<slug>_youtube/` with `tools/`,
+   `videos/<slug>/script.json`, `out/<slug>/...`). Send it with SendUserFile (`display: attach`).
 4. Tell the user to run Part 2 on their computer (or to ask Claude Code there: "publicera <slug> på YouTube").
 
 ## Part 2 - on the user's computer
 
-```bash
-git pull                                   # gets tools/ + videos/<slug>/script.json
-tools/unpack.sh ~/Downloads/<slug>_youtube.zip   # -> out/<slug>/ and out/<slug>/shorts/
-python3 -m venv .venv-yt && .venv-yt/bin/pip install -r tools/requirements-youtube.txt   # first time only
-.venv-yt/bin/python tools/youtube_upload.py <slug> --dry-run      # shows titles/descriptions, uploads nothing
-.venv-yt/bin/python tools/youtube_upload.py <slug>                # private by default
+Unzip anywhere, open a terminal in the `<slug>_youtube` folder. Windows (PowerShell):
+```powershell
+py -m venv .venv; .venv\Scripts\pip install -r tools\requirements-youtube.txt     # first time in this folder
+.venv\Scripts\python tools\youtube_upload.py <slug> --dry-run                     # shows titles, uploads nothing
+.venv\Scripts\python tools\youtube_upload.py <slug>                               # private by default
 ```
+Mac/Linux: `python3 -m venv .venv && .venv/bin/pip install -r tools/requirements-youtube.txt`, then `.venv/bin/python ...`.
 Options: `--privacy unlisted|public`, `--publish-at 2027-01-10T08:00:00Z` (scheduled), `--no-shorts`, `--no-comment`.
 Video IDs go to `out/<slug>/youtube.json`; a re-run skips what is already up, so an interrupted upload just resumes.
 Always do the `--dry-run` first and show the user the titles before the real upload. Never upload public unless the user says so.

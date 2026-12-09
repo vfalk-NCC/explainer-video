@@ -120,6 +120,8 @@ def main():
             print(f'[dry-run] short {s["n"]}: "{s["title"]}" <- {s["file"]}\n{s["description"]}\n')
         return
 
+    if not a.client_secret.exists() and (ROOT / 'client_secret.json').exists():
+        a.client_secret = ROOT / 'client_secret.json'   # also accept it next to tools/ (zip folder)
     yt = youtube(a.client_secret, a.token_via_proxy)
     save = lambda: state_file.write_text(json.dumps(state, indent=2) + '\n')
 
