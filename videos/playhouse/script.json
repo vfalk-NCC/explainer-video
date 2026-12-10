@@ -1,0 +1,62 @@
+{
+  "title": "How to build a playhouse that lasts",
+  "shortTitle": "Build a playhouse",
+  "hook": "Blocks, joists, braces and an air gap: why a garden playhouse is built like a real little house.",
+  "voice": "am_michael", "speed": 1.0,
+  "leadIn": 0.3, "gap": 0.22, "chapterGap": 0.55, "tail": 2.5,
+  "chapters": [
+    { "title": "Off the ground", "sub": "Keep the wood out of the wet", "cardAt": "naive",
+      "beats": [
+        { "id": "hook", "say": "Want to build your kids a *playhouse* that lasts for years?" },
+        { "id": "naive", "say": "Start simple: lay a wooden floor straight on the *lawn*." },
+        { "id": "rot", "say": "But the grass stays wet. The wood soaks it up and starts to *rot*," },
+        { "id": "heave", "say": "and in winter, frozen ground *heaves* one corner up. Your floor tilts." },
+        { "id": "plinth", "say": "So you dig out a gravel bed and set *concrete blocks* at the corners and the middle," },
+        { "id": "level", "say": "all levelled, so the floor sits up in the air where it can *dry*." },
+        { "id": "term1", "say": "That's a *plinth foundation*.", "term": "PLINTH FOUNDATION", "termSub": "Plintgrund" }
+      ] },
+    { "title": "A stiff, square floor", "sub": "Beams, joists and equal diagonals",
+      "beats": [
+        { "id": "board", "say": "Now lay one big sheet of *plywood* across the blocks." },
+        { "id": "bounce", "say": "One jump in the middle, and it *bounces* and sags." },
+        { "id": "beams", "say": "So two *beams* rest on the blocks, and joists cross them every sixty centimetres." },
+        { "id": "square", "say": "Measure both *diagonals*. When they match, your floor is square." },
+        { "id": "term2", "say": "Those are *floor joists*.", "term": "FLOOR JOISTS", "termSub": "Golvbjälkar" }
+      ] },
+    { "title": "Walls that stay straight", "sub": "Stop the frame from leaning",
+      "beats": [
+        { "id": "studs", "say": "Walls are a frame: a plate at the top, one at the bottom, *studs* in between." },
+        { "id": "rack", "say": "But push the top, and the frame folds over sideways, like a *parallelogram*." },
+        { "id": "brace", "say": "So you nail in a *diagonal*, or a sheet of board. A triangle can't change shape." },
+        { "id": "term3", "say": "That's *bracing*.", "term": "BRACING", "termSub": "Stagning" }
+      ] },
+    { "title": "Holes for door and window", "sub": "Carry the load around the hole",
+      "beats": [
+        { "id": "cut", "say": "Next, the door. Just saw out the *studs* where it goes?" },
+        { "id": "sag", "say": "Then nothing holds up the top plate, and the roof *pushes* it down into a sag." },
+        { "id": "header", "say": "So a thick *beam* spans the opening, resting on short studs on each side." },
+        { "id": "term4", "say": "That's a *header*.", "term": "HEADER", "termSub": "Avväxling" }
+      ] },
+    { "title": "A roof that sheds water", "sub": "Pitch, overhang and felt",
+      "beats": [
+        { "id": "flat", "say": "A flat board on top looks like a *roof*." },
+        { "id": "pool", "say": "But rain *pools* on it, snow weighs it down, and water drips inside." },
+        { "id": "rafters", "say": "So *rafters* rise to a ridge, and the water runs off both sides." },
+        { "id": "felt", "say": "Roofing *felt* goes on top, and the eaves stick out to keep rain off the walls." },
+        { "id": "term5", "say": "That's a *pitched roof*.", "term": "PITCHED ROOF", "termSub": "Sadeltak" }
+      ] },
+    { "title": "Cladding that breathes", "sub": "Let the wall dry out",
+      "beats": [
+        { "id": "tight", "say": "Last, the outside boards. Nail them *tight* to the frame, right down to the grass?" },
+        { "id": "trap", "say": "Rain splashes up, gets *trapped* behind the boards, and the bottom rots." },
+        { "id": "battens", "say": "So thin *battens* hold the boards out, leaving an air gap that dries the wall," },
+        { "id": "clear", "say": "the boards stop well *above* the ground, and paint seals every cut end." },
+        { "id": "term6", "say": "That's *ventilated cladding*.", "term": "VENTILATED CLADDING", "termSub": "Luftad panel" }
+      ] },
+    { "title": "Outro", "card": false,
+      "beats": [
+        { "id": "outro1", "say": "So next time you see a little *red playhouse* in a garden," },
+        { "id": "outro2", "say": "look underneath. It's standing on *blocks*, with air all around it. That's why it lasts." }
+      ] }
+  ]
+}
