@@ -662,7 +662,40 @@ export function createKit(THREE, ctx) {
       return g;
     }
 
-    return { excavator, truck, person, tree, cone, crane, cabin, loader, mobileCrane, pileRig };
+    /** Family car (estate), ~4.6 m long, faces +x. Wheels are named `wheels` (spin with setWheels(distance)). */
+    function car({ color = 0x2f6fb3 } = {}) {
+      const g = new THREE.Group(), body = reflect(mat.paint(color, { roughness: 0.35, metalness: 0.3 })), dark = mat.paint(0x22262b, { roughness: 0.6 });
+      const chrome = mat.paint(0xc9ced3, { roughness: 0.25, metalness: 0.8 });
+      g.add(bx(4.5, 0.55, 1.76, body, [0, 0.6, 0]));                                        // lower body
+      g.add(bx(4.56, 0.16, 1.84, dark, [0, 0.36, 0]));                                       // sills / bumper line
+      g.add(bx(0.22, 0.35, 1.7, dark, [2.24, 0.425, 0]), bx(0.22, 0.35, 1.7, dark, [-2.24, 0.425, 0])); // bumpers
+      g.add(bx(1.3, 0.1, 1.66, body, [1.55, 0.92, 0]));                                     // bonnet top
+      const roofG = new THREE.Group(); g.add(roofG);
+      roofG.add(bx(2.4, 0.06, 1.5, body, [-0.55, 1.42, 0]));                                // roof
+      roofG.add(bx(0.06, 0.5, 1.5, mat.glass, [0.83, 1.15, 0], [0, 0, 0.55]));               // windscreen
+      roofG.add(bx(0.06, 0.48, 1.5, mat.glass, [-1.78, 1.15, 0], [0, 0, -0.25]));            // rear window
+      for (const z of [-0.77, 0.77]) {
+        roofG.add(bx(2.3, 0.42, 0.04, mat.glass, [-0.5, 1.13, z]));                         // side windows
+        roofG.add(bx(0.08, 0.46, 0.1, body, [-0.15, 1.13, z]), bx(0.08, 0.46, 0.1, body, [-1.25, 1.13, z])); // pillars
+        g.add(bx(0.18, 0.08, 0.14, dark, [0.65, 1.0, z * 1.25]));                          // mirrors
+        g.add(bx(0.3, 0.035, 0.06, chrome, [0.25, 0.72, z * 1.15]), bx(0.3, 0.035, 0.06, chrome, [-0.85, 0.72, z * 1.15])); // handles
+        g.add(bx(0.05, 0.12, 0.34, mat.paint(0xfff6d8, { emissive: 0x806a30 }), [2.26, 0.7, z * 0.85]));   // headlights
+        g.add(bx(0.05, 0.12, 0.3, mat.paint(0xc0281f, { emissive: 0x501010 }), [-2.26, 0.72, z * 0.86])); // tail lights
+      }
+      g.add(bx(0.04, 0.16, 0.7, dark, [2.27, 0.55, 0]));                                    // grille
+      g.add(bx(0.03, 0.1, 0.4, mat.paint(0xf2f2f2), [-2.37, 0.5, 0]));                       // number plate
+      const wheels = [];
+      for (const x of [1.4, -1.35]) for (const z of [-0.8, 0.8]) {
+        const w = new THREE.Group(); w.position.set(x, 0.33, z);
+        w.add(cyl(0.33, 0.33, 0.22, rubber, [0, 0, 0], Z, 22), cyl(0.2, 0.2, 0.24, chrome, [0, 0, 0], Z, 12));
+        g.add(w); wheels.push(w);
+      }
+      g.setWheels = (dist) => wheels.forEach(w => { w.rotation.z = -dist / 0.33; });
+      Object.assign(g, { wheels });
+      return g;
+    }
+
+    return { excavator, truck, person, tree, cone, crane, cabin, loader, mobileCrane, pileRig, car };
   }
 
   return { THREE, scene, renderer, time, keys, cycles, solid, reflect, surface, water, surfaceTexture, models: makeModels(), clamp, lerp, lerp3, ease, ramp, window: window_, rand, fract, camKeys, drift, mat, M, lights, profile, box, arrow, particles, wobble, svg, draw, fade };

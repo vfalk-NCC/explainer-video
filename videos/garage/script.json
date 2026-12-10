@@ -1,0 +1,62 @@
+{
+  "title": "How to build a garage that stays straight and dry",
+  "shortTitle": "Build a garage",
+  "hook": "Crushed stone, an insulated slab, a sill plate, a glulam beam and roof trusses: how a home garage is really built.",
+  "voice": "am_michael", "speed": 1.0,
+  "leadIn": 0.3, "gap": 0.22, "chapterGap": 0.55, "tail": 2.5,
+  "chapters": [
+    { "title": "Solid ground", "sub": "Take off the soft stuff", "cardAt": "naive",
+      "beats": [
+        { "id": "hook", "say": "Want a *garage* that still stands straight in thirty years?" },
+        { "id": "naive", "say": "Easy: pour concrete right on top of the *lawn*." },
+        { "id": "crack", "say": "But topsoil is soft. It squeezes down unevenly, and your slab *cracks*." },
+        { "id": "dig", "say": "So you dig off the topsoil, lay a *fabric* sheet, and fill with crushed stone," },
+        { "id": "compact", "say": "a layer at a time, each one *compacted* with a vibrating plate." },
+        { "id": "term1", "say": "That's a *compacted base*.", "term": "COMPACTED BASE", "termSub": "Packad makadam" }
+      ] },
+    { "title": "The slab", "sub": "Warm edge, steel inside",
+      "beats": [
+        { "id": "thin", "say": "Now pour a thin, plain slab straight on the stone." },
+        { "id": "frost", "say": "Frost creeps in under the *cold edge*, and the car's weight snaps the corner off." },
+        { "id": "insul", "say": "So insulation boards go underneath, with *edge* elements around the rim," },
+        { "id": "rebar", "say": "steel *mesh* goes in, and the edge is poured thicker, like a beam." },
+        { "id": "term2", "say": "That's a *slab on ground*.", "term": "SLAB ON GROUND", "termSub": "Platta på mark" }
+      ] },
+    { "title": "Walls on concrete", "sub": "Keep the wood off the wet",
+      "beats": [
+        { "id": "stand", "say": "Next, stand the wooden studs straight on the *concrete*." },
+        { "id": "wick", "say": "But concrete stays damp. The wood *sucks* it up and rots from the bottom," },
+        { "id": "slide", "say": "and a gust of wind just *slides* the loose wall along the slab." },
+        { "id": "sill", "say": "So a rubber *strip* goes down first, then a flat board, bolted to the slab." },
+        { "id": "term3", "say": "That's the *sill plate*.", "term": "SILL PLATE", "termSub": "Syll" }
+      ] },
+    { "title": "The big door", "sub": "A wide hole needs a strong beam",
+      "beats": [
+        { "id": "wide", "say": "The door hole is wider than a *car*." },
+        { "id": "droop", "say": "A plain top board over it *droops*, and soon the door jams." },
+        { "id": "glulam", "say": "So a deep beam of glued wood spans the hole, on *doubled* studs each side." },
+        { "id": "term4", "say": "That's a *glulam beam*.", "term": "GLULAM BEAM", "termSub": "Limträbalk" }
+      ] },
+    { "title": "The roof", "sub": "Triangles that don't spread",
+      "beats": [
+        { "id": "rafter", "say": "Now lean pairs of *rafters* against each other on top of the walls." },
+        { "id": "spread", "say": "Snow piles on, the rafters push *outward*, and the walls bow apart." },
+        { "id": "truss", "say": "So a *tie* across the bottom closes each triangle. The push stays inside it." },
+        { "id": "strap", "say": "Steel *straps* hold every one down, so wind can't lift the roof." },
+        { "id": "term5", "say": "Those are *roof trusses*.", "term": "ROOF TRUSSES", "termSub": "Takstolar" }
+      ] },
+    { "title": "Keep it dry", "sub": "Wrap, gap, gutter",
+      "beats": [
+        { "id": "clad", "say": "Last, nail the boards straight onto the *frame*." },
+        { "id": "leak", "say": "Wind drives rain through the *joints*, and roof water splashes onto the base." },
+        { "id": "wrap", "say": "So a windproof *wrap* covers the frame, battens leave a gap, then the boards," },
+        { "id": "gutter", "say": "and *gutters* catch the roof water and lead it away from the slab." },
+        { "id": "term6", "say": "That's a *house wrap*.", "term": "HOUSE WRAP", "termSub": "Vindduk" }
+      ] },
+    { "title": "Outro", "card": false,
+      "beats": [
+        { "id": "outro1", "say": "So next time you drive into a garage," },
+        { "id": "outro2", "say": "remember the parts you *can't see*: the stone under the slab, and the beam over your head." }
+      ] }
+  ]
+}
