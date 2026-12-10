@@ -1,0 +1,59 @@
+{
+  "title": "Filigree slab or hollow-core? When each floor wins",
+  "shortTitle": "Filigree vs hollow-core",
+  "hook": "Hollow-core is fast, filigree fits anything: how site managers and engineers choose between the two precast floors.",
+  "voice": "am_michael", "speed": 1.0,
+  "leadIn": 0.3, "gap": 0.22, "chapterGap": 0.55, "tail": 2.5,
+  "chapters": [
+    { "title": "Long and fast", "sub": "Hollow-core: no props, no wait", "cardAt": "naive",
+      "beats": [
+        { "id": "hook", "say": "Two precast floors. Pick the *wrong* one, and it costs you weeks." },
+        { "id": "naive", "say": "Cast this office floor the old way: formwork on a *forest of props*, rebar, concrete." },
+        { "id": "slow", "say": "Then you wait for it to *cure* before a single prop comes out." },
+        { "id": "hdf", "say": "Instead, a crane lifts in *prestressed* elements from the factory, beam to beam." },
+        { "id": "cores", "say": "Steel *strands* in the bottom carry the span, and hollow cores cut the weight." },
+        { "id": "walk", "say": "No props, no curing. Your crew walks on it the *same day*." },
+        { "id": "term1", "say": "That's a *hollow-core slab*.", "term": "HOLLOW-CORE SLAB", "termSub": "Håldäck (HDF)" }
+      ] },
+    { "title": "Odd shapes", "sub": "Where hollow-core stops fitting",
+      "beats": [
+        { "id": "next", "say": "Next door, the plan has a *skewed corner*, a balcony, and columns instead of walls." },
+        { "id": "naive2", "say": "Try hollow-core here too. It only comes *rectangular*, so the corner won't fit." },
+        { "id": "snap", "say": "Push one out as a balcony. The strands sit at the bottom, so the top cracks and it *snaps*." },
+        { "id": "plates", "say": "So you use thin precast *plates*, about five centimetres thick, cut to any shape in the factory." },
+        { "id": "girders", "say": "Steel *lattice girders* stick up from each plate, to stiffen it and tie it to the concrete on top." },
+        { "id": "term2", "say": "That's a *filigree slab*.", "term": "FILIGREE SLAB", "termSub": "Filigranbjälklag" }
+      ] },
+    { "title": "Props first", "sub": "The plate is only formwork",
+      "beats": [
+        { "id": "pour3", "say": "Now pour the topping straight onto the bare plates." },
+        { "id": "sag", "say": "Wet concrete is heavy. The thin plates *sag* and crack between the columns." },
+        { "id": "props", "say": "So rows of temporary *props* and beams go in first, and the plates land on them." },
+        { "id": "hold", "say": "They carry everything until the topping has gained its *strength*." },
+        { "id": "term3", "say": "That's *propping*.", "term": "PROPPING", "termSub": "Stämpning" }
+      ] },
+    { "title": "Holes and services", "sub": "Planned in, not cut out",
+      "beats": [
+        { "id": "shaft", "say": "Back on the hollow-core floor, the plumber needs a big *shaft* opening." },
+        { "id": "saw", "say": "You saw it on site. Out go the *strands* that carried the span, and the element cracks." },
+        { "id": "open", "say": "On the filigree slab, the opening is cast in the *factory*, exactly where the drawing says." },
+        { "id": "conduits", "say": "*Conduits*, boxes and sleeves are laid on the plate before you pour." },
+        { "id": "term4", "say": "That's *cast-in services*.", "term": "CAST-IN SERVICES", "termSub": "Ingjutning" }
+      ] },
+    { "title": "One slab", "sub": "Top steel and topping make it monolithic",
+      "beats": [
+        { "id": "notop", "say": "Skip the top steel, pour, and strip the props." },
+        { "id": "crack", "say": "Over every column the slab bends the other way, and the top *cracks* open." },
+        { "id": "steel", "say": "So *top reinforcement* goes in over the columns, along the edges and out into the balcony." },
+        { "id": "pour5", "say": "Then you pour. Plate and topping cure into *one* continuous slab." },
+        { "id": "strip", "say": "Once it's strong enough, the props come out." },
+        { "id": "term5", "say": "That's the *in-situ topping*.", "term": "IN-SITU TOPPING", "termSub": "Pågjutning" }
+      ] },
+    { "title": "Outro", "card": false,
+      "beats": [
+        { "id": "outro1", "say": "Long spans, plain shapes, and you need speed? Choose *hollow-core*." },
+        { "id": "outro2", "say": "Odd shapes, cantilevers, columns, lots of holes and services? Choose *filigree*." },
+        { "id": "outro3", "say": "Next time you see thin grey plates on a forest of props, someone chose *shape* over speed." }
+      ] }
+  ]
+}
