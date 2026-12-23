@@ -326,6 +326,20 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
         trees([[-9, -9, 1.3], [10, -10, 1.5], [-17, -15, 1.7], [18, -14, 1.4], [3, -19, 1.6], [-5, -22, 1.8]]), clouds(8, 20, -60, 130));
       return { group: g, fog: new THREE.Fog(0xe6f4ea, 30, 110), sky: ['#6fb7ea', '#fff0dc'] };
     },
+    /** big snowy sledding hill: plateau on the left (x < -12, y 8), slope down to y 0 at x > 8. set.height(x) = ground level for characters and things that roll */
+    hill() {
+      const height = (x) => { const u = clamp((x + 12) / 20); return 8 * (1 - u * u * (3 - 2 * u)); };
+      const y = (x, z) => height(x) - Math.max(0, z - 3.5) * .16 + (z < -5 ? (-z - 5) * .05 + 1.1 * Math.sin(x * .21 + z * .3) * ramp(-z, 5, 14) : 0);
+      const geo = new THREE.PlaneGeometry(150, 80, 150, 80); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, -22); const P = geo.attributes.position;
+      for (let i = 0; i < P.count; i++) P.setY(i, y(P.getX(i), P.getZ(i))); geo.computeVertexNormals();
+      const land = mesh(geo, M(0xf4f8ff, { roughness: .95 })), pines = [], trunks = [], caps = [];
+      for (let i = 0; i < 46; i++) { const x = (rand(i, 51) - .5) * 84, z = -6.5 - 30 * rand(i, 52) ** 1.4, q = .8 + .9 * rand(i, 53), b = y(x, z); trunks.push({ p: [x, b + .3 * q, z], s: [.2 * q, .9 * q, .2 * q], c: 0x8a5a46 });
+        [[1.35, 1.5, 1.2], [1.05, 1.35, 2.1], [.7, 1.2, 2.95]].forEach(([r, h, u], j) => { pines.push({ p: [x, b + u * q, z], s: [r * q, h * q, r * q], c: [0x2a8f86, 0x36a18f, 0x47b39a][j] }); caps.push({ p: [x, b + (u + h * .27) * q, z], s: [r * .52 * q, h * .5 * q, r * .52 * q], c: 0xffffff }); }); }
+      const con = new THREE.ConeGeometry(1, 1, 18), far = inst(sph, [[-50, -62, 30], [-8, -70, 26], [34, -60, 28], [72, -66, 34]].map(([x, z, r], i) => ({ p: [x, -r * .3, z], s: [r * 1.4, r, r], c: [0xdfe9fb, 0xeaf1ff][i % 2] })));
+      const snow = kit.particles(300, { radius: .06, material: M(0xffffff, { plain: true, emissive: 0xffffff, emissiveIntensity: .5 }) });
+      const g = group([0, 0, 0], land, inst(new THREE.CylinderGeometry(1, 1.2, 1, 10), trunks), inst(con, pines), noShadow(inst(con, caps)), noShadow(far), clouds(6, 30, -64, 130), snow);
+      return { group: g, height, fog: new THREE.Fog(0xdcebf8, 30, 115), sky: ['#7dbdec', '#fff0e4'], update(t) { snow.begin(); for (let i = 0; i < 300; i++) snow.push((rand(i, 2) - .5) * 44 + Math.sin(t + i) * .4, 18 * (1 - kit.fract(t * (.06 + .05 * rand(i, 3)) + rand(i, 1))), 6 - 24 * rand(i, 4), .6 + rand(i, 5)); snow.end(); } };
+    },
     /** round show stage with a bobbing blob crowd: contests, races, talent shows. Call set.update(t, excitement 0..1) */
     arena() {
       const g = group([0, 0, 0], ground(0x3a3270), mesh(new THREE.CylinderGeometry(11, 11.4, .3, 64), M(0xffb648), [0, -.13, 0]), mesh(new THREE.TorusGeometry(9.6, .09, 8, 80), M(0xffffff), [0, .04, 0], [1, 1, .5], [Math.PI / 2, 0, 0]));
@@ -350,6 +364,41 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
     sign: ({ color = 0xffd23f } = {}) => group([0, 0, 0], cyl(.07, 1.6, M(0x8a5a35), [0, .8, 0]), rbox(1.8, .95, .14, .07, M(color), [0, 1.85, 0])),
     star: ({ color = 0xffd23f } = {}) => { const sh = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i * 36 * D, r = i % 2 ? .27 : .6; sh[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); } return group([0, 0, 0], mesh(new THREE.ExtrudeGeometry(sh, { depth: .14, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 3 }), M(color, { emissive: 0xffa000, emissiveIntensity: .25 }), [0, 0, -.07])); }, // origin = centre
   };
+  const snowM = () => M(0xf6faff, { roughness: .9 }), coal = () => M(0x2a2233, { roughness: .4, plain: true }), carrot = (l = .5) => { const c = cone(.1, l, M(0xff8a2b), [0, 0, l / 2], [Math.PI / 2, 0, 0], 14); return group([0, 0, 0], c); };
+  const twig = (s) => { const w = M(0x7a4f38), g = group([0, 0, 0], capsule(.04, .8, w, [0, .4, 0]), capsule(.028, .22, w, [.09, .74, 0], [0, 0, -.8]), capsule(.028, .2, w, [-.08, .66, 0], [0, 0, .8])); g.rotation.z = -s * 1.05; return g; };
+  Object.assign(props, {
+    /** snowman, 3.4 tall at scale 1. g.melt(0..1) sinks into a puddle with hat and carrot left on top; g.face({ open, blink, look }) makes it come alive */
+    snowman: ({ scarf = 0xe4556b, hat = 0x3d4a8f, scale = 1 } = {}) => {
+      const sn = snowM(), co = coal(), balls = [[.95, .78], [.7, 1.88], [.52, 2.74]].map(([r, y]) => ball(r, sn, [0, y, 0]));
+      const eyes = [-1, 1].map(s => ball(.075, co, [s * .19, .12, .47])), nose = carrot(), hole = ball(.13, co, [0, -.22, .44], [1, .8, .4]), smile = [-2, -1, 0, 1, 2].map(i => ball(.035, co, [i * .095, -.24 + i * i * .022, .47 - Math.abs(i) * .02]));
+      nose.position.set(0, -.02, .46); const face = group([0, 2.74, 0], ...eyes, nose, hole, ...smile);
+      const hatM = M(hat), hatG = group([.06, 3.16, 0], cyl(.5, .07, hatM), cyl(.32, .5, hatM, [0, .27, 0]), cyl(.335, .12, M(scarf), [0, .1, 0])); hatG.rotation.z = -.14;
+      const sc = M(scarf), sca = group([0, 2.36, 0], mesh(new THREE.TorusGeometry(.45, .13, 12, 36), sc, [0, 0, 0], [1, 1, 1], [Math.PI / 2, 0, 0]), rbox(.24, .7, .1, .05, sc, [.24, -.36, .56], [-.2, 0, .12]));
+      const but = [1.62, 1.92, 2.18].map(y => ball(.07, co, [0, y, Math.sqrt(Math.max(.01, .5 - (y - 1.88) ** 2))])), arms = [-1, 1].map(s => { const a = twig(s); a.position.set(s * .58, 2.0, 0); return a; });
+      const pud = mesh(new THREE.CylinderGeometry(1, 1.04, .06, 48), M(0xa9dcf5, { roughness: .15, plain: true }), [0, .13, 0]); pud.castShadow = false;
+      const g = group([0, 0, 0], ...balls, face, hatG, sca, ...but, ...arms, pud); g.scale.setScalar(scale);
+      g.melt = (k) => { const f = 1 - k, Y = (y) => .16 + (y - .16) * f ** 1.15;
+        balls.forEach((b, i) => { b.visible = k < .97; b.scale.set((1 + (i ? .15 : .55) * k), Math.max(.05, f * (1 - .15 * k)), (1 + (i ? .15 : .55) * k)); b.position.y = Y([.78, 1.88, 2.74][i]); });
+        face.position.set(0, Y(2.74), .25 * k); hatG.position.set(.06 + .3 * k, Y(3.16), 0); hatG.rotation.z = -.14 - .22 * k; sca.position.y = Y(2.36); sca.scale.setScalar(1 + .25 * k); sca.children[1].visible = k < .6;
+        but.forEach((b, i) => { b.visible = k < .5; b.position.y = Y([1.62, 1.92, 2.18][i]); }); smile.forEach(b => { b.visible = k < .55 && !hole.visible; }); eyes.forEach((e, i) => { e.position.y = .12 - .1 * k * (i ? 1 : .4); });
+        arms.forEach((a, i) => { a.position.y = Y(2.0); a.rotation.z = (i ? -1 : 1) * lerp(1.05, 1.5, k); }); pud.visible = k > .08; const pr = .7 + 1.0 * k; pud.scale.set(pr, 1, pr * .85); };
+      g.face = ({ open = 0, blink = 0, look = [0, 0] } = {}) => { hole.visible = open > .08; hole.scale.set(.8 + .5 * open, .3 + 1.2 * open, .4); smile.forEach(b => { b.visible = !hole.visible; }); eyes.forEach((e, i) => { e.position.x = (i ? 1 : -1) * .19 + look[0] * .06; e.position.y = .12 + look[1] * .05; e.scale.set(1.25, 1.25 * (1 - .9 * blink), 1); }); };
+      g.face(); g.melt(0); return g; },
+    /** a snow copy of Klonk, 2.6 tall. g.slide(0..1): the head slips off sideways and lands on the ground */
+    snowklonk: () => {
+      const sn = snowM(), co = coal(), blue = M(0x2c6fe0), nose = carrot(.4); nose.position.set(0, .06, .62);
+      const hd = group([0, 1.72, 0], rbox(1.75, 1.35, 1.2, .3, sn), ...[-1, 1].map(s => ball(.13, co, [s * .36, .24, .58])), nose, ...[-2, -1, 0, 1, 2].map(i => ball(.05, co, [i * .15, -.32 + i * i * .035, .59])), capsule(.035, .4, M(0x7a4f38), [-.55, .85, 0]), ball(.12, M(0xe4556b), [-.55, 1.15, 0]), rbox(1.1, .07, .3, .03, co, [0, .67, 0]));
+      const arms = [-1, 1].map(s => { const a = twig(s); a.position.set(s * .72, .75, 0); return a; }), g = group([0, 0, 0], mesh(new THREE.SphereGeometry(1, 40, 26), sn, [0, .55, 0], [1.05, .62, .85]), ball(.09, blue, [0, .62, .84]), ball(.09, blue, [0, .85, .74]), hd, ...arms);
+      g.slide = (k) => { const a = ramp(k, 0, .55, 'in'), b = ramp(k, .5, 1, 'in'); hd.position.set(.75 * a + 1.05 * b, 1.72 - .12 * a - .92 * b, .1 * b); hd.rotation.z = -.28 * a - .35 * b; }; g.head = hd; return g; },
+    /** lumpy snowball with twigs in it so you can see it roll; origin = centre, radius 1 (set .scale, and .rotation.z = -distance / radius) */
+    snowball: () => { const sn = snowM(), g = group([0, 0, 0], ball(.97, sn)); for (let i = 0; i < 26; i++) { const y = 1 - 2 * (i + .5) / 26, a = i * 2.4, q = Math.sqrt(1 - y * y), r = .3 + .1 * rand(i, 61); g.add(ball(r, sn, [Math.cos(a) * q * .7, y * .7, Math.sin(a) * q * .7])); }
+      const w = M(0x7a4f38), lf = M(0x47b39a); for (let i = 0; i < 7; i++) { const a = i * 2.4, y = .8 - i * .26, q = Math.sqrt(1 - y * y), c = capsule(.03, .3, i % 2 ? w : lf, [Math.cos(a) * q, y, Math.sin(a) * q]); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(Math.cos(a) * q, y, Math.sin(a) * q).normalize()); g.add(c); } return g; },
+    toast: () => group([0, 0, 0], rbox(.95, .85, .16, .08, M(0xb9702f)), rbox(.8, .7, .24, .07, M(0xf7cf8b))), // origin = centre; the same slice that pops out of Klonk
+  });
+  /** soft cloud of snow or dust that swells and vanishes: p.at(t, t0, [x,y,z], size) every frame */
+  const poof = (n = 26, { color = 0xffffff, life = 1.1, salt = 0 } = {}) => { const m = kit.particles(n, { geometry: new THREE.SphereGeometry(1, 18, 12), material: M(color, { emissive: color, emissiveIntensity: .16 }) }); scene.add(m);
+    m.at = (t, t0, p, size = 1) => { const u = (t - t0) / life; m.begin(); if (u >= 0 && u < 1) for (let i = 0; i < n; i++) { const a = i * 2.4, q = rand(i, salt + 71), o = 1 - (1 - u) ** 3, k = (.26 + .36 * q) * Math.min(1, u * 9) * (1 - ramp(u, .35, 1)); m.push(p[0] + Math.cos(a) * size * (.4 + 2.1 * q) * o, Math.max(.2, p[1] + size * ((rand(i, salt + 72) - .3) * 2.4 * o + .5 * u)), p[2] + Math.sin(a) * size * (.4 + 1.5 * q) * o, k * size); } m.end(); };
+    return m; };
   const prop = (name, o) => { if (!props[name]) throw new Error(`unknown prop "${name}" - available: ${Object.keys(props).join(', ')}`); const g = props[name](o); scene.add(g); return g; };
   /** burst of confetti / sparks / crumbs: b.at(t, t0, [x,y,z]) every frame */
   const burst = (n = 60, { colors = [0xff6fb5, 0xffd23f, 0x6fe0ff, 0x9dff7a], power = 7, size = .14, life = 2.2, salt = 0 } = {}) => {
@@ -364,5 +413,5 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   /** walk along x/z from a to b -> { pos, walk, face }; walk is undefined when standing. stride = step length for that character */
   const walk = (t, t0, t1, a, b, { stride = 1, end = 0 } = {}) => { const u = clamp((t - t0) / (t1 - t0)), dx = b[0] - a[0], dz = b[2] - a[2], on = t > t0 && t < t1; return { pos: kit.lerp3(a, b, u), walk: on ? Math.hypot(dx, dz) * u / stride * Math.PI : undefined, face: on ? Math.atan2(dx, dz) / D : end }; };
 
-  return { cast, light, set, prop, burst, shots, frame, mouth, talking, sigTime, jump, walk, pulse, M, mesh, ball, capsule, cone, cyl, rbox, group, inst, CAST };
+  return { cast, light, set, prop, burst, poof, shots, frame, mouth, talking, sigTime, jump, walk, pulse, M, mesh, ball, capsule, cone, cyl, rbox, group, inst, CAST };
 }
