@@ -18,7 +18,7 @@ export default function build(ctx) {
   // chapter 2: seven little snowmen in a row, number 6 (right end) survives until Tumbo sits down
   const MX = (i) => -3.9 + i * 1.3, MZ = .6, born = (i) => S('build') + .1 + i * .165, dies = (i) => S('plop') + .3 + i * .3;
   // chapter 3: x of the snowball centre along the hill
-  const roll0 = S('push') + .55, eat1 = S('gulp1') + .15, eat2 = S('gulp2') + .3, off = E('gulp2') + .1;
+  const roll0 = S('push') + .55, eat1 = S('gulp1') + .15, eat2 = S('gulp2') + .3, off = S('shovel') - .15;
   const X0 = -11.4, XZ = -2.2, XT = 9.6;
   const bx = (t) => (t < roll0 ? X0 : t < S('stop') ? lerp(X0, -9.6, ramp(t, roll0, S('stop'), 'in')) : t < eat1 ? lerp(-9.6, XZ - 1.2, ramp(t, S('zap') + .4, eat1, 'in')) : t < eat2 ? lerp(XZ - 1.2, XT - 2.3, ramp(t, eat1, eat2, 'linear')) : lerp(XT - 2.3, 34, clamp((t - eat2) / (off - eat2))));
   const br = (x) => lerp(.6, 2.15, clamp((x - X0) / (XT - 2 - X0)));
@@ -116,7 +116,7 @@ export default function build(ctx) {
       { t: S('zap'), at: [XZ - 1, H(XZ) - .2, 0], width: port ? 4 : 6.5, height: 3.8, tilt: 3 },
       { t: S('gulp1') + .1, ...follow(port ? 4.6 : 7.5, 5.2), tilt: 5 },
       { t: S('ball'), who: 'tumbo', size: 'mid', tilt: 0, push: 0, angle: 6 },
-      { t: S('gulp2'), ...(t < eat2 + .75 ? { at: [Math.min(12.5, c[0] + 1), 0, 0] } : { at: [12.5, 0, 0] }), width: port ? 6.4 : 12, height: 6.4, tilt: 4, push: 0 },
+      { t: S('gulp2'), at: [c[0] + 1 - (port ? 2.2 : 4.5) * clamp((t - eat2) / (off - eat2)), 0, 0], width: port ? 6.4 : 12, height: 6.4, tilt: 4, push: 0 },
       { t: S('shovel') - .15, who: port ? 'gerda' : ['gerda', 'klonk'], size: port ? 'close' : 'mid', tilt: 4 },
     ];
   }

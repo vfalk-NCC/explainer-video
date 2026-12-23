@@ -112,7 +112,7 @@ def voice_line(kokoro, who, text, speed, trim):
     if c.get("robot"):
         t = np.arange(len(x)) / SR; x = (1 - c["robot"]) * x + c["robot"] * x * np.sign(np.sin(2 * np.pi * 68 * t)) + .25 * np.concatenate([np.zeros(170), x[:-170]])
     rms = np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)) if np.any(np.abs(x) > .01) else 1
-    return np.tanh(x * .13 / rms * 1.2)
+    return np.tanh(x * .13 / rms * 1.2) * c.get("gain", 1)
 
 
 # ---------------------------------------------------------------- script rules

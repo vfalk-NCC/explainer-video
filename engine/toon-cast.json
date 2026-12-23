@@ -36,10 +36,10 @@
  },
  "klonk": {
   "name": "Klonk",
-  "voice": "af_sky",
+  "voice": "am_echo",
   "speed": 1.0,
-  "pitch": 1.22,
-  "robot": 0.4,
+  "pitch": 1.35,
+  "gain": 0.85,
   "color": "#ff8a5c",
   "size": [2.1, 2.9],
   "signature": {
