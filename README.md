@@ -5,6 +5,9 @@ Automated 3D explainer videos: topic → mind map → script → free AI voice �
 Built as a Claude Code skill: open this repo in Claude Code and say e.g. *"Make an explainer video about how a tunnel boring machine works"*.
 The skill (`.claude/skills/explainer-video/SKILL.md`) runs the whole pipeline: it publishes the mind map as an HTML link and carries on, with one approval stop at the review stills.
 
+**Kids' cartoons:** the second skill (`.claude/skills/toon-video/SKILL.md`) makes funny episodes and Shorts with four recurring characters (Tumbo, Zinka, Klonk, Gerda)
+and publishes them to YouTube through GitHub Actions. Say e.g. *"New toon video: Klonk builds a snowman"*. Cast sheet: `videos/toon-cast/`.
+
 ## Setup (once)
 ```bash
 ./setup.sh          # npm deps, Kokoro TTS (free, local), voice model, Playwright
@@ -27,6 +30,8 @@ node tools/bundle.mjs dam-engineering                       # standalone HTML pl
 | Path | What |
 |---|---|
 | `engine/` | player page, runtime (timeline, captions, term cards, 2D close-ups, camera), `kit.js` scene helpers |
+| `engine/toon.js`, `engine/toon-cast.json` | cartoon characters, sets, props, auto camera; voices and signature sounds |
+| `tools/toon_audio.py`, `tools/toon_publish.sh` | cartoon voices + SFX + music; script → render → YouTube |
 | `tools/` | `tts.py` (Kokoro), `render.mjs` (Playwright → ffmpeg), `serve.mjs`, `mindmap.mjs`, `meta.mjs`, `bundle.mjs` |
 | `videos/<slug>/` | `script.json` (narration, beats, terms) + `scene.js` (3D animation) — one folder per video |
 | `videos/dam-engineering/` | reference: "why is it shaped like this" (physics, failure modes) |
@@ -34,4 +39,4 @@ node tools/bundle.mjs dam-engineering                       # standalone HTML pl
 | `out/<slug>/` | generated audio, timings, stills, MP4s (git-ignored) |
 
 ## Licences
-Kokoro-82M: Apache-2.0. three.js: MIT. Inter font: OFL. Videos you render are yours.
+Kokoro-82M: Apache-2.0. three.js: MIT. Inter and Fredoka fonts: OFL. Videos you render are yours.

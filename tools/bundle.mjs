@@ -19,6 +19,10 @@ fs.copyFileSync(path.join(ROOT, 'engine/kit.js'), path.join(web, 'kit.js'));
 // scene.js may import shared modules from videos/ (e.g. '../nsv-site.js'): ship them beside it
 let sceneSrc = fs.readFileSync(path.join(ROOT, 'videos', slug, 'scene.js'), 'utf8');
 sceneSrc = sceneSrc.replace(/from '\.\.\/([\w.-]+\.js)'/g, (m, f) => { fs.copyFileSync(path.join(ROOT, 'videos', f), path.join(web, f)); return `from './${f}'`; });
+if (script.style === 'toon') { // toon library + cast
+  for (const f of ['toon.js', 'toon-cast.json']) fs.copyFileSync(path.join(ROOT, 'engine', f), path.join(web, f));
+  sceneSrc = sceneSrc.replace(/from '\/engine\/toon\.js'/g, "from './toon.js'");
+}
 fs.writeFileSync(path.join(web, 'scene.js'), sceneSrc);
 fs.copyFileSync(path.join(ROOT, 'videos', slug, 'script.json'), path.join(web, 'script.json'));
 fs.copyFileSync(path.join(out, 'timings.json'), path.join(web, 'timings.json'));
@@ -37,7 +41,7 @@ const body = fs.readFileSync(path.join(ROOT, 'engine/player.html'), 'utf8').matc
   .replace('<script type="module" src="./runtime.js"></script>', '');
 fs.writeFileSync(path.join(web, 'index.html'), `<title>${script.shortTitle ?? script.title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Inter:wght@600;800;900&display=swap">
 <style>${css}</style>
 <script>window.EXPLAINER = { slug: ${JSON.stringify(slug)}, paths: { script: './script.json', timings: './timings.json', scene: './scene.js', audio: './narration.mp3' } };</script>
 <script type="importmap">{ "imports": {

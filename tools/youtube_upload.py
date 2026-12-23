@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONF = Path(os.environ.get('EXPLAINER_YT_CONFIG', Path.home() / '.config' / 'explainer-video'))
 SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.force-ssl']
 CATEGORY_EDUCATION = '27'
+CATEGORY_FILM = '1'  # Film & Animation
 
 
 def youtube(client_secret: Path, via_proxy=False):
@@ -34,6 +35,11 @@ def youtube(client_secret: Path, via_proxy=False):
 
     if via_proxy:  # cloud session: the network proxy injects the real access token for youtube.googleapis.com
         return build('youtube', 'v3', credentials=Credentials(token='injected-by-proxy'), cache_discovery=False)
+
+    if os.environ.get('YT_REFRESH_TOKEN'):  # GitHub Actions (.github/workflows/publish-toon.yml): sign-in from repository secrets
+        return build('youtube', 'v3', cache_discovery=False, credentials=Credentials(
+            None, refresh_token=os.environ['YT_REFRESH_TOKEN'], token_uri='https://oauth2.googleapis.com/token',
+            client_id=os.environ['YT_CLIENT_ID'], client_secret=os.environ['YT_CLIENT_SECRET']))
 
     token = CONF / 'youtube_token.json'
     creds = Credentials.from_authorized_user_file(str(token), SCOPES) if token.exists() else None
@@ -90,32 +96,44 @@ def main():
 
     out = ROOT / 'out' / a.slug
     script = json.loads((ROOT / 'videos' / a.slug / 'script.json').read_text())
-    main_file = out / f'{a.slug}_16x9.mp4'
+    toon = script.get('style') == 'toon'            # kids' cartoon: always "made for kids" (YouTube then turns comments off)
+    single = toon and script.get('format') == 'short'  # one stand-alone Short, no 16:9 video
+    yt_meta = script.get('youtube', {})
+    category = CATEGORY_FILM if toon else CATEGORY_EDUCATION
+    main_file = out / f'{a.slug}_{"9x16" if single else "16x9"}.mp4'
+    if single:
+        a.no_shorts = True
+    if toon:
+        a.no_comment = True
     chapters = (out / 'chapters.txt').read_text() if (out / 'chapters.txt').exists() else script.get('hook', '')
     shorts_meta = out / 'shorts' / 'shorts.json'
     shorts = [] if a.no_shorts else json.loads(shorts_meta.read_text())['shorts'] if shorts_meta.exists() else []
     if not main_file.exists():
         sys.exit(f'missing {main_file}')
-    if not a.no_shorts and not shorts:
+    if not a.no_shorts and not shorts and not (toon and shorts_meta.exists()):
         sys.exit(f'missing {shorts_meta} - run: node tools/shorts.mjs {a.slug}  (or pass --no-shorts)')
     for s in shorts:
         if not (out / 'shorts' / s['file']).exists():
             sys.exit(f'missing {out / "shorts" / s["file"]}')
 
     terms = [b['term'].lower() for c in script['chapters'] for b in c['beats'] if b.get('term')]
-    tags = (terms + ['construction', 'engineering', 'explainer', 'how it works'])[:15]
+    tags = (terms + ['construction', 'engineering', 'explainer', 'how it works'])[:15] if not toon else yt_meta.get('tags', [])[:15]
     state_file = out / 'youtube.json'
     state = json.loads(state_file.read_text()) if state_file.exists() else {'main': None, 'shorts': {}}
 
     def status():
-        st = {'privacyStatus': a.privacy, 'selfDeclaredMadeForKids': False, 'embeddable': True}
+        st = {'privacyStatus': a.privacy, 'selfDeclaredMadeForKids': toon, 'embeddable': True}
         if a.publish_at:
             st.update(privacyStatus='private', publishAt=a.publish_at)
         return st
 
+    title = yt_meta.get('title', script['title'])
+    if single:
+        title = title if '#shorts' in title.lower() else f'{title} #Shorts'
+        chapters = yt_meta.get('description', '') + '\n\n#Shorts #cartoon #funny'
     main_desc = chapters.strip()
     if a.dry_run:
-        print(f'[dry-run] main: "{script["title"]}" <- {main_file.name} ({a.privacy})\n{main_desc}\n')
+        print(f'[dry-run] main: "{title}" <- {main_file.name} ({a.privacy}{", made for kids" if toon else ""})\n{main_desc}\n')
         for s in shorts:
             print(f'[dry-run] short {s["n"]}: "{s["title"]}" <- {s["file"]}\n{s["description"]}\n')
         return
@@ -127,13 +145,22 @@ def main():
 
     if not state.get('main'):
         state['main'] = upload(yt, main_file, {
-            'snippet': {'title': script['title'][:100], 'description': main_desc, 'tags': tags,
-                        'categoryId': CATEGORY_EDUCATION, 'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
+            'snippet': {'title': title[:100], 'description': main_desc, 'tags': tags,
+                        'categoryId': category, 'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
             'status': status()}, 'main video')
         save()
     else:
         print(f'  main video: already uploaded -> https://youtu.be/{state["main"]}')
     full = f'https://youtu.be/{state["main"]}'
+    thumb = out / 'thumbnail.jpg'
+    if thumb.exists() and not single and not state.get('thumbnail'):
+        from googleapiclient.http import MediaFileUpload
+        try:
+            yt.thumbnails().set(videoId=state['main'], media_body=MediaFileUpload(str(thumb), mimetype='image/jpeg')).execute()
+            state['thumbnail'] = True
+            save()
+        except Exception as e:  # needs a phone-verified channel - not fatal
+            print(f'  thumbnail not set ({e.__class__.__name__}): verify the channel at youtube.com/verify, or set it in Studio')
 
     for s in shorts:
         key = str(s['n'])
@@ -142,7 +169,7 @@ def main():
             continue
         vid = upload(yt, out / 'shorts' / s['file'], {
             'snippet': {'title': s['title'], 'description': s['description'].replace('{FULL_URL}', full),
-                        'tags': tags + ['shorts'], 'categoryId': CATEGORY_EDUCATION,
+                        'tags': tags + ['shorts'], 'categoryId': category,
                         'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
             'status': status()}, f'short {key}')
         state['shorts'][key] = vid
@@ -165,6 +192,8 @@ def main():
         state['main_desc_updated'] = True
         save()
 
+    state['done'] = True
+    save()
     print(f'\nMain: {full}')
     for s in shorts:
         print(f'Short {s["n"]} ({s["chapter"]}): https://youtube.com/shorts/{state["shorts"].get(str(s["n"]), "-")}')

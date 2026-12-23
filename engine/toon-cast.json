@@ -1,0 +1,66 @@
+{
+ "narrator": {
+  "name": "Narrator",
+  "voice": "af_jessica",
+  "speed": 1.02,
+  "pitch": 1.2,
+  "color": "#ffffff"
+ },
+ "tumbo": {
+  "name": "Tumbo",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "pitch": 1.7,
+  "color": "#5fe0d0",
+  "size": [3.7, 5.2],
+  "signature": {
+   "spoken": "Boom! Bah! Boomp!",
+   "pop": "BOOM-BA-BOOMP!",
+   "speed": 0.72,
+   "sfx": [["boom", 0.04], ["boom", 0.33], ["bigboom", 0.57]]
+  }
+ },
+ "zinka": {
+  "name": "Zinka",
+  "voice": "af_nova",
+  "speed": 1.12,
+  "pitch": 1.45,
+  "color": "#ffd93b",
+  "size": [1.5, 1.9],
+  "signature": {
+   "spoken": "Zinka, zinka, zap!",
+   "pop": "ZINKA-ZINKA-ZAP!",
+   "speed": 0.95,
+   "sfx": [["zip", 0], ["zip", 0.25], ["zap", 0.6]]
+  }
+ },
+ "klonk": {
+  "name": "Klonk",
+  "voice": "af_sky",
+  "speed": 1.0,
+  "pitch": 1.22,
+  "robot": 0.4,
+  "color": "#ff8a5c",
+  "size": [2.1, 2.9],
+  "signature": {
+   "spoken": "Klonk, klonk! Ding!",
+   "pop": "KLONK-KLONK... DING!",
+   "speed": 0.75,
+   "sfx": [["clonk", 0.02], ["clonk", 0.41], ["ding", 0.66]]
+  }
+ },
+ "gerda": {
+  "name": "Gerda",
+  "voice": "bf_lily",
+  "speed": 0.92,
+  "pitch": 1.22,
+  "color": "#ff9ccf",
+  "size": [2.0, 4.3],
+  "signature": {
+   "spoken": "Mmm, hmm. Nope!",
+   "pop": "MM-HMM... NOPE!",
+   "speed": 0.7,
+   "sfx": [["stretch", 0.05], ["boing", 0.63]]
+  }
+ }
+}

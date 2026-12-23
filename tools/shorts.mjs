@@ -19,7 +19,8 @@ const src = path.join(out, `${slug}_9x16.mp4`);
 if (!fs.existsSync(src)) { console.error(`missing ${src} - render it first: node tools/render.mjs ${slug} --aspect 9x16`); process.exit(1); }
 const script = JSON.parse(fs.readFileSync(path.join(ROOT, 'videos', slug, 'script.json')));
 const timings = JSON.parse(fs.readFileSync(path.join(out, 'timings.json')));
-const TAIL = Number(opt('tail', '2.5'));
+const TOON = script.style === 'toon'; // cartoons: only chapters with "short": {title, description}; no end card, so the clip loops
+const TAIL = TOON ? 0 : Number(opt('tail', '2.5'));
 const only = opt('only', null)?.split(',').map(Number);
 
 const FONTS = ['/usr/share/fonts/opentype/inter/Inter-Bold.otf', '/usr/share/fonts/truetype/inter/Inter-Bold.ttf',
@@ -39,7 +40,7 @@ const name = script.shortTitle ?? script.title;
 const list = [];
 
 script.chapters.forEach((c, ci) => {
-  if (c.card === false) return;                       // outro
+  if (TOON ? !c.short : c.card === false) return;     // outro
   const n = ci + 1;
   const ch = timings.chapters[ci];
   const t0 = ci === 0 ? 0 : Math.max(0, ch.start - 0.1);
@@ -55,6 +56,7 @@ script.chapters.forEach((c, ci) => {
     description: [clean(c.beats[0].say) + ' ' + clean(c.beats[1]?.say ?? ''), '', 'Full video: {FULL_URL}', '',
       `Part ${n} of ${script.chapters.filter(x => x.card !== false).length} from "${script.title}".`, '', '#Shorts #construction #engineering'].join('\n'),
   };
+  if (TOON) { entry.title = `${c.short.title} #Shorts`.slice(0, 100); entry.description = `${c.short.description ?? ''}\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny`.trim(); }
   list.push(entry);
   if (only && !only.includes(n)) return;
 
@@ -65,9 +67,9 @@ script.chapters.forEach((c, ci) => {
     draws.push(`drawtext=fontfile='${font}':text='${dt(txt)}':fontsize=${size}:fontcolor=${col}:x=(w-text_w)/2:y=h*${y.toFixed(3)}:alpha='min(1,(t-${len.toFixed(2)})/0.3)':enable='gte(t,${len.toFixed(2)})'`);
     y += (size * 1.45) / 1920;
   }
-  const vf = [`tpad=stop_mode=clone:stop_duration=${TAIL}`, `fade=t=in:st=0:d=0.25`,
+  const vf = TOON ? 'null' : [`tpad=stop_mode=clone:stop_duration=${TAIL}`, `fade=t=in:st=0:d=0.25`,
     `drawbox=x=0:y=0:w=iw:h=ih:color=black@0.62:t=fill:enable='gte(t,${len.toFixed(2)})'`, ...draws].join(',');
-  const af = `afade=t=in:st=0:d=0.15,afade=t=out:st=${(len - 0.4).toFixed(2)}:d=0.4,apad=whole_dur=${total.toFixed(2)}`;
+  const af = TOON ? `afade=t=out:st=${(len - 0.15).toFixed(2)}:d=0.15` : `afade=t=in:st=0:d=0.15,afade=t=out:st=${(len - 0.4).toFixed(2)}:d=0.4,apad=whole_dur=${total.toFixed(2)}`;
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', t0.toFixed(3), '-t', len.toFixed(3), '-i', src,
     '-vf', vf, '-af', af, '-t', total.toFixed(3),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',

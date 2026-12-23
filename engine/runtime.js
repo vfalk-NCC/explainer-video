@@ -32,6 +32,9 @@ fitPreview();
 
 // ---------------------------------------------------------------- data
 const script = await (await fetch(PATHS.script)).json();
+const TOON = script.style === 'toon'; // kids' cartoons: rounded font, coloured captions per speaker, pop words, no chapter cards
+if (TOON) { document.body.classList.add('toon'); script.chapterCards = false; }
+const toonCast = TOON ? await (await fetch(new URL('./toon-cast.json', import.meta.url))).json() : {};
 let timings;
 try {
   const r = await fetch(PATHS.timings, { cache: 'no-store' });
@@ -47,8 +50,8 @@ function estimateTimings(s) {
   s.chapters.forEach((ch, ci) => {
     const cs = t;
     ch.beats.forEach((b, bi) => {
-      const d = b.say.split(/\s+/).length / 2.6 + 0.3;
-      beats.push({ id: b.id, chapter: ci, start: t, end: t + d, say: b.say });
+      const d = b.dur ?? (b.say ?? toonCast[b.who]?.signature?.pop ?? '').split(/[\s-]+/).length / 2.6 + 0.3;
+      beats.push({ id: b.id, chapter: ci, start: t, end: t + d, say: b.say ?? '' });
       t += d + (bi === ch.beats.length - 1 ? (s.chapterGap ?? .5) : (s.gap ?? .25));
     });
     chapters.push({ title: ch.title, start: cs, end: t });
@@ -107,7 +110,7 @@ const captionChunks = buildCaptionChunks();
 function buildCaptionChunks() {
   const out = [];
   beats.forEach((b, i) => {
-    if (b.term || b.caption === false || script.captions === false) return;
+    if (!b.say || b.signature || b.term || b.caption === false || script.captions === false) return;
     const words = []; let em = false;
     for (const raw of b.say.split(/\s+/)) {
       let w = raw, open = w.startsWith('*'), close = w.replace(/[.,!?;:]+$/, '').endsWith('*');
@@ -116,7 +119,7 @@ function buildCaptionChunks() {
       if (close) em = false;
     }
     const groups = []; let cur = [];
-    const maxW = ORIENT === 'landscape' ? 6 : 4, maxC = ORIENT === 'landscape' ? 34 : 22;
+    const maxW = (ORIENT === 'landscape' ? 6 : 4) - (TOON ? 1 : 0), maxC = (ORIENT === 'landscape' ? 34 : 22) - (TOON ? 8 : 0);
     words.forEach((w, k) => {
       cur.push(w);
       const chars = cur.reduce((s, x) => s + x.text.length + 1, 0);
@@ -129,7 +132,7 @@ function buildCaptionChunks() {
     const nextStart = (beats[i + 1] || { start: DURATION }).start;
     groups.forEach((g, k) => {
       const d = (b.end - b.start) * weight(g) / total;
-      out.push({ start: t, end: k === groups.length - 1 ? Math.min(b.end + 0.35, nextStart) : t + d, words: g, key: `${b.id}:${k}` });
+      out.push({ start: t, end: k === groups.length - 1 ? Math.min(b.end + 0.35, nextStart) : t + d, words: g, key: `${b.id}:${k}`, color: toonCast[b.who]?.color });
       t += d;
     });
   });
@@ -142,6 +145,7 @@ function drawCaption(t) {
   if (!c) { if (lastCaptionKey) { captionEl.innerHTML = ''; lastCaptionKey = null; } return; }
   if (c.key !== lastCaptionKey) {
     captionEl.innerHTML = c.words.map(w => `<span class="w${w.em ? ' em' : ''}">${w.text}</span>`).join(' ');
+    captionEl.style.color = c.color ?? '';
     lastCaptionKey = c.key;
   }
   const a = kit.clamp((t - c.start) / 0.14, 0, 1);
@@ -274,6 +278,17 @@ function drawPlate(t, over) {
   plateEl.style.transform = `translateY(${(1 - kit.ease.out(p)) * 12}px)`;
 }
 
+// pop words (toon): out.pops = [{ text, x, y (0..1 of the frame), color, rot, p }]
+const popsEl = $('#pops');
+function drawPops(list = []) {
+  while (popsEl.children.length < list.length) popsEl.appendChild(Object.assign(document.createElement('div'), { className: 'pop' }));
+  [...popsEl.children].forEach((el, i) => {
+    const q = list[i]; if (!q || q.p <= 0) { el.style.opacity = 0; return; }
+    if (el.textContent !== q.text) el.textContent = q.text;
+    el.style.cssText = `opacity:1;left:${q.x * 100}%;top:${q.y * 100}%;color:${q.color ?? '#ffd23f'};transform:translate(-50%,-50%) rotate(${q.rot ?? 0}deg) scale(${q.p * (q.size ?? 1)})`;
+  });
+}
+
 let lastSky = '';
 function drawSky(sky) {
   const s = sky ? `linear-gradient(180deg, ${sky[0]} 0%, ${sky[1]} 100%)` : 'linear-gradient(180deg,#9cc9ec,#e9f1f4)';
@@ -310,6 +325,7 @@ function frame(t) {
   drawClock(out.clock);
   drawDetail(out.detail);
   drawLabels(out.labels);
+  drawPops(out.pops);
   flashEl.style.opacity = out.flash ?? 0;
 }
 
@@ -429,6 +445,7 @@ window.__zfight = qs.has('zcheck') ? zFightCheck(Array.from({ length: 40 }, (_, 
 // ---------------------------------------------------------------- render API
 await document.fonts.load('900 40px Inter');
 await document.fonts.load('800 40px Inter');
+if (TOON) await document.fonts.load('700 40px Fredoka');
 window.__duration = DURATION;
 window.__size = [W, H];
 window.__seek = (t) => { frame(t); return new Promise(r => requestAnimationFrame(() => r(true))); };

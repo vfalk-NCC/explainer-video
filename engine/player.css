@@ -1,6 +1,7 @@
 @font-face { font-family: "Inter"; font-weight: 800; src: url("/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 900; src: url("/node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 600; src: url("/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; src: url("/node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2") format("woff2"); }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #0d0f12; color: #fff; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
@@ -93,6 +94,16 @@ body.render #stage { left: 0; top: 0; transform: none; }
 .landscape #plate { left: 4%; bottom: 7%; }
 .portrait #plate { left: 5%; bottom: 15%; max-width: 86%; font-size: calc(var(--u) * 4.2); }
 .square #plate { left: 5%; bottom: 7%; max-width: 80%; }
+
+/* ---- toon style: rounded font, chunky outlines, pop words ---- */
+#pops { position: absolute; inset: 0; pointer-events: none; }
+.pop { position: absolute; opacity: 0; white-space: nowrap; font-family: Fredoka, Inter, sans-serif; font-weight: 700; font-size: calc(var(--u) * 13); line-height: 1;
+  -webkit-text-stroke: calc(var(--u) * 3.2) #1d1640; paint-order: stroke fill; filter: drop-shadow(0 calc(var(--u) * .8) 0 rgba(20,14,50,.45)); }
+.landscape .pop { font-size: calc(var(--u) * 11.5); }
+.toon #caption { font-family: Fredoka, Inter, sans-serif; font-weight: 700; -webkit-text-stroke: calc(var(--u) * 2) #1d1640; letter-spacing: .01em; text-shadow: none; text-transform: uppercase;
+  filter: drop-shadow(0 calc(var(--u) * .7) 0 rgba(20,14,50,.4)); }
+.toon .portrait #caption { font-size: calc(var(--u) * 10); left: 3%; right: 3%; }
+.toon .landscape #caption { font-size: calc(var(--u) * 8); bottom: 6%; }
 
 #flash { background: #fff; opacity: 0; pointer-events: none; }
 

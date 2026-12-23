@@ -19,7 +19,7 @@ const beatT = Object.fromEntries((timings?.beats ?? []).map(b => [b.id, b.start]
 const chapT = (ci) => timings?.chapters?.[ci]?.start ?? 0;
 
 // ---- YouTube description with chapters (first chapter must be 0:00)
-const lines = [script.title, '', script.hook ?? '', '', ...script.chapters.map((c, i) => `${i === 0 ? '0:00' : mmss(chapT(i))} ${c.title}`)];
+const lines = [script.youtube?.title ?? script.title, '', script.youtube?.description ?? script.hook ?? '', '', ...script.chapters.map((c, i) => `${i === 0 ? '0:00' : mmss(chapT(i))} ${c.title}`)];
 const terms = script.chapters.flatMap(c => c.beats).filter(b => b.term).map(b => b.term);
 if (terms.length) lines.push('', 'Key terms: ' + terms.join(' · '));
 fs.writeFileSync(path.join(out, 'chapters.txt'), lines.join('\n') + '\n');
@@ -32,7 +32,7 @@ const LH = 22, leafW = 360, x0 = 40, xc = 440, xl = 780;
 let y = 40; const parts = []; const centers = [];
 script.chapters.forEach((c, ci) => {
   const col = colors[ci % colors.length];
-  const leaves = c.beats.map(b => ({ t: beatT[b.id] ?? 0, lines: wrap((b.note ?? b.say), 46) }));
+  const leaves = c.beats.map(b => ({ t: beatT[b.id] ?? 0, lines: wrap((b.note ?? b.say ?? b.id), 46) }));
   const h = leaves.reduce((s, l) => s + l.lines.length * LH + 18, 0);
   const cy = y + h / 2; centers.push([cy, col]);
   let ly = y;
