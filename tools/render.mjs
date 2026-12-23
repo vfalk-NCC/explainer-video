@@ -1,6 +1,7 @@
 // Deterministic frame-by-frame render -> MP4 (H.264 + AAC), ready for Reels / Shorts / TikTok / YouTube.
 //
 //   node tools/render.mjs <slug> [--aspect 9x16|16x9|1x1|all] [--fps 30] [--crf 17] [--from 0 --to 10]
+//   node tools/render.mjs <slug> --height 720           (short side in pixels, default 1080; same layout, about twice as fast)
 //   node tools/render.mjs <slug> --stills 3,12.5,40      (PNG snapshots for review, no video)
 //   node tools/render.mjs <slug> --check                  (only the z-fighting + collision checks; they also run before every render)
 //   node tools/render.mjs <slug> --workers 3              (parallel browser pages, then lossless concat)
@@ -24,6 +25,7 @@ const fps = +opt('fps', 30);
 const crf = opt('crf', '17');
 const aspects = opt('aspect', '9x16') === 'all' ? ['9x16', '16x9'] : opt('aspect', '9x16').split(',');
 const stills = opt('stills');
+const scale = +opt('height', 1080) / 1080;
 const workers = +opt('workers', Math.max(1, Math.min(4, Math.floor(os.cpus().length / 2))));
 const outDir = path.join(ROOT, 'out', slug);
 fs.mkdirSync(outDir, { recursive: true });
@@ -34,10 +36,10 @@ const browser = await chromium.launch({
 });
 
 async function openPage(aspect, extra = '') {
-  const page = await browser.newPage({ viewport: { width: 100, height: 100 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 100, height: 100 }, deviceScaleFactor: scale });
   page.on('console', m => { if (!m.text().includes('GL Driver') && (m.type() === 'error' || m.type() === 'warning')) console.log('  [page]', m.text()); });
   const failed = new Promise((_, rej) => page.on('pageerror', e => { console.log('  [page error]', e.message); rej(new Error('scene failed to load: ' + e.message)); })); failed.catch(() => {});
-  await page.goto(`http://127.0.0.1:${port}/engine/player.html?v=${slug}&render=1&aspect=${aspect}${extra}`);
+  await page.goto(`http://127.0.0.1:${port}/engine/player.html?v=${slug}&render=1&aspect=${aspect}&scale=${scale}${extra}`);
   await Promise.race([page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 }), failed]); // a scene error stops at once
   const [w, h] = await page.evaluate(() => window.__size);
   await page.setViewportSize({ width: w, height: h });

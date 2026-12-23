@@ -1,12 +1,13 @@
 ---
 name: toon-video
-description: Create funny 3D cartoon videos for children (about 4-12 years) in the Wobbleton universe with the four recurring characters Tumbo, Zinka, Klonk and Gerda, and publish them automatically to YouTube as normal videos and Shorts. Use when the user asks for a kids' video, barnvideo, tecknat, cartoon, toon, "ny video med figurerna", a Wobbleton episode or Short, or names one of the characters. Not for technical explainers (use explainer-video).
+description: Create funny 3D cartoon videos for children (about 4-12 years) in the Wobbleton universe with the four recurring characters Tumbo, Zinka, Klonk and Gerda, show the finished films in the chat, and after the user's yes publish them to YouTube as normal videos and Shorts. Use when the user asks for a kids' video, barnvideo, tecknat, cartoon, toon, "ny video med figurerna", a Wobbleton episode or Short, or names one of the characters. Not for technical explainers (use explainer-video).
 ---
 
 # Toon video
 
 An idea (or no idea at all: then invent one) becomes a finished cartoon on YouTube. All free and local: three.js characters, Kokoro
-voices, synthesised sound effects and music (nothing licensed, so no copyright claims), rendered and uploaded by GitHub Actions.
+voices, synthesised sound effects and music (nothing licensed, so no copyright claims). Rendered here in the session (720p, 30 fps), watched and approved by the user
+in the chat, and only then sent to GitHub, which forwards the finished files to YouTube.
 
 **Always English**: speech, captions, titles, descriptions. Talk to the user in their own language.
 **Childlike voices and huge pop words** are the house style. Never switch them off.
@@ -38,7 +39,7 @@ built the same way: `toon.M(color)` for soft material, `fur()` for anything aliv
   automatically as 9:16 Shorts. One job gives a normal video + Shorts.
 - **Stand-alone Short**: `"format": "short"`, one chapter, 20-45 s, only 9:16.
 
-## Workflow (ONE stop: the review stills)
+## Workflow (ONE stop: the user watches the finished films)
 0. **Setup check.** `node_modules`, `.venv` and `models` exist? Otherwise `./setup.sh` (use the "explainer-video" cloud environment).
 1. **Idea.** Read `videos/TOON-EPISODES.md`. Use the user's idea, or pick your own without asking; it must not repeat an earlier one.
    Test it: can you say it in one sentence that makes a 7-year-old laugh? Does each of the four want something *different* in it?
@@ -48,11 +49,12 @@ built the same way: `toon.M(color)` for soft material, `fur()` for anything aliv
 5. **Stills.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 16x9,9x16`, 1-2 per beat, tile them and LOOK at both formats.
    Check: speaking character visible, nobody hidden behind another, no pop word over a face, feet on the ground, z-check clean.
    Also take 3-4 stills 0.15 s apart through every jump, throw and crash: that is where animation breaks.
-6. **STOP: show the user** the stills sheet, the story in 3-4 sentences, title + description, and what will happen: which videos are uploaded, as
-   private, scheduled or public. Their OK covers both the video and that upload. (If they asked in advance for fully automatic
-   publishing without review, skip the stop, use exactly the visibility they chose, and still do step 5 yourself.)
-7. **Publish** (below), add a line to `videos/TOON-EPISODES.md`, commit and push to `main`. That push starts rendering + upload.
-   `out/` is not in git and is not needed.
+6. **Build** -> `tools/toon_build.sh <slug>`, in the background: voices, 720p/30 fps render in both formats, Shorts, thumbnail, titles. About 1 hour for a 1:40 episode.
+   Commit script + scene to `main` meanwhile (without `publish.json`), and send the user the stills sheet so they can object early; do not wait for an answer.
+7. **STOP: send the finished films in the chat** (`SendUserFile`: the episode and every Short), with title + description, and what a yes means: which videos go to
+   YouTube, and as private, scheduled or public. Look at a contact sheet of the films yourself first. Changes wanted -> fix, rebuild, send again.
+   **Nothing goes to GitHub for YouTube before their yes.** (Only if they asked in advance for fully automatic publishing: skip the stop, use exactly the visibility they chose.)
+8. **After the yes: publish** (below), add a line to `videos/TOON-EPISODES.md`, commit and push to `main`.
 
 ## Story rules (what makes it good rather than filler)
 - **Hook in the first 2 seconds**: something already wrong, huge or moving, plus a pop word. No intro, no logo, no "hello friends".
@@ -136,14 +138,15 @@ export default function build(ctx) {
   thing per episode. Keep same-facing box faces 0.03 apart.
 
 ## Publishing
-Write `videos/<slug>/publish.json`:
-`{ "privacy": "private" }`, `{ "privacy": "public" }`, or scheduled `{ "privacy": "private", "publishAt": "2027-01-10T14:00:00Z" }`.
-Use `private` unless the user has chosen otherwise. Pushing it to `main` starts `.github/workflows/publish-toon.yml`: voices -> render -> Shorts -> thumbnail -> upload ->
-the IDs are committed as `videos/<slug>/youtube.json`. It takes about 2-3 hours for a 2:30 episode, under an hour for a Short. Do not wait in the session; say where to look (GitHub -> Actions).
+1. `tools/toon_handoff.sh <slug>` pushes the approved files to the branch `toon-upload/<slug>` (`--dry-run` lists them). They are not in `main`, so the repo stays small.
+2. Write `videos/<slug>/publish.json`: `{ "privacy": "private" }`, `{ "privacy": "public" }`, or scheduled `{ "privacy": "private", "publishAt": "2027-01-10T14:00:00Z" }`.
+   Use `private` unless the user has chosen otherwise. Pushing it to `main` starts `.github/workflows/publish-toon.yml`, which only uploads (a few minutes) and commits the IDs as `videos/<slug>/youtube.json`.
+3. Check the run once and tell the user the result with links. It fails with a clear error if the YouTube secrets or the files are missing.
+- **Before promising an upload, make sure the secrets exist**: they cannot be listed from the session, so look at whether an earlier run has uploaded, or ask the user.
 - A failed run resumes with *Run workflow* on the Actions page (nothing is uploaded twice). To upload a corrected version as a new video, delete `youtube.json` first, and the user deletes the old one in Studio.
 - Uploads are always marked **Made for kids** (required by law for this audience). YouTube then turns off comments, notifications and personalised ads. Never change that to get more views.
 - Never try to upload from the cloud session itself: Google refuses its network (403).
-- Quick test without uploading: `BUILD_ONLY=1 RENDER_ARGS="--fps 6" tools/toon_publish.sh <slug>`.
+- Only the Shorts, thumbnail or titles changed: `SKIP_RENDER=1 tools/toon_build.sh <slug>`. Faster test render: `RENDER_ARGS="--fps 6"`.
 - **On a schedule**: when the user asks for it, create a scheduled task (fresh session on this repo) with the prompt "Use the toon-video skill: invent, make and publish one new episode", plus the visibility they chose.
 
 ### One-time setup by the user (about 15 min, only a browser needed; guide them step by step)

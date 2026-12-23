@@ -31,7 +31,7 @@ node tools/bundle.mjs dam-engineering                       # standalone HTML pl
 |---|---|
 | `engine/` | player page, runtime (timeline, captions, term cards, 2D close-ups, camera), `kit.js` scene helpers |
 | `engine/toon.js`, `engine/toon-cast.json` | cartoon characters, sets, props, auto camera; voices and signature sounds |
-| `tools/toon_audio.py`, `tools/toon_publish.sh` | cartoon voices + SFX + music; script → render → YouTube |
+| `tools/toon_audio.py`, `tools/toon_build.sh`, `tools/toon_handoff.sh`, `tools/toon_publish.sh` | cartoon voices + SFX + music; build all files locally; after approval hand them to GitHub; GitHub uploads to YouTube |
 | `tools/` | `tts.py` (Kokoro), `render.mjs` (Playwright → ffmpeg), `serve.mjs`, `mindmap.mjs`, `meta.mjs`, `bundle.mjs` |
 | `videos/<slug>/` | `script.json` (narration, beats, terms) + `scene.js` (3D animation) — one folder per video |
 | `videos/dam-engineering/` | reference: "why is it shaped like this" (physics, failure modes) |

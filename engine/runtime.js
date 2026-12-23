@@ -81,7 +81,7 @@ function need(id) { if (!byId[id]) throw new Error(`Unknown beat id "${id}"`); r
 // ---------------------------------------------------------------- three
 const canvas = $('#gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: !TOON }); // log depth: no z-fighting flicker between near-coplanar faces (toons skip it: 2.5x faster, and they have no thin layers)
-renderer.setPixelRatio(1);
+renderer.setPixelRatio(+(qs.get('scale') || 1)); // render.mjs --height 720: same layout, fewer pixels
 renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
