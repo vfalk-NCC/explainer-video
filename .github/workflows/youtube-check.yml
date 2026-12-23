@@ -1,0 +1,44 @@
+# Tests the YouTube sign-in from the repository secrets and prints the channel name. Uploads nothing.
+# Run it from Actions -> "Test YouTube connection" -> Run workflow, or by editing this file on main.
+name: Test YouTube connection
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/youtube-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sign in and read the channel name
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.error, urllib.parse, urllib.request
+          names = ['YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN']
+          missing = [n for n in names if not os.environ.get(n, '').strip()]
+          if missing: sys.exit('::error::Missing repository secrets: ' + ', '.join(missing))
+          v = [os.environ[n] for n in names]
+          if any(x != x.strip() for x in v): sys.exit('::error::A secret has a space or line break before or after it: paste it again')
+          def call(req, what):
+              try: return json.load(urllib.request.urlopen(req, timeout=30))
+              except urllib.error.HTTPError as e:
+                  try: err = json.load(e).get('error')
+                  except ValueError: err = None
+                  sys.exit(f'::error::{what} failed ({e.code}): {err.get("message") if isinstance(err, dict) else err}')
+          tok = call(urllib.request.Request('https://oauth2.googleapis.com/token', urllib.parse.urlencode(
+              dict(client_id=v[0], client_secret=v[1], refresh_token=v[2], grant_type='refresh_token')).encode()), 'Sign-in')
+          need = {'https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.force-ssl'}
+          lack = need - set(tok.get('scope', '').split())
+          if lack: sys.exit('::error::The refresh token lacks permission for: ' + ', '.join(sorted(lack)))
+          ch = call(urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',
+              headers={'Authorization': 'Bearer ' + tok['access_token']}), 'YouTube').get('items', [])
+          if not ch: sys.exit('::error::Signed in, but this Google account has no YouTube channel')
+          print('::notice::Connected to the YouTube channel: ' + ch[0]['snippet']['title'])
+          PY

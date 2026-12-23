@@ -158,5 +158,6 @@ export default function build(ctx) {
    *Exchange authorization code for tokens* -> copy the **refresh token**.
 5. GitHub -> the repo -> Settings -> Secrets and variables -> Actions -> New repository secret, three times: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
    The user pastes these in GitHub themselves. Never ask for them in the chat, and never commit them.
+   Then run Actions -> *Test YouTube connection* (`.github/workflows/youtube-check.yml`): it signs in, prints the channel name and uploads nothing.
 6. **Going public by itself**: videos uploaded through a Google project that YouTube has not audited stay locked as private, whatever `publish.json` says. Until the audit is approved, the user presses Publish in
    YouTube Studio. Apply through the "YouTube API Services - Audit and Quota Extension Form". Say this plainly before promising automatic publishing.
