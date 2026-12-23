@@ -1,4 +1,4 @@
-# Tests the YouTube sign-in from the repository secrets and prints the channel name. Uploads nothing.
+# Tests the YouTube sign-in from the repository secrets and prints the channel name and ID. Uploads nothing.
 # Run it from Actions -> "Test YouTube connection" -> Run workflow, or by editing this file on main.
 name: Test YouTube connection
 on:
@@ -40,5 +40,5 @@ jobs:
           ch = call(urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',
               headers={'Authorization': 'Bearer ' + tok['access_token']}), 'YouTube').get('items', [])
           if not ch: sys.exit('::error::Signed in, but this Google account has no YouTube channel')
-          print('::notice::Connected to the YouTube channel: ' + ch[0]['snippet']['title'])
+          print('::notice::Connected to the YouTube channel: ' + ch[0]['snippet']['title'] + ' (' + ch[0]['id'] + ')')
           PY
