@@ -16,8 +16,8 @@ Defined once in `engine/toon-cast.json` (voice, colours, sounds) and `engine/too
 
 | Who | Looks | Personality = where the comedy comes from | Signature sound |
 |---|---|---|---|
-| **Tumbo** `tumbo` | huge teal softie, cream belly, horns, orange tuft | Kind and gentle, does not realise how big he is. Sits on things. Helps too much. | **BOOM-BA-BOOMP!** (belly drum, the ground shakes) |
-| **Zinka** `zinka` | tiny purple speedster, yellow spikes, orange shoes | Zero patience. Starts before anyone has finished explaining. Brave, loud, always "winning". | **ZINKA-ZINKA-ZAP!** (spikes light up) |
+| **Tumbo** `tumbo` | huge walking moss hill: shaggy green fur, wooden antlers, a sprout and mushrooms on his head | Kind and gentle, does not realise how big he is. Sits on things. Helps too much. | **BOOM-BA-BOOMP!** (belly drum, the ground shakes) |
+| **Zinka** `zinka` | tiny fluffy purple speedster, yellow spikes, orange shoes | Zero patience. Starts before anyone has finished explaining. Brave, loud, always "winning". | **ZINKA-ZINKA-ZAP!** (spikes light up) |
 | **Klonk** `klonk` | orange toaster robot, blue hands, antenna | Has a "great idea" for everything. It pops up as toast. It is a terrible idea, and he is so proud. | **KLONK-KLONK... DING!** (toast pops) |
 | **Gerda** `gerda` | very tall pink bird, pearls, tiny hat | Deadpan. Has seen it all. Says no, is always right, secretly loves them. | **MM-HMM... NOPE!** (neck stretches, head shakes) |
 
@@ -28,6 +28,10 @@ A calm narrator (`narrator`) may open with one line ("In this town...") and clos
 
 Everything is original. Never copy characters, names, catchphrases or logos from other channels, games or films (no Roblox, Minecraft,
 "Patrick", etc.), even when the user sends such pictures as reference: take the energy and the style, not the figures.
+
+**The Wobbleton look** (the user asked for better graphics that do not resemble other channels): plush fur, felt surfaces, warm light with a glow along the
+silhouettes, soft haze, crooked mushroom and acorn houses round a cobbled plaza. No blocky figures, no plain box houses, no flat plastic. New things are
+built the same way: `toon.M(color)` for soft material, `fur()` for anything alive, rounded and slightly crooked shapes.
 
 ## Formats
 - **Episode** (default): 16:9, 90-180 s, 4-6 chapters. Every chapter is a small complete gag; the best 2-4 get `"short"` and are cut
@@ -107,7 +111,7 @@ export default function build(ctx) {
   const town = toon.set('town', { winter: true });     // town {time, winter} | meadow | arena
   const ball = toon.prop('ball', { r: .8 });           // ball button crate cake balloon sign star
   return { update(t) {
-    town.update(t);                                    // winter town and arena(t, excitement) are animated
+    town.update(t);                                    // town: smoke, balloons, snow; arena.update(t, excitement 0..1)
     const j = toon.jump(t, T.start('crash'), T.start('crash') + .6, [0, 0, 0], [3, 0, 0], 2);
     klonk.pose(t, { pos: j.pos, squash: j.squash, mood: 'scared', arms: 'up' });
     tumbo.pose(t, { pos: [-3, 0, 0], mood: 'happy', look: [.8, 0] });

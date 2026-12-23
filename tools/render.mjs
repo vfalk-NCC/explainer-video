@@ -36,9 +36,9 @@ const browser = await chromium.launch({
 async function openPage(aspect, extra = '') {
   const page = await browser.newPage({ viewport: { width: 100, height: 100 }, deviceScaleFactor: 1 });
   page.on('console', m => { if (!m.text().includes('GL Driver') && (m.type() === 'error' || m.type() === 'warning')) console.log('  [page]', m.text()); });
-  page.on('pageerror', e => console.log('  [page error]', e.message));
+  const failed = new Promise((_, rej) => page.on('pageerror', e => { console.log('  [page error]', e.message); rej(new Error('scene failed to load: ' + e.message)); })); failed.catch(() => {});
   await page.goto(`http://127.0.0.1:${port}/engine/player.html?v=${slug}&render=1&aspect=${aspect}${extra}`);
-  await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
+  await Promise.race([page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 }), failed]); // a scene error stops at once
   const [w, h] = await page.evaluate(() => window.__size);
   await page.setViewportSize({ width: w, height: h });
   const duration = await page.evaluate(() => window.__duration);

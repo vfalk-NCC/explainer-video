@@ -8,6 +8,7 @@ export default function build(ctx) {
   const P = { tumbo: [-3.1, 0, -.6], klonk: [.4, 0, 0], zinka: [-1.0, 0, 1.9], gerda: [2.9, 0, -.4] };
 
   return { update(t) {
+    town.update(t);
     const end = t >= T.start('all'), mood = end ? 'happy' : undefined, arms = end ? 'up' : undefined;
     const look = (who) => { const b = T.current(t); return b.who === who || !P[b.who] ? [0, 0] : [Math.sign(P[b.who][0] - P[who][0]) * .8, .1]; };
     const z = toon.jump(t, T.start('z1') - .1, T.start('z1') + .45, [-9, 0, 1.9], P.zinka, 1.6);

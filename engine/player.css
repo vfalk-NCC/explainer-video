@@ -98,9 +98,12 @@ body.render #stage { left: 0; top: 0; transform: none; }
 /* ---- toon style: rounded font, chunky outlines, pop words ---- */
 #pops { position: absolute; inset: 0; pointer-events: none; }
 .pop { position: absolute; opacity: 0; white-space: nowrap; font-family: Fredoka, Inter, sans-serif; font-weight: 700; font-size: calc(var(--u) * 13); line-height: 1;
-  -webkit-text-stroke: calc(var(--u) * 3.2) #1d1640; paint-order: stroke fill; filter: drop-shadow(0 calc(var(--u) * .8) 0 rgba(20,14,50,.45)); }
+  -webkit-text-stroke: calc(var(--u) * 3.2) #3a1650; paint-order: stroke fill; filter: drop-shadow(0 calc(var(--u) * .8) 0 rgba(20,14,50,.45)); }
 .landscape .pop { font-size: calc(var(--u) * 11.5); }
-.toon #caption { font-family: Fredoka, Inter, sans-serif; font-weight: 700; -webkit-text-stroke: calc(var(--u) * 2) #1d1640; letter-spacing: .01em; text-shadow: none; text-transform: uppercase;
+.toon #gl { filter: saturate(1.16) contrast(1.05); }
+.pop span { display: inline-block; }
+.pop .f { position: absolute; inset: 0; -webkit-text-stroke: 0; }
+.toon #caption { font-family: Fredoka, Inter, sans-serif; font-weight: 700; -webkit-text-stroke: calc(var(--u) * 2) #3a1650; letter-spacing: .01em; text-shadow: none; text-transform: uppercase;
   filter: drop-shadow(0 calc(var(--u) * .7) 0 rgba(20,14,50,.4)); }
 .toon .portrait #caption { font-size: calc(var(--u) * 10); left: 3%; right: 3%; }
 .toon .landscape #caption { font-size: calc(var(--u) * 8); bottom: 6%; }

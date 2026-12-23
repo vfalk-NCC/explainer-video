@@ -80,7 +80,7 @@ function need(id) { if (!byId[id]) throw new Error(`Unknown beat id "${id}"`); r
 
 // ---------------------------------------------------------------- three
 const canvas = $('#gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true }); // log depth: no z-fighting flicker between near-coplanar faces
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: !TOON }); // log depth: no z-fighting flicker between near-coplanar faces (toons skip it: 2.5x faster, and they have no thin layers)
 renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true;
@@ -284,7 +284,10 @@ function drawPops(list = []) {
   while (popsEl.children.length < list.length) popsEl.appendChild(Object.assign(document.createElement('div'), { className: 'pop' }));
   [...popsEl.children].forEach((el, i) => {
     const q = list[i]; if (!q || q.p <= 0) { el.style.opacity = 0; return; }
-    if (el.textContent !== q.text) el.textContent = q.text;
+    if (el.dataset.t !== q.text) { // dancing letters: outline layer underneath, fill layer on top, so no outline covers its neighbour
+      const row = [...q.text].map((c, k) => `<span style="transform:translateY(${[-4, 5, -2, 6, -5][k % 5]}%) rotate(${[-5, 4, -3, 6, 3][k % 5]}deg)">${c}</span>`).join('');
+      el.innerHTML = `<div class="o">${row}</div><div class="f">${row}</div>`; el.dataset.t = q.text;
+    }
     el.style.cssText = `opacity:1;left:${q.x * 100}%;top:${q.y * 100}%;color:${q.color ?? '#ffd23f'};transform:translate(-50%,-50%) rotate(${q.rot ?? 0}deg) scale(${q.p * (q.size ?? 1)})`;
   });
 }
