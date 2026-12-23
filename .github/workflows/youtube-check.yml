@@ -26,12 +26,18 @@ jobs:
           if missing: sys.exit('::error::Missing repository secrets: ' + ', '.join(missing))
           v = [os.environ[n] for n in names]
           if any(x != x.strip() for x in v): sys.exit('::error::A secret has a space or line break before or after it: paste it again')
+          # shape only, never the values: catches swapped or half-copied secrets
+          shape = [('YT_CLIENT_ID', v[0].endswith('.apps.googleusercontent.com'), 'should end with .apps.googleusercontent.com'),
+                   ('YT_CLIENT_SECRET', v[1].startswith('GOCSPX-') and len(v[1]) == 35, 'usually starts with GOCSPX- and is 35 characters'),
+                   ('YT_REFRESH_TOKEN', v[2].startswith('1//'), 'usually starts with 1//')]
+          for n, ok, hint in shape: print(f'::notice::{n}: format looks right' if ok else f'::warning::{n}: format looks wrong, {hint}')
           def call(req, what):
               try: return json.load(urllib.request.urlopen(req, timeout=30))
               except urllib.error.HTTPError as e:
-                  try: err = json.load(e).get('error')
-                  except ValueError: err = None
-                  sys.exit(f'::error::{what} failed ({e.code}): {err.get("message") if isinstance(err, dict) else err}')
+                  try: body = json.load(e)
+                  except ValueError: body = {}
+                  err = body.get('error')
+                  sys.exit(f'::error::{what} failed ({e.code}): {err.get("message") if isinstance(err, dict) else err} - {body.get("error_description", "")}')
           tok = call(urllib.request.Request('https://oauth2.googleapis.com/token', urllib.parse.urlencode(
               dict(client_id=v[0], client_secret=v[1], refresh_token=v[2], grant_type='refresh_token')).encode()), 'Sign-in')
           need = {'https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.force-ssl'}
