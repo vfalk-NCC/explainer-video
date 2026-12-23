@@ -1,0 +1,84 @@
+{
+  "style": "toon",
+  "format": "episode",
+  "title": "One Giant Sock",
+  "music": "bouncy",
+  "youtube": {
+    "title": "The BIGGEST Christmas Present is... a SOCK?!",
+    "description": "It is Christmas Eve in Wobbleton. One huge present. Four friends. And inside is... one sock?\n\nA funny Christmas cartoon with Klonk, Zinka, Tumbo and Gerda.",
+    "tags": ["christmas cartoon", "funny cartoon", "cartoon for kids", "christmas eve", "3d animation", "christmas present", "Wobbleton"],
+    "thumbAt": "wow"
+  },
+  "chapters": [
+    { "title": "The huge present", "music": "sneaky", "short": { "title": "The BIGGEST present is... a WHAT?", "description": "They waited all year for this." },
+      "beats": [
+        { "id": "huge", "who": "zinka", "say": "It is *HUGE!* Open it! Open it!", "pop": "HUGE!", "sfx": [["thud", 0], ["squeak", 0.5], ["thud", 1.0]] },
+        { "id": "robot", "who": "klonk", "say": "I hope it is a *robot*." },
+        { "id": "drum", "who": "tumbo", "say": "I hope it is a *drum!*" },
+        { "id": "quiet", "who": "gerda", "say": "I hope it is... *quiet*.", "pause": 0.4 },
+        { "id": "go", "who": "zinka", "say": "Three, two, one... *GO!*", "pause": 0 },
+        { "id": "open", "dur": 1.5, "pop": "TADA!", "sfx": [["pop", 0, 1.4], ["tada", 0.05], ["cheer", 0.1, 0.7]], "pause": 0 },
+        { "id": "stare", "dur": 1.7, "sfx": [["crickets", 0, 1.5]] },
+        { "id": "sock", "who": "zinka", "say": "It is... a *sock*.", "pause": 0.5 },
+        { "id": "other", "who": "klonk", "say": "Where is the *other* one?", "pause": 0.4 },
+        { "id": "tall", "who": "tumbo", "say": "Maybe it is a very tall *hat!*", "pause": 0 },
+        { "id": "hat", "dur": 1.2, "pop": "FLOOP!", "sfx": [["whoosh", 0], ["gulp", 0.5, 1.6]] },
+        { "id": "dark", "who": "tumbo", "say": "I like it. It is very *dark*.", "pause": 0.4 }
+      ] },
+    { "title": "The race car", "music": "chase", "short": { "title": "They turned a SOCK into a race car", "description": "It has no brakes. It is a sock." },
+      "beats": [
+        { "id": "race", "who": "zinka", "say": "No! It is a *race car!*", "pop": "RACE!", "sfx": [["zip", 0]] },
+        { "id": "driver", "who": "klonk", "say": "Where are the *brakes?*", "pause": 0 },
+        { "id": "ride1", "dur": 1.3, "pop": "ZOOM!", "sfx": [["zip", 0], ["whoosh", 0.2, 1.4], ["zip", 0.7]], "pause": 0 },
+        { "id": "ride2", "dur": 1.2, "pop": "ZOOOM!", "sfx": [["zip", 0], ["whoosh", 0.1, 1.6], ["zip", 0.5]], "pause": 0.1 },
+        { "id": "pile", "who": "gerda", "say": "Snow pile.", "pause": 0 },
+        { "id": "crash", "dur": 1.6, "pop": "POOF!", "sfx": [["whoosh", 0], ["bigboom", 0.35, 1.2], ["splat", 0.38], ["twinkle", 0.9, 0.7]] },
+        { "id": "nocar", "who": "klonk", "say": "I do not like this car.", "pause": 0.4 },
+        { "id": "isdrum", "who": "tumbo", "say": "Then it is a *drum!*", "pause": 0 },
+        { "id": "flop", "dur": 1.3, "pop": "FLUP!|FLUP!", "sfx": [["gulp", 0.1, 1.4], ["gulp", 0.5, 1.4]], "pause": 0.3 },
+        { "id": "nodrum", "who": "tumbo", "say": "It is *not* a drum.", "pause": 0.3, "sfx": [["sadhorn", "end", 0.6]] },
+        { "id": "worst", "who": "zinka", "say": "Worst present *EVER!*", "pause": 0.5 }
+      ] },
+    { "title": "The sock balloon", "music": "bouncy", "short": { "title": "Gerda said NOPE. The sock said UP!", "description": "Warm toaster. Very big sock. What could go wrong?" },
+      "beats": [
+        { "id": "idea", "who": "klonk", "signature": true },
+        { "id": "balloon", "who": "klonk", "say": "A sock... *balloon!*" },
+        { "id": "puff", "dur": 1.5, "pop": "PUFF!", "sfx": [["whoosh", 0, 1.3], ["slideup", 0.2], ["stretch", 0.6, 0.8]] },
+        { "id": "nope", "who": "gerda", "signature": true, "pause": 0.3 },
+        { "id": "lift", "dur": 1.2, "pop": "UP!", "sfx": [["slideup", 0, 1.3], ["pop", 0.1]], "pause": 0 },
+        { "id": "zap", "who": "zinka", "signature": true, "pause": 0.1 },
+        { "id": "hold", "who": "tumbo", "say": "I will *hold* you!", "pause": 0 },
+        { "id": "uhoh", "dur": 1.5, "pop": "UH|OH!", "sfx": [["squeak", 0], ["slideup", 0.35, 1.2]] },
+        { "id": "flying", "who": "klonk", "say": "We are *flying!*", "sfx": [["twinkle", 0]] },
+        { "id": "isee", "who": "gerda", "say": "I can see that.", "pause": 0.2 },
+        { "id": "poke", "dur": 1.0, "pop": "POKE!", "sfx": [["squeak", 0.35, 1.4]], "pause": 0.2 },
+        { "id": "pfft", "dur": 2.0, "pop": "PFFFT!", "sfx": [["pfft", 0, 1.3], ["slidedown", 0.9]], "pause": 0 }
+      ] },
+    { "title": "Lights out", "music": "dreamy", "short": { "title": "They broke Christmas... then THIS happened", "description": "It was not a car. It was not a drum. It was better." },
+      "beats": [
+        { "id": "bump", "dur": 1.1, "pop": "CRASH!", "sfx": [["bigboom", 0.1, 1.5], ["splat", 0.15]], "pause": 0 },
+        { "id": "click", "dur": 1.3, "pop": "CLICK!", "sfx": [["zap", 0, 0.7], ["clonk", 0.35]], "pause": 0.4 },
+        { "id": "sorry", "who": "klonk", "say": "I broke Christmas. I am *sorry*.", "pause": 0.4 },
+        { "id": "brr", "who": "tumbo", "say": "I am a little bit *cold*.", "pause": 0.4 },
+        { "id": "over", "who": "gerda", "say": "Everybody. In the *sock*.", "pause": 0.2 },
+        { "id": "pops", "dur": 2.1, "pop": "POP!|POP!|POP!|POP!", "sfx": [["pop", 0.1, 1.5], ["pop", 0.45, 1.5], ["pop", 0.8, 1.5], ["pop", 1.15, 1.5], ["twinkle", 1.4]] },
+        { "id": "fits", "who": "tumbo", "say": "It fits *all* of us!" },
+        { "id": "warm", "who": "zinka", "say": "And Klonk makes it *warm!*", "pause": 0.3 },
+        { "id": "boom", "who": "tumbo", "signature": true, "pause": 0 },
+        { "id": "wow", "dur": 1.6, "pop": "WOW!", "sfx": [["twinkle", 0, 1.3], ["tada", 0.1]] },
+        { "id": "best", "who": "klonk", "say": "Best present... *ever!*", "pause": 0.5 }
+      ] },
+    { "title": "Thump", "music": "sneaky",
+      "beats": [
+        { "id": "thump1", "dur": 1.0, "pop": "THUMP!", "sfx": [["bigboom", 0, 1.3]] },
+        { "id": "what", "who": "zinka", "say": "What was *that?*", "pause": 0.2 },
+        { "id": "thump2", "dur": 1.5, "pop": "THUMP!", "sfx": [["bigboom", 0.1, 1.7]], "pause": 0.2 },
+        { "id": "gran1", "who": "narrator", "say": "Merry *Christmas*, my little ones!", "speed": 0.85, "pause": 0.2 },
+        { "id": "granny", "who": "tumbo", "say": "*Grandma!*", "pause": 0.2 },
+        { "id": "gran2", "who": "narrator", "say": "Do you like my *sock?*", "speed": 0.85, "pause": 0.6 },
+        { "id": "used", "who": "gerda", "say": "So... it is a *used* sock.", "pause": 0.2 },
+        { "id": "sniff", "dur": 1.8, "sfx": [["crickets", 0, 1.5]], "pause": 0.1 },
+        { "id": "cozy", "who": "zinka", "say": "Still *cozy!*", "pop": "COZY!", "sfx": [["tada", 0.2], ["cheer", 0.3, 0.8]], "pause": 0.6 }
+      ] }
+  ]
+}

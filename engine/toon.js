@@ -247,12 +247,13 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   }
 
   // ------------------------------------------------------------ light
-  /** light('day'|'sunset'|'night'|'show', extent): bright and candy-coloured; extent = half-size of the shadowed area (raise it for a giant Tumbo) */
+  /** light('day'|'sunset'|'night'|'show', extent) -> { dim(k) }: bright and candy-coloured; extent = half-size of the shadowed area (raise it for a giant Tumbo) */
   function light(time = 'day', extent = 22) {
     const [sunK, hemiK, sun, sky] = { day: [2.9, 2.0, 0xfff2da, 0xe8f4ff], sunset: [2.6, 1.9, 0xffc890, 0xe0d0ff], night: [1.5, 1.7, 0xbccbff, 0xa9b4ff], show: [2.8, 1.8, 0xffffff, 0xd8ccff] }[time];
     const l = kit.lights({ extent, shadowSize: 1536, sun: [9, 17, 15], intensity: sunK }); l.dir.color.set(sun); l.hemi.color.set(sky); l.hemi.groundColor.set(0xb59f94); l.hemi.intensity = hemiK;
     const back = new THREE.DirectionalLight({ day: 0xffc7e6, sunset: 0xff8fb0, night: 0x7fa0ff, show: 0xc78bff }[time], time === 'night' ? 1.6 : 1.9); back.position.set(-12, 9, -14); scene.add(back); // glow from behind, separates figures from the background
-    felt.rimColor.value.set({ day: 0xffe7cf, sunset: 0xffb98a, night: 0x9fb8ff, show: 0xe0b8ff }[time]); return l;
+    felt.rimColor.value.set({ day: 0xffe7cf, sunset: 0xffb98a, night: 0x9fb8ff, show: 0xe0b8ff }[time]);
+    const base = [l.dir, l.hemi, back].map(q => [q, q.intensity]); l.dim = (k) => base.forEach(([q, v]) => { q.intensity = v * k; }); return l; // dim(0..1) every frame: power cut
   }
 
   // ------------------------------------------------------------ sets
@@ -267,9 +268,9 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   const ground = (color, r = 160) => { const m = mesh(new THREE.CircleGeometry(r, 48), M(color, { roughness: .95 }), [0, 0, 0], [1, 1, 1], [-Math.PI / 2, 0, 0]); m.castShadow = false; return m; };
   const SETS = {
     /** Wobbleton square: cobbled plaza, crooked mushroom / acorn / dome houses on terraced hills, lantern strings. Characters act around z = 0.
-     *  time: day | sunset | night; winter: snow + a big Christmas tree. Call set.update(t) (balloons, smoke, snow) */
+     *  time: day | sunset | night; winter: snow + a big Christmas tree (lit at night). set.lights(0..1) switches windows, lanterns and tree off and on. Call set.update(t) (balloons, smoke, snow) */
     town({ time = 'day', winter = false } = {}) {
-      const night = time === 'night', haze = { day: 0xd9ecf5, sunset: 0xffc9a3, night: 0x3b3f86 }[time], ink = night ? .62 : 1, C = (c) => new THREE.Color(c).multiplyScalar(ink);
+      const lamps = [], lamp = (m, k) => { const q = m.material ?? m; lamps.push([q, k ?? q.emissiveIntensity, q.color.clone()]); return m; }, night = time === 'night', haze = { day: 0xd9ecf5, sunset: 0xffc9a3, night: 0x3b3f86 }[time], ink = night ? .62 : 1, C = (c) => new THREE.Color(c).multiplyScalar(ink);
       const lawn = winter ? C(0xf3f7ff) : C(0x7fc79a), g = group([0, 0, 0], ground(lawn));
       // plaza: rings of cobbles
       const plaza = mesh(new THREE.CylinderGeometry(9.6, 9.8, .1, 72), M(C(winter ? 0xcfd6ea : 0xc79a86)), [0, .0, 0]), cob = [];
@@ -295,9 +296,9 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
       [[-15.5, -8.5, 1.6], [-10.2, -11.2, 1.75], [-4.6, -13.2, 1.6], [1.2, -14, 1.85], [6.9, -12.8, 1.55], [12.2, -10.6, 1.8], [17.4, -7.6, 1.6], [-21, -5, 1.7], [23, -4, 1.7]].forEach(([x, z, q], i) => put(x, z, i + 1, q));
       for (let i = 0; i < 34; i++) { const a = (i * 2.399) % 2.5 - 1.25, R = 22 + 26 * rand(i, 31); put(Math.sin(a) * R * 1.15, -Math.cos(a) * R + 2, i + 60, 1.35 + .5 * rand(i, 32)); }
       const glow = { emissive: 0xffb347, emissiveIntensity: night ? .75 : time === 'sunset' ? .45 : .06 };
-      g.add(inst(wallG, walls), ...roofs.map((l, i) => inst(roofG[i], l, { side: THREE.DoubleSide })), noShadow(inst(dot, dots)), noShadow(inst(sph, frames)), noShadow(inst(sph, win, glow)), noShadow(inst(sph, doors)), inst(new THREE.CylinderGeometry(1, 1.15, 1, 12), chim));
+      g.add(inst(wallG, walls), ...roofs.map((l, i) => inst(roofG[i], l, { side: THREE.DoubleSide })), noShadow(inst(dot, dots)), noShadow(inst(sph, frames)), lamp(noShadow(inst(sph, win, glow))), noShadow(inst(sph, doors)), inst(new THREE.CylinderGeometry(1, 1.15, 1, 12), chim));
       // lanterns on curly posts + a bunting of bulbs between them
-      const posts = [-13.5, -7.9, 7.9, 13.5].map((x, i) => [x, -6.2 + Math.abs(x) * .18]), bulbs = []; posts.forEach(([x, z]) => g.add(cyl(.09, 4.2, M(C(0x5b4a78)), [x, 2.1, z]), ball(.36, M(0xffe6a0, { plain: true, emissive: 0xffb640, emissiveIntensity: night ? 1.4 : .35 }), [x, 4.4, z], [1, 1.15, 1]), cone(.42, .35, M(C(0x5b4a78)), [x, 4.92, z])));
+      const posts = [-13.5, -7.9, 7.9, 13.5].map((x, i) => [x, -6.2 + Math.abs(x) * .18]), bulbs = []; posts.forEach(([x, z]) => g.add(cyl(.09, 4.2, M(C(0x5b4a78)), [x, 2.1, z]), lamp(ball(.36, M(0xffe6a0, { plain: true, emissive: 0xffb640, emissiveIntensity: night ? 1.4 : .35 }), [x, 4.4, z], [1, 1.15, 1])), cone(.42, .35, M(C(0x5b4a78)), [x, 4.92, z])));
       for (let k = 0; k < 3; k++) { const [a, b] = [posts[k], posts[k + 1]], n = k === 1 ? 26 : 10; for (let i = 1; i < n; i++) { const u = i / n; bulbs.push({ p: [lerp(a[0], b[0], u), 4.3 - (k === 1 ? 5.2 : 3) * .35 * 4 * u * (1 - u) * .8, lerp(a[1], b[1], u) - (k === 1 ? 1.2 : 0) * 4 * u * (1 - u)], s: [.12, .15, .12], c: [0xff7f9d, 0xffd45e, 0x7fe0d0, 0xb79bff][i % 4] }); } }
       if (!winter) g.add(inst(dot, bulbs, { emissive: 0xffffff, emissiveIntensity: night ? .5 : .08 }));
       // round bushes and curly trees
@@ -311,12 +312,12 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
       let snowfall = () => {};
       if (winter) {
         const T4 = [[3.1, 2.9, 1.9], [2.5, 2.7, 3.6], [1.85, 2.4, 5.2], [1.2, 2.1, 6.7]], pine = L([[1, -.5], [.93, -.42], [.55, -.05], [.22, .32], [.001, .5]], 32), tree = group([0, 0, -7.6], cyl(.42, 1.2, M(0x8a5a46), [0, .5, 0]), inst(pine, T4.map(([r, h, y], i) => ({ p: [0, y, 0], s: [r, h, r], c: [0x1f8f78, 0x269a7c, 0x2fa682, 0x3bb38a][i] })), { side: THREE.DoubleSide }), inst(pine, T4.map(([r, h, y]) => ({ p: [0, y + h * .26, 0], s: [r * .5, h * .5, r * .5], c: 0xffffff })), { side: THREE.DoubleSide }));
-        const star = props.star(); star.position.set(0, 8.35, 0); tree.add(star, inst(sph, Array.from({ length: 44 }, (_, i) => { const l = T4[i % 4], a = i * 2.4, k = .55 + .42 * rand(i, 2); return { p: [Math.cos(a) * l[0] * k, l[2] - l[1] * (.5 - .55 * (1 - k) * 1.2), Math.sin(a) * l[0] * k], s: [.18, .18, .18], c: [0xff5d73, 0xffcf4a, 0x6fd0e8, 0xc58bff][i % 4] }; }), { emissive: 0xffffff, emissiveIntensity: .1 }));
+        const star = props.star(); star.position.set(0, 8.35, 0); if (night) star.traverse(o => { if (o.material) { o.material.emissiveIntensity = .9; lamp(o); } }); tree.add(star, (night ? lamp : (m) => m)(inst(sph, Array.from({ length: night ? 90 : 44 }, (_, i) => { const l = T4[i % 4], a = i * 2.4, k = .55 + .42 * rand(i, 2); return { p: [Math.cos(a) * l[0] * k, l[2] - l[1] * (.5 - .55 * (1 - k) * 1.2), Math.sin(a) * l[0] * k], s: [.18, .18, .18], c: [0xff5d73, 0xffcf4a, 0x6fd0e8, 0xc58bff][i % 4] }; }), night ? { emissive: 0xffb050, emissiveIntensity: .75 } : { emissive: 0xffffff, emissiveIntensity: .1 })));
         const snow = kit.particles(420, { radius: .06, material: M(0xffffff, { plain: true, emissive: 0xffffff, emissiveIntensity: .5 }) }); g.add(tree, snow);
         snowfall = (t) => { snow.begin(); for (let i = 0; i < 420; i++) { const y = 14 * (1 - kit.fract(t * (.07 + .05 * rand(i, 3)) + rand(i, 1))); snow.push((rand(i, 2) - .5) * 34 + Math.sin(t + i) * .4, y, 7 - 24 * rand(i, 4), .6 + rand(i, 5)); } snow.end(); star.rotation.y = t; };
       }
       const update = (t) => { loons.forEach(([b, y], i) => { b.position.y = y + Math.sin(t * .5 + i * 2) * .7; b.rotation.y = t * .15; }); puffs.begin(); spots.forEach(([x, y, z], i) => { for (let j = 0; j < 4; j++) { const u = kit.fract(t * .22 + j / 4 + rand(i, 1)); puffs.push(x + u * .9 + .15 * Math.sin(t + i + j), y + u * 2.4, z, (.4 + 1.3 * u) * (1 - ramp(u, .7, 1))); } }); puffs.end(); snowfall(t); };
-      return { group: g, update, fog: new THREE.Fog(haze, 26, 105), sky: { day: ['#6fb7ea', '#ffeedd'], sunset: ['#6b5bd0', '#ffc9a3'], night: ['#17184a', '#5a52a8'] }[time] };
+      return { group: g, update, lights: (k) => lamps.forEach(([m, v, c]) => { m.emissiveIntensity = v * k; m.color.copy(c).multiplyScalar(.22 + .78 * Math.min(1, k)); }), fog: new THREE.Fog(haze, 26, 105), sky: { day: ['#6fb7ea', '#ffeedd'], sunset: ['#6b5bd0', '#ffc9a3'], night: ['#17184a', '#5a52a8'] }[time] };
     },
     /** soft hills, flowers and trees */
     meadow() {
@@ -393,6 +394,32 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
     /** lumpy snowball with twigs in it so you can see it roll; origin = centre, radius 1 (set .scale, and .rotation.z = -distance / radius) */
     snowball: () => { const sn = snowM(), g = group([0, 0, 0], ball(.97, sn)); for (let i = 0; i < 26; i++) { const y = 1 - 2 * (i + .5) / 26, a = i * 2.4, q = Math.sqrt(1 - y * y), r = .3 + .1 * rand(i, 61); g.add(ball(r, sn, [Math.cos(a) * q * .7, y * .7, Math.sin(a) * q * .7])); }
       const w = M(0x7a4f38), lf = M(0x47b39a); for (let i = 0; i < 7; i++) { const a = i * 2.4, y = .8 - i * .26, q = Math.sqrt(1 - y * y), c = capsule(.03, .3, i % 2 ? w : lf, [Math.cos(a) * q, y, Math.sin(a) * q]); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(Math.cos(a) * q, y, Math.sin(a) * q).normalize()); g.add(c); } return g; },
+    /** striped knitted sock, opening up, toe towards +x, sole on y = 0. g.shape({ h: leg height, r: leg radius, rz: depth ratio, foot, rf: foot radius, puff 0..1 }) every frame:
+     *  limp, sack: true = wide tub for the whole cast, blown up like a balloon (rotation.z = PI: opening down, origin = the heel end), a car (rotation.z = PI / 2) or a sack for everybody */
+    sock: ({ a = 0xe4405a, b = 0xfff3e0, c = 0x2fa37c } = {}) => {
+      const NL = 24, NA = 8, NF = 14, N = NL + NA + NF, V = 48, n = N * 2 * (V + 1), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), idx = [], geo = new THREE.BufferGeometry(), C = [a, b, c].map(q => new THREE.Color(q));
+      for (let i = 0; i < N; i++) { const q = i < 4 ? C[1] : i >= NL && i < NL + NA ? C[2] : i >= N - 5 ? C[2] : C[(i >> 1) % 2 ? 1 : 0]; for (let e = 0; e < 2; e++) for (let j = 0; j <= V; j++) { const k = (i * 2 + e) * (V + 1) + j; q.toArray(col, k * 3); if (!e && j < V) { const d = k + V + 1; idx.push(k, k + 1, d, k + 1, d + 1, d); } } }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setIndex(idx);
+      const m = mesh(geo, M(0xffffff, { vertexColors: true, side: THREE.DoubleSide, roughness: .95 })), g = group([0, 0, 0], m); m.frustumCulled = false;
+      g.shape = ({ h = 4.2, r = 1.25, rz = 1, foot = 2.6, rf = .95, puff = 0, sack = false } = {}) => {
+        const q = Math.max(.35, r * .5), top = rf + q, line = (u) => { if (sack) { // straight tub down to the ground, the foot comes out of its side
+            if (u <= NL) { const y = h * (1 - u / NL), c = .9, d = Math.max(0, c - y); return [0, y, 1, 0, (r - c + Math.sqrt(c * c - d * d)) * (u <= 4 ? 1.05 : 1 + .02 * Math.sin(u * 1.9))]; }
+            if (u <= NL + NA) return [r - 1.6, rf, 0, 1, rf * (u - NL) / NA]; }
+          // u in rings -> centre x, y, normal x, y, radius
+          if (u <= NL) { const v = u / NL, cuff = u <= 4 ? 1.09 : 1; return [0, lerp(Math.max(h, top + .1), top, v), 1, 0, r * cuff * (1 + .55 * puff * Math.sin(Math.PI * v) + (1 - puff) * .035 * Math.sin(u * 1.9) * (u > 4 ? 1 : 0))]; }
+          if (u <= NL + NA) { const v = (u - NL) / NA, w = Math.PI * (1 + v / 2); return [q + q * Math.cos(w), top + q * Math.sin(w), Math.cos(w) * -1, Math.sin(w) * -1, lerp(r, rf, v)]; }
+          const v = (u - NL - NA) / NF, e = Math.max(0, (v - .62) / .38); return [sack ? lerp(r - 1.6, foot, v) : lerp(q, Math.max(foot, q + .4), v), rf, 0, 1, rf * (1 + .3 * puff * Math.sin(Math.PI * v)) * Math.sqrt(Math.max(0, 1 - e * e))]; };
+        for (let i = 0; i < N; i++) for (let e = 0; e < 2; e++) { const [x, y, nx, ny, R] = line(i + e + (e === 0 && i === 4 ? .001 : 0)); for (let j = 0; j <= V; j++) { const w = j / V * 6.28319, co = Math.cos(w), si = Math.sin(w), k = ((i * 2 + e) * (V + 1) + j) * 3, z = i < NL ? rz : lerp(rz, 1, Math.min(1, (i + e - NL) / NA));
+          pos[k] = x + nx * co * R; pos[k + 1] = y + ny * co * R; pos[k + 2] = si * R * z; const tip = i >= N - 4 ? (i + e - N + 5) / 5 : 0, l = Math.hypot(1, tip); nor[k] = (nx * co + tip) / l; nor[k + 1] = ny * co / l; nor[k + 2] = si / l; } }
+        for (const w of ['position', 'normal']) geo.attributes[w].needsUpdate = true; };
+      g.shape(); return g; },
+    /** wrapped present with ribbon and bow, w wide and h tall */
+    gift: ({ w = 2, h = 2, color = 0x7b62c4, ribbon = 0xffd23f } = {}) => { const R = M(ribbon, { roughness: .5 }), P = M(color), lid = group([0, h, 0], rbox(w + .24, h * .16, w + .24, .08, P), rbox(w * .2 + .08, h * .16 + .08, w + .42, .04, R), rbox(w + .42, h * .16 + .16, w * .2 + .08, .04, R), ...[-1, 1].map(s => mesh(new THREE.TorusGeometry(w * .15, w * .05, 12, 28), R, [s * w * .15, h * .19, 0], [1.25, .8, 1.5], [0, .3 * s, s * .5])), ball(w * .08, R, [0, h * .15, 0]));
+      const dots = []; for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) dots.push({ p: [(i - 2) * w * .21, h * (.14 + j * .22), w / 2 + .01], s: [w * .035, w * .035, .02], c: 0xffffff }); const g = group([0, 0, 0], rbox(w, h, w, .14, P, [0, h / 2, 0]), rbox(w * .2, h - .08, w + .1, .04, R, [0, h / 2, 0]), rbox(w + .1, h - .16, w * .2, .04, R, [0, h / 2, 0]), inst(sph, dots.filter(d => Math.abs(d.p[0]) > w * .12)), lid); g.lid = lid; return g; },
+    /** the leg of someone very, very big: bare mossy foot with toes, sole on y = 0, leg goes up out of the picture */
+    bigfoot: () => { const skin = M(0x2f9e8f), deep = M(0x1f6f73), nail = M(0x35506b), leg = mesh(new THREE.CylinderGeometry(2.3, 1.9, 17, 40, 8), skin, [0, 10, 0]), foot = ball(1, deep, [0, 1.15, 1.1], [2.35, 1.35, 3.1]); return group([0, 0, 0], leg, fur(leg, 2600, .75, { colors: [0x2f9e8f, 0x37b09b, 0x278a83, 0x45b596, 0x58c29a], salt: 31 }), foot, ...[-1.5, -.75, 0, .75, 1.5].map(x => ball(.62, deep, [x, .62, 3.75 - Math.abs(x) * .42])), ...[-1.5, -.75, 0, .75, 1.5].map(x => ball(.3, nail, [x, .85, 4.2 - Math.abs(x) * .42], [1, .7, .6]))); },
+    /** heap of snow, about 5 wide and 2.4 tall */
+    snowpile: () => { const sn = snowM(); return group([0, 0, 0], ...[[0, 0, 0, 2.1, 2.2], [-1.5, 0, .3, 1.5, 1.4], [1.6, 0, .2, 1.4, 1.5], [.4, 0, 1.0, 1.6, 1.3], [-.7, 0, -.8, 1.6, 1.6]].map(([x, y, z, r, h]) => ball(1, sn, [x, y, z], [r, h, r]))); },
     toast: () => group([0, 0, 0], rbox(.95, .85, .16, .08, M(0xb9702f)), rbox(.8, .7, .24, .07, M(0xf7cf8b))), // origin = centre; the same slice that pops out of Klonk
   });
   /** soft cloud of snow or dust that swells and vanishes: p.at(t, t0, [x,y,z], size) every frame */

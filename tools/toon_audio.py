@@ -59,6 +59,7 @@ SFX = {
     "tada": lambda: seq([(.4 * bell(523, .3, 9), 0), (.4 * bell(659, 1.1, 3), .16), (.4 * bell(784, 1.1, 3), .16), (.4 * bell(1046, 1.1, 3), .16)]),
     "sadhorn": lambda: seq([(.28 * np.sign(sweep(lambda u, f=f: f * (1 + .012 * np.sin(u * 30)), d)) * .6, a) for f, d, a in [(233, .3, 0), (220, .3, .34), (207, .3, .68), (196, .8, 1.02)]]),
     "cheer": lambda: lowpass(noise(1.8, 7), 5) * np.sin(np.pi * np.linspace(0, 1, int(1.8 * SR))) * .9,
+    "pfft": lambda: 1.1 * lowpass(noise(1.8, 8), 3) * (.55 + .45 * np.sign(np.sin(2 * np.pi * np.cumsum(38 + 26 * np.sin(tt(1.8) * 9)) / SR))) * np.linspace(1, .25, int(1.8 * SR)),
     "twinkle": lambda: seq([(.25 * bell(f, .5, 7), i * .07) for i, f in enumerate([1047, 1319, 1568, 2093, 2637])]),
 }
 sfx_cache = {}
