@@ -1,0 +1,42 @@
+{
+  "slug": "santa-trap",
+  "title": "The Santa Trap",
+  "shorts": [
+    {
+      "n": 1,
+      "file": "santa-trap_short1.mp4",
+      "chapter": "The cookie trap",
+      "term": null,
+      "duration": 17.66,
+      "title": "She wants to catch SANTA #Shorts",
+      "description": "One basket. One cookie. One very bad idea.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 2,
+      "file": "santa-trap_short2.mp4",
+      "chapter": "Got him!",
+      "term": null,
+      "duration": 14.87,
+      "title": "Something BIG is in the trap #Shorts",
+      "description": "It is big. It likes cookies. Is it Santa?\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 3,
+      "file": "santa-trap_short3.mp4",
+      "chapter": "A better trap",
+      "term": null,
+      "duration": 19.44,
+      "title": "Do NOT touch the red one #Shorts",
+      "description": "He touched the red one.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 4,
+      "file": "santa-trap_short4.mp4",
+      "chapter": "Shhh!",
+      "term": null,
+      "duration": 17.85,
+      "title": "She waited ALL night to see Santa #Shorts",
+      "description": "Do not blink. Do not sleep. Do NOT sleep.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    }
+  ]
+}
