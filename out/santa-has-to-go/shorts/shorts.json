@@ -1,0 +1,42 @@
+{
+  "slug": "santa-has-to-go",
+  "title": "Santa Has to GO!",
+  "shorts": [
+    {
+      "n": 1,
+      "file": "santa-has-to-go_short1.mp4",
+      "chapter": "Is he here yet?",
+      "term": null,
+      "duration": 16.38,
+      "title": "Something is STUCK in the chimney #Shorts",
+      "description": "They waited all night for this.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 2,
+      "file": "santa-has-to-go_short2.mp4",
+      "chapter": "Pull!",
+      "term": null,
+      "duration": 16.77,
+      "title": "How do you get Santa OUT of a chimney? #Shorts",
+      "description": "Three, two, one... pull!\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 3,
+      "file": "santa-has-to-go_short3.mp4",
+      "chapter": "Just one thing",
+      "term": null,
+      "duration": 20.8,
+      "title": "Do NOT show him the waterfall #Shorts",
+      "description": "He only wants one thing. Nobody is listening.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 4,
+      "file": "santa-has-to-go_short4.mp4",
+      "chapter": "Which door?",
+      "term": null,
+      "duration": 18.98,
+      "title": "Santa opened the WRONG door #Shorts",
+      "description": "Three doors. Not much time.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    }
+  ]
+}
