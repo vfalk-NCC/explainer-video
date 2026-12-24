@@ -110,7 +110,7 @@ import { createToon } from '/engine/toon.js';
 export default function build(ctx) {
   const { T, kit } = ctx, toon = createToon(ctx), { tumbo, zinka, klonk, gerda } = toon.cast;
   toon.light('day');                                   // day | sunset | night | show ; 2nd argument = shadow area, raise for a giant
-  const town = toon.set('town', { winter: true });     // town {time, winter} | meadow | arena
+  const town = toon.set('town', { winter: true });     // town {time, winter} | meadow | arena | livingroom (Christmas room: .fire, .tree, .doors[i].open(k), .morning(on))
   const ball = toon.prop('ball', { r: .8 });           // ball button crate cake balloon sign star
   return { update(t) {
     town.update(t);                                    // town: smoke, balloons, snow; arena.update(t, excitement 0..1)
@@ -126,7 +126,7 @@ export default function build(ctx) {
 ```
 - **Pure function of t**: no `Math.random`, `Date` or stored state; use `kit.rand(i, salt)`, `kit.ramp(t, a, b, ease)`, `kit.keys`, `kit.fract`. Time only via `T.start/end/dur/at(id)`.
 - **`pose(t, {...})` every frame** for everyone on screen; whoever is not posed is hidden. Options: `pos`, `face` (degrees, 0 = camera, 90 = right), `scale, mood, look [x,y],
-  arms, walk, hop, squash, lean, roll, headYaw, headTilt`; Klonk `toast` 0..1, Gerda `neck` 0..3. Moods: happy angry scared sad smug surprised deadpan sleepy.
+  arms, walk, hop, squash, lean, roll, headYaw, headTilt`; `legs: [[out,fwd],[out,fwd]]`; guest star `toon.cast.santa`; Klonk `toast` 0..1, Gerda `neck` 0..3. Moods: happy angry scared sad smug surprised deadpan sleepy.
   Arms: up hips wave reach flap or `[[out, fwd], [out, fwd]]` in degrees. Lip sync, blinking, breathing and signature animation are automatic.
 - **Everyone reacts, always**: set mood + look for the listeners too. A cut to a reaction is half the joke.
 - Motion: `toon.jump` (anticipation, arc, landing squash), `toon.walk(t, t0, t1, a, b, {stride})`, `toon.burst(n).at(t, t0, pos)` (confetti, crumbs, snow). Anticipate, exaggerate, squash on impact, `shake` 1-3 in `toon.frame`.
