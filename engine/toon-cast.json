@@ -4,7 +4,16 @@
   "voice": "af_jessica",
   "speed": 1.02,
   "pitch": 1.2,
-  "color": "#ffffff"
+  "color": "#ffffff",
+  "act": {
+   "voice": {
+    "af_heart": 0.6,
+    "af_bella": 0.4
+   },
+   "refPitch": 1.12,
+   "pitch": 1.04,
+   "audition": "Once upon a time, in a very silly town, something HUGE was about to happen! Can you guess? Ooh, listen!"
+  }
  },
  "tumbo": {
   "name": "Tumbo",
@@ -12,12 +21,41 @@
   "speed": 0.95,
   "pitch": 1.7,
   "color": "#5fe0d0",
-  "size": [3.7, 5.2],
+  "size": [
+   3.7,
+   5.2
+  ],
   "signature": {
-   "spoken": "Boom! Bah! Boomp!",
-   "pop": "BOOM-BA-BOOMP!",
+   "spoken": "Hugga, hugga... boomp!",
+   "pop": "HUGGA-HUGGA-BOOMP!",
    "speed": 0.72,
-   "sfx": [["boom", 0.04], ["boom", 0.33], ["bigboom", 0.57]]
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ],
+    [
+     "boom",
+     0.37
+    ],
+    [
+     "bigboom",
+     0.74
+    ]
+   ],
+   "feel": "excited",
+   "move": "drum the belly twice, then bump bellies with a friend"
+  },
+  "act": {
+   "voice": {
+    "am_fenrir": 0.5,
+    "am_puck": 0.5
+   },
+   "refPitch": 1.04,
+   "pitch": 1.04,
+   "speed": 0.95,
+   "ex": 1.0,
+   "audition": "Oh! Hello, little friend! Ooh, I love hugs! Come here! Oops. Oh no. Was that your house? I am so, so sorry!"
   }
  },
  "zinka": {
@@ -26,12 +64,42 @@
   "speed": 1.12,
   "pitch": 1.45,
   "color": "#ffd93b",
-  "size": [1.5, 1.9],
+  "size": [
+   1.5,
+   1.9
+  ],
   "signature": {
-   "spoken": "Zinka, zinka, zap!",
-   "pop": "ZINKA-ZINKA-ZAP!",
+   "spoken": "Zoomy, zoomy... zink!",
+   "pop": "ZOOMY-ZOOMY-ZINK!",
    "speed": 0.95,
-   "sfx": [["zip", 0], ["zip", 0.25], ["zap", 0.6]]
+   "sfx": [
+    [
+     "zip",
+     0.02
+    ],
+    [
+     "zip",
+     0.33
+    ],
+    [
+     "zap",
+     0.72
+    ]
+   ],
+   "feel": "excited",
+   "move": "run on the spot, then freeze with both arms straight up"
+  },
+  "act": {
+   "voice": {
+    "af_nova": 0.4,
+    "af_bella": 0.6
+   },
+   "refPitch": 1.3,
+   "refSpeed": 1.1,
+   "pitch": 1.2,
+   "speed": 1.08,
+   "ex": 1.15,
+   "audition": "Woo hoo! Come on, come on! Let's GO! I'm the fastest! Ha ha! You can't catch me! Hurry up, slow pokes!"
   }
  },
  "klonk": {
@@ -41,12 +109,41 @@
   "pitch": 1.35,
   "gain": 0.85,
   "color": "#ff8a5c",
-  "size": [2.1, 2.9],
+  "size": [
+   2.1,
+   2.9
+  ],
   "signature": {
-   "spoken": "Klonk, klonk! Ding!",
-   "pop": "KLONK-KLONK... DING!",
+   "spoken": "Blip! Blop! Toast!",
+   "pop": "BLIP-BLOP-TOAST!",
    "speed": 0.75,
-   "sfx": [["clonk", 0.02], ["clonk", 0.41], ["ding", 0.66]]
+   "sfx": [
+    [
+     "clonk",
+     0.0
+    ],
+    [
+     "clonk",
+     0.3
+    ],
+    [
+     "ding",
+     0.63
+    ]
+   ],
+   "feel": "excited",
+   "move": "poke left, poke right, then jump up like toast"
+  },
+  "act": {
+   "voice": {
+    "am_echo": 0.5,
+    "am_liam": 0.5
+   },
+   "refPitch": 1.12,
+   "pitch": 1.06,
+   "robot": 0.22,
+   "ex": 1.05,
+   "audition": "Aha! I have a great idea! It is a BRILLIANT idea! Watch this! Oh no. Oops! That was not the plan!"
   }
  },
  "gerda": {
@@ -55,12 +152,42 @@
   "speed": 0.92,
   "pitch": 1.22,
   "color": "#ff9ccf",
-  "size": [2.0, 4.3],
+  "size": [
+   2.0,
+   4.3
+  ],
   "signature": {
-   "spoken": "Mmm, hmm. Nope!",
-   "pop": "MM-HMM... NOPE!",
+   "spoken": "Nope... a doodle... no!",
+   "pop": "NOPE-A-DOODLE-NO!",
    "speed": 0.7,
-   "sfx": [["stretch", 0.05], ["boing", 0.63]]
+   "sfx": [
+    [
+     "stretch",
+     0.02
+    ],
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "boing",
+     0.7
+    ]
+   ],
+   "feel": "deadpan",
+   "move": "wag a finger, stretch the neck, then turn the head away"
+  },
+  "act": {
+   "voice": {
+    "bf_emma": 0.5,
+    "bf_isabella": 0.5
+   },
+   "refPitch": 1.04,
+   "refSpeed": 0.95,
+   "pitch": 1.05,
+   "speed": 0.95,
+   "ex": 0.8,
+   "audition": "Oh, dear. Really? Again? I told you, darlings. I told you! No. Absolutely not. Well... all right. Maybe."
   }
  },
  "santa": {
@@ -69,6 +196,18 @@
   "speed": 1.0,
   "pitch": 1.08,
   "color": "#ff6b6b",
-  "size": [3.0, 4.5]
+  "size": [
+   3.0,
+   4.5
+  ],
+  "act": {
+   "voice": {
+    "am_santa": 0.7,
+    "bm_george": 0.3
+   },
+   "refPitch": 1.0,
+   "pitch": 1.0,
+   "audition": "Ho, ho, ho! Merry Christmas, everybody! Oh my goodness. What a night! Has anybody seen my reindeer?"
+  }
  }
 }

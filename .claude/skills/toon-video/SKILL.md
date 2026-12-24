@@ -5,25 +5,29 @@ description: Create funny 3D cartoon videos for children (about 4-12 years) in t
 
 # Toon video
 
-An idea (or no idea at all: then invent one) becomes a finished cartoon on YouTube. All free and local: three.js characters, Kokoro
-voices, synthesised sound effects and music (nothing licensed, so no copyright claims). Rendered here in the session (720p, 30 fps), watched and approved by the user
+An idea (or no idea at all: then invent one) becomes a finished cartoon on YouTube. All free and local: three.js characters, acted
+voices (Chatterbox), synthesised sound effects and music (nothing licensed, so no copyright claims). Rendered here in the session (720p, 30 fps), watched and approved by the user
 in the chat, and only then sent to GitHub, which forwards the finished files to YouTube.
 
 **Always English**: speech, captions, titles, descriptions. Talk to the user in their own language.
-**Childlike voices and huge pop words** are the house style. Never switch them off.
+**Acted, childlike voices and huge pop words** are the house style. Never switch them off.
 
-## The four characters: in EVERY video, each making its signature sound at least once
+## The four characters: in EVERY video, each doing its catchphrase at least once
 Defined once in `engine/toon-cast.json` (voice, colours, sounds) and `engine/toon.js` (bodies). Never redesign them inside an episode.
 
-| Who | Looks | Personality = where the comedy comes from | Signature sound |
+| Who | Looks | Personality = where the comedy comes from | Catchphrase + the move that goes with it |
 |---|---|---|---|
-| **Tumbo** `tumbo` | huge walking moss hill: shaggy green fur, wooden antlers, a sprout and mushrooms on his head | Kind and gentle, does not realise how big he is. Sits on things. Helps too much. | **BOOM-BA-BOOMP!** (belly drum, the ground shakes) |
-| **Zinka** `zinka` | tiny fluffy purple speedster, yellow spikes, orange shoes | Zero patience. Starts before anyone has finished explaining. Brave, loud, always "winning". | **ZINKA-ZINKA-ZAP!** (spikes light up) |
-| **Klonk** `klonk` | orange toaster robot, blue hands, antenna | Has a "great idea" for everything. It pops up as toast. It is a terrible idea, and he is so proud. | **KLONK-KLONK... DING!** (toast pops) |
-| **Gerda** `gerda` | very tall pink bird, pearls, tiny hat | Deadpan. Has seen it all. Says no, is always right, secretly loves them. | **MM-HMM... NOPE!** (neck stretches, head shakes) |
+| **Tumbo** `tumbo` | huge walking moss hill: shaggy green fur, wooden antlers, a sprout and mushrooms on his head | Kind and gentle, does not realise how big he is. Sits on things. Helps too much. | **HUGGA-HUGGA-BOOMP!** Drum the belly twice, then jump with arms wide (the ground shakes) |
+| **Zinka** `zinka` | tiny fluffy purple speedster, yellow spikes, orange shoes | Zero patience. Starts before anyone has finished explaining. Brave, loud, always "winning". | **ZOOMY-ZOOMY-ZINK!** Run on the spot, then freeze with both arms straight up (spikes light up) |
+| **Klonk** `klonk` | orange toaster robot, blue hands, antenna | Has a "great idea" for everything. It pops up as toast. It is a terrible idea, and he is so proud. | **BLIP-BLOP-TOAST!** Poke left, poke right, jump up like toast (toast pops) |
+| **Gerda** `gerda` | very tall pink bird, pearls, tiny hat | Deadpan. Has seen it all. Says no, is always right, secretly loves them. | **NOPE-A-DOODLE-NO!** Wag a finger, then turn away, hands on hips (neck stretches, head shakes) |
 
-The signature sound is a **punchline or turning point**, not a greeting: Klonk's DING starts the trouble, Gerda's NOPE comes one second
-before it goes wrong, Zinka's ZAP is the panic, Tumbo's BOOMP finishes (or accidentally solves) everything. Children wait for them.
+A catchphrase is three beats and one move, so a 5-year-old can copy it in the playground after one viewing. It is always the same recording
+(`engine/catchphrases/<who>.wav`): **never re-voice, re-word or shorten it**. Show the whole body when it comes, so the move can be copied, and let it
+come back 2-3 times in an episode for one of the four; now and then a wrong character tries it and fails (comedy, and it teaches the phrase).
+
+It is a **punchline or turning point**, not a greeting: Klonk's TOAST starts the trouble, Gerda's NO comes one second
+before it goes wrong, Zinka's ZINK is the panic, Tumbo's BOOMP finishes (or accidentally solves) everything. Children wait for them.
 `tools/toon_audio.py` refuses a script where any of the four is missing.
 A calm narrator (`narrator`) may open with one line ("In this town...") and close; the characters do the talking.
 
@@ -32,7 +36,36 @@ Everything is original. Never copy characters, names, catchphrases or logos from
 
 **The Wobbleton look** (the user asked for better graphics that do not resemble other channels): plush fur, felt surfaces, warm light with a glow along the
 silhouettes, soft haze, crooked mushroom and acorn houses round a cobbled plaza. No blocky figures, no plain box houses, no flat plastic. New things are
-built the same way: `toon.M(color)` for soft material, `fur()` for anything alive, rounded and slightly crooked shapes.
+built the same way: `toon.M(color)` for soft material, `toon.mat(kind, color)` for shiny ones, `fur()` for anything alive, rounded and slightly crooked shapes.
+
+## The look: nine techniques, in EVERY video
+The user asked for all of these. The engine (`engine/look.js`, `engine/toon.js`) switches most of them on by itself; the last column is what each scene must still do. `videos/toon-look/scene.js` shows all nine: copy from it.
+
+| Technique | Automatic | Do this in the scene |
+|---|---|---|
+| **Bevel + subdivision** | `rbox`, `ball`, `cyl` and `toon.bevel(rTop, rBottom, h)` have rounded, finely divided edges | No raw `BoxGeometry` / `CylinderGeometry` on anything seen close up. Organic shape: `toon.smooth(geo, levels)` (Loop subdivision; coarse shape in, soft one out) |
+| **Procedural modelling** | Fur, houses, trees, cobbles, bricks, grain are generated from seeds | Build shapes from code: `toon.lathe([[r, y], ...], mat)` vases, bells, legs; `toon.tube(points, r, mat)` ropes, handles; `toon.warp(geo, fn)` crooked, dented; `toon.inst(geo, list)` with `kit.rand` for many varied copies |
+| **PBR materials** | Eyes and Klonk are glazed and reflect the surroundings | `toon.mat(kind, color)`: metal, brushed, gold, glaze, satin, gummy, ice, water. At least two kinds next to the felt `toon.M(color)`, so the picture has both soft and shiny things |
+| **Glass transmission** | Glass refracts what is behind it, the sky included | At least one glass object where the story allows: `toon.mat('glass')`, props `snowglobe`, `lantern`, `jar`, stream `bubbles`. Hide it (`visible = false`) in shots without it: glass costs render time |
+| **Emissive lighting** | Windows, lanterns, tree lights and candles shine | `toon.mat('glow', color, { k: 3 })` for things that shine, plus `toon.lamp(color, { power, reach, pos })` so they light what is near (at most 3, made at build time, dimmed with `.set(k)`, never hidden). `power` 5-10 close to objects, 20-30 for a room |
+| **Soft shadows** | Sharp at the feet, softer further away | Keep feet and props on the ground; set the shadow area in `toon.light(time, extent)` as tight as the action allows |
+| **Particle system** | Town snow and chimney smoke | A quiet stream in most scenes, a strong one at the climax: `toon.stream(kind).at(t, { from, to, pos, k })`: sparks embers magic dust snow smoke steam bubbles fountain petals; plus `burst` and `poof` |
+| **Depth of field** | Every shot focuses on `who` / `at` and blurs the background, close-ups most | A shot takes `focus: [x,y,z]`, `range` (sharp depth, metres) and `dof` (0 = everything sharp, 1 = normal, 1.5 = miniature). **Use `dof: 0` or a larger `range` when the joke is in the background** or a frame/window stands in front |
+| **Bloom + colour grading** | Bright things glow; each time of day has its own grade (`LOOKS` in `engine/look.js`) | Override for a mood: `toon.frame(t, { look: { bloom: 1.2, saturation: .8, tint: [1, .95, .9] } })` (also exposure, threshold, contrast, lift, gain, vignette). Faces must never glow away: if one does, lower `bloom` or the lamp |
+
+The look serves the joke: faces, mouths and pop words stay clear and sharp.
+
+## Voices: act, never read
+`tools/toon_voice.py` performs every line (Chatterbox, MIT licence, local and free), several takes per line, and keeps the liveliest one whose words are right.
+Each voice is invented (mixed and re-pitched synthetic voices). Never imitate a real person, an actor or a character from another show.
+- **Every spoken beat gets a `feel`**: normal excited shout scared sad angry sly whisper deadpan proud surprised sleepy. Two lines in a row rarely share one.
+  Gerda is mostly `deadpan` (her shouting once is an event). Tumbo is warm and gasps. Klonk is `proud` until it breaks. Zinka is `excited`, `angry` or `shout`.
+- **Noises inside a line**: `"spoken": "[gasp] Oh no!"` with [laugh] [chuckle] [gasp] [sigh] [groan] [sniff] [shush]. One or two per scene, never the same twice in a row.
+- **Write for the mouth, not the page**: short bursts, repeats and sounds ("Oh no. Oh no no no. OH NO!"), questions to the viewer ("Did YOU see it?"), one silly word per scene.
+  A line that would sound fine in a news bulletin is a bad line.
+- Extremes next to each other: whisper before the shout, silence before the punchline (`pause`).
+- The sound step prints what the speech recogniser heard; `!!` = the words are unclear: rephrase, or raise `"takes": 6`. Try one line: `.venv/bin/python tools/toon_voice.py zinka "We did it!" excited out/try.wav`.
+- Too shrill is worse than too calm: lower `pitch` in `act` in `engine/toon-cast.json` first.
 
 ## Formats
 - **Episode** (default): 16:9, 90-180 s, 4-6 chapters. Every chapter is a small complete gag; the best 2-4 get `"short"` and are cut
@@ -44,9 +77,10 @@ built the same way: `toon.M(color)` for soft material, `fur()` for anything aliv
 1. **Idea.** Read `videos/TOON-EPISODES.md`. Use the user's idea, or pick your own without asking; it must not repeat an earlier one.
    Test it: can you say it in one sentence that makes a 7-year-old laugh? Does each of the four want something *different* in it?
 2. **Script** -> `videos/<slug>/script.json`. Then `.venv/bin/python tools/toon_audio.py videos/<slug> --check`.
-3. **Sound** -> `.venv/bin/python tools/toon_audio.py videos/<slug>`. Lines are cached, so re-runs only voice what changed.
+3. **Sound** -> `.venv/bin/python tools/toon_audio.py videos/<slug>`. About 15 s per new line; lines are cached, so re-runs only voice what changed. Use a `feel` on every line.
 4. **Scene** -> `videos/<slug>/scene.js`. Start from `videos/toon-cast/scene.js`.
 5. **Stills.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 16x9,9x16`, 1-2 per beat, tile them and LOOK at both formats.
+   Look check: the speaker is in focus, no face or white area burnt out, glass and glow visible somewhere, nothing important lost in blur.
    Check: speaking character visible, nobody hidden behind another, no pop word over a face, feet on the ground, z-check clean.
    Also take 3-4 stills 0.15 s apart through every jump, throw and crash: that is where animation breaks.
 6. **Build** -> `tools/toon_build.sh <slug>`, in the background: voices, 720p/30 fps render in both formats, Shorts, thumbnail, titles. About 1 hour for a 1:40 episode.
@@ -90,7 +124,7 @@ questions asking for personal information, misleading titles. Falls are bouncy a
       "beats": [
         { "id": "open", "say": "In this town... *nobody* listens to Gerda.", "sfx": [["whoosh", 0]] },
         { "id": "idea", "who": "klonk", "signature": true },
-        { "id": "bigger", "who": "klonk", "say": "What if we make it *bigger*?", "pop": "BIGGER!" },
+        { "id": "bigger", "who": "klonk", "say": "Ooh! What if we make it... *bigger*?", "feel": "sly", "pop": "BIGGER!" },
         { "id": "nope", "who": "gerda", "signature": true, "pause": 0.7 },
         { "id": "crash", "dur": 1.4, "pop": "UH|OH!", "sfx": [["slidedown", 0], ["splat", "end", 1.3]] }
       ] }
@@ -100,7 +134,7 @@ questions asking for personal information, misleading titles. Falls are bouncy a
 - Beat: `id`; `who` (default narrator); `say` with `*key word*` highlighted; or `signature: true` (no `say`: voice, sound, animation and pop
   words come from the cast); or `dur` for silent action. `pop` = huge word(s), `|` shows them one after another (keep under 9 letters each).
   `pause` = silence after. `sfx` = `[name, at, volume]`, `at` = seconds into the beat, `"0.5x"` = halfway, `"end"`.
-  `spoken` = what the voice reads when the spelling misleads it (`"say": "Noooo!"`, `"spoken": "Nohh!"`). `speed`, `caption: false`.
+  `spoken` = what the voice reads when the spelling misleads it (`"say": "Noooo!"`, `"spoken": "Nohh!"`). `feel` = how it is acted (see Voices), `takes`, `caption: false`.
 - `tools/toon_audio.py --sfx-list` lists sounds and moods. New sound: add a line to `SFX` in that file.
 - `thumbAt` = a beat with a big pop word and a big face. `title` and `short.title`: at most 60 characters, honest, one word in capitals.
 
@@ -111,7 +145,7 @@ export default function build(ctx) {
   const { T, kit } = ctx, toon = createToon(ctx), { tumbo, zinka, klonk, gerda } = toon.cast;
   toon.light('day');                                   // day | sunset | night | show ; 2nd argument = shadow area, raise for a giant
   const town = toon.set('town', { winter: true });     // town {time, winter} | meadow | arena | livingroom (Christmas room: .fire, .tree, .doors[i].open(k), .morning(on))
-  const ball = toon.prop('ball', { r: .8 });           // ball button crate cake balloon sign star
+  const ball = toon.prop('ball', { r: .8 });           // ball button crate cake balloon sign star snowglobe lantern jar ... (list: `props` in engine/toon.js)
   return { update(t) {
     town.update(t);                                    // town: smoke, balloons, snow; arena.update(t, excitement 0..1)
     const j = toon.jump(t, T.start('crash'), T.start('crash') + .6, [0, 0, 0], [3, 0, 0], 2);

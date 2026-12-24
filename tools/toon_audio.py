@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 SR = 24000
 FPS = 30
 CAST = json.load(open(os.path.join(ROOT, "engine", "toon-cast.json")))
+from toon_voice import FEELS, available
 HEROES = [k for k, v in CAST.items() if v.get("signature")]
 
 
@@ -129,7 +130,7 @@ def expand(script):
             if b["who"] not in CAST: sys.exit(f'beat "{b["id"]}": unknown who "{b["who"]}" - use {", ".join(CAST)}')
             if b.get("signature"):
                 s = CAST[b["who"]].get("signature") or sys.exit(f'beat "{b["id"]}": {b["who"]} has no signature sound')
-                b.setdefault("say", s["pop"]); b["spoken"] = s["spoken"]; b["speed"] = s["speed"]; b["sfx"] = [[n, f"{at}x"] for n, at in s["sfx"]] + b.get("sfx", [])  # "0.4x" = 40 % into the line
+                b.setdefault("say", s["pop"]); b["spoken"] = s["spoken"]; b["speed"] = s["speed"]; b["recorded"] = os.path.join(ROOT, "engine", "catchphrases", b["who"] + ".wav"); b["sfx"] = [[n, f"{at}x"] for n, at in s["sfx"]] + b.get("sfx", [])  # "0.4x" = 40 % into the line
 
 def check(script):
     err, warn = [], []
@@ -143,11 +144,33 @@ def check(script):
         if not b.get("say") and not b.get("dur"): err.append(f'beat "{b["id"]}" needs "say" or "dur" (silent action)')
         n = len(re.sub(r"[*_]", "", b.get("say") or "").split())
         if n > 12 and not b.get("signature"): warn.append(f'beat "{b["id"]}": {n} words - keep lines to 12 or fewer for young ears')
+        if b.get("feel", "normal") not in FEELS: err.append(f'beat "{b["id"]}": unknown feel "{b["feel"]}" - use {", ".join(FEELS)}')
         if b.get("sfx"): [sfx(s[0]) for s in b["sfx"]]
     if not (script.get("youtube") or {}).get("title"): err.append('youtube.title is missing')
     if script.get("format") != "short" and not any(c.get("short") for c in script["chapters"]): warn.append('no chapter has "short" - no Shorts will be cut')
     return err, warn
 
+
+_actor = None
+def _start():
+    """one worker = one actor with its own copy of the voice models"""
+    global _actor
+    from tts import load_kokoro, trim
+    from toon_voice import Actor
+    k = []; _actor = Actor(CAST, lambda: k[0] if k else (k.append(load_kokoro()) or k[0]), trim)
+
+def _act(job):
+    import soundfile as sf
+    f, who, text, feel, takes = job; x, info = _actor.line(who, text, feel, takes); sf.write(f + ".part.wav", x, SR); os.replace(f + ".part.wav", f)
+    return f'  {who:<9}{feel:<10}{text[:56]:<58}{info}'
+
+def act_all(jobs):
+    """perform all new lines, two at a time"""
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing as mp
+    n = min(2, len(jobs)); os.environ["VOICE_THREADS"] = str(max(1, (os.cpu_count() or 4) // n)); print(f"  acting {len(jobs)} lines (about 15 s each) ...", flush=True)
+    with ProcessPoolExecutor(n, mp_context=mp.get_context("spawn"), initializer=_start) as ex:
+        for r in ex.map(_act, sorted(jobs, key=lambda j: "[" in j[2])): print(r, flush=True)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -170,16 +193,29 @@ def main():
         if not model: model.append(load_kokoro())
         return model[0]
 
+    acted = available()
+    if not acted: print("  !! the acting voices are missing: run ./setup.sh - using flat Kokoro voices for now")
+    text = lambda b: b.get("spoken") or re.sub(r"[*_]", "", b.get("say") or "")
+    def voice_file(b):
+        if b.get("recorded") and os.path.exists(b["recorded"]) and "act" in CAST[b["who"]]: return b["recorded"]  # catchphrase: the same recording in every video
+        c = CAST[b["who"]]; key = [text(b), b.get("feel", "normal"), b.get("takes", 3), c["act"]] if acted else [text(b), b.get("speed", c["speed"]), c]
+        return os.path.join(bdir, hashlib.sha1(json.dumps(key, sort_keys=True).encode()).hexdigest()[:12] + ".wav")
+    if acted:
+        jobs = {}
+        for b in (b for c in script["chapters"] for b in c["beats"] if text(b)):
+            f = voice_file(b)
+            if not os.path.exists(f): jobs[f] = (f, b["who"], text(b), b.get("feel", "normal"), b.get("takes", 3))
+        if jobs: act_all(list(jobs.values()))
+
     lead, gap, cgap, tail = (script.get(k, d) for k, d in [("leadIn", .15), ("gap", .16), ("chapterGap", .5), ("tail", 1.0)])
     T = {"beats": [], "chapters": []}; t = lead; voices, fx = [], []
     for ci, ch in enumerate(script["chapters"]):
         cs = t
         for bi, b in enumerate(ch["beats"]):
-            say = b.get("say") or ""; spoken = b.get("spoken") or re.sub(r"[*_]", "", say); env = []; dur = b.get("dur", 0)
+            say = b.get("say") or ""; spoken = text(b); env = []; dur = b.get("dur", 0)
             if spoken:
                 speed = b.get("speed", CAST[b["who"]]["speed"])
-                key = hashlib.sha1(json.dumps([spoken, speed, CAST[b["who"]]], sort_keys=True).encode()).hexdigest()[:12]
-                f = os.path.join(bdir, key + ".wav")
+                f = voice_file(b)
                 if os.path.exists(f): x = sf.read(f, dtype="float64")[0]
                 else: x = voice_line(kokoro, b["who"], spoken, speed, trim); sf.write(f, x, SR)
                 dur = max(dur, len(x) / SR); voices.append((t, x))

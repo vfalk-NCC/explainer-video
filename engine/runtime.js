@@ -80,7 +80,8 @@ function need(id) { if (!byId[id]) throw new Error(`Unknown beat id "${id}"`); r
 
 // ---------------------------------------------------------------- three
 const canvas = $('#gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: !TOON }); // log depth: no z-fighting flicker between near-coplanar faces (toons skip it: 2.5x faster, and they have no thin layers)
+const LOOK = TOON ? await import('./look.js') : null; if (LOOK) !qs.has('hard') && LOOK.softShadows(THREE); const LOOK_URL = JSON.parse(qs.get('look') || '{}'); // toons: soft shadows, bloom, depth of field, colour grade (engine/look.js)
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !TOON, alpha: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: !TOON }); // log depth: no z-fighting flicker between near-coplanar faces (toons skip it: 2.5x faster, and they have no thin layers)
 renderer.setPixelRatio(+(qs.get('scale') || 1)); // render.mjs --height 720: same layout, fewer pixels
 renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true;
@@ -89,6 +90,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
+const post = LOOK ? LOOK.createLook(THREE, renderer) : null;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, W / H, 0.5, 500);
 const kit = createKit(THREE, { scene, renderer, camera, W, H, orient: ORIENT });
@@ -318,7 +320,7 @@ function frame(t) {
     camera.updateProjectionMatrix();
     camera.lookAt(tgt);
   }
-  renderer.render(scene, camera);
+  if (post) post.render(scene, camera, { ...LOOK.LOOKS.day, ...out.look, ...LOOK_URL }, out.sky, cam?.focus); else renderer.render(scene, camera);
   drawSky(out.sky);
   drawCaption(t);
   drawPlate(t, out.plate);
