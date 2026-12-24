@@ -1,0 +1,42 @@
+{
+  "slug": "giant-sock",
+  "title": "One Giant Sock",
+  "shorts": [
+    {
+      "n": 1,
+      "file": "giant-sock_short1.mp4",
+      "chapter": "The huge present",
+      "term": null,
+      "duration": 27.16,
+      "title": "The BIGGEST present is... a WHAT? #Shorts",
+      "description": "They waited all year for this.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 2,
+      "file": "giant-sock_short2.mp4",
+      "chapter": "The race car",
+      "term": null,
+      "duration": 17.78,
+      "title": "They turned a SOCK into a race car #Shorts",
+      "description": "It has no brakes. It is a sock.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 3,
+      "file": "giant-sock_short3.mp4",
+      "chapter": "The sock balloon",
+      "term": null,
+      "duration": 19.67,
+      "title": "Gerda said NOPE. The sock said UP! #Shorts",
+      "description": "Warm toaster. Very big sock. What could go wrong?\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 4,
+      "file": "giant-sock_short4.mp4",
+      "chapter": "Lights out",
+      "term": null,
+      "duration": 20.92,
+      "title": "They broke Christmas... then THIS happened #Shorts",
+      "description": "It was not a car. It was not a drum. It was better.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    }
+  ]
+}
