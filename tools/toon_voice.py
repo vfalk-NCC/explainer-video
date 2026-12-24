@@ -106,6 +106,7 @@ class Actor:
     def line(s, who, text, feel="normal", takes=3, sound=False, log=print):
         """-> mono 24 kHz. sound=True: nonsense words (a catchphrase), judged on length and melody only"""
         if feel not in FEELS: raise SystemExit(f'unknown feel "{feel}" - available: {", ".join(FEELS)}')
+        text = re.sub(r"\b[A-Z]{2,}\b", lambda m: m[0].lower(), text)  # capitals get spelled out ("EVER" -> "E-bar"): loudness comes from the feel
         c = s.cast[who]["act"]; f = {**FEELS["normal"], **FEELS[feel]}; turbo = bool(TAG.search(text)); norm = lambda q: re.sub(r"[^a-z ]", "", TAG.sub("", q).lower()).split(); want = norm(text); best = None
         for i in range(takes + 3):
             m = s.model(turbo); play = m.perform(text, s.reference(who), float(np.clip(f["ex"] * c.get("ex", 1), .25, 1.4)), f["temp"], seed=1000 * i + len(text))
