@@ -19,7 +19,7 @@ export default function build(ctx) {
     zinka.pose(t, { pos: z.pos, squash: z.squash, look: look('zinka'), mood, arms, hop: cheer(3) });
     confetti.at(t, T.start('all'), [0, 4, 1]);
     const cam = toon.shots(t, [
-      { t: 0, who: ['tumbo', 'klonk', 'gerda'], size: 'wide', tilt: 9 },
+      { t: 0, who: ['tumbo', 'klonk', 'gerda'], size: 'mid', tilt: 7 },
       { t: T.start('t1'), who: 'tumbo', size: 'close', angle: 10 },
       { t: T.start('t2'), who: 'tumbo', size: 'mid', tilt: -2 },
       { t: T.start('z1') - .15, at: [P.zinka[0], 0, P.zinka[2]], width: 1.9, height: 2.1, size: 'mid' },

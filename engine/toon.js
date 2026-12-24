@@ -295,6 +295,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   function frame(t, out) {
     for (const w of Object.keys(cast)) if (!state[w]) cast[w].group.visible = false; else delete state[w];
     scene.fog = allSets.find(s => s.group.visible)?.fog ?? null; // haze follows the visible set
+    if (scene.fog && out.camera?.pos && out.camera.target) { const f = scene.fog, b = f.base ??= [f.near, f.far], x = Math.max(0, Math.hypot(...out.camera.pos.map((v, i) => v - out.camera.target[i])) - 14); f.near = b[0] + x; f.far = b[1] + x; } // a camera far away (wide shots in 9:16) must not fog the characters
     const sh = Math.max(shake, out.shake ?? 0); shake = 0;
     return { ...out, look: { ...(snowy && look === LOOKS.day ? LOOKS.snowday : look), ...out.look }, shake: sh, pops: [...popList.filter(p => t >= p.a && t < p.b).map(p => ({ ...p, p: ease.outBack(clamp((t - p.a) / .2)) * (t > p.b - .12 && !popList.some(q => q !== p && Math.abs(q.a - p.b) < .01) ? (p.b - t) / .12 : 1) })), ...(out.pops ?? [])] };
   }
