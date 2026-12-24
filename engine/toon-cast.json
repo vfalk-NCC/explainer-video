@@ -62,5 +62,13 @@
    "speed": 0.7,
    "sfx": [["stretch", 0.05], ["boing", 0.63]]
   }
+ },
+ "santa": {
+  "name": "Santa",
+  "voice": "am_santa",
+  "speed": 1.0,
+  "pitch": 1.08,
+  "color": "#ff6b6b",
+  "size": [3.0, 4.5]
  }
 }

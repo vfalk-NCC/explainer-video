@@ -1,0 +1,74 @@
+{
+  "style": "toon", "format": "episode", "title": "Santa Has to GO!", "music": "bouncy",
+  "youtube": {
+    "title": "Santa Has to GO! 🎅",
+    "description": "They waited ALL night for Santa. Now he is here... and he really, really needs the bathroom.\n\nA funny Christmas cartoon with Tumbo, Zinka, Klonk and Gerda.",
+    "tags": ["christmas cartoon", "santa cartoon", "funny cartoon", "cartoon for kids", "christmas eve", "3d animation", "Wobbleton"],
+    "thumbAt": "cross"
+  },
+  "chapters": [
+    { "title": "Is he here yet?", "music": "bouncy", "short": { "title": "Something is STUCK in the chimney", "description": "They waited all night for this." },
+      "beats": [
+        { "id": "coming", "who": "zinka", "say": "He is coming! *Santa* is coming!", "pop": "SANTA!", "sfx": [["squeak", 0.3], ["squeak", 1.1]] },
+        { "id": "hug", "who": "tumbo", "say": "I made him a *hug!*" },
+        { "id": "cocoa", "who": "klonk", "say": "I made him *cocoa*. Ten cups!" },
+        { "id": "nothing", "who": "gerda", "say": "I made him... *nothing*.", "pause": 0.4 },
+        { "id": "thump", "dur": 1.3, "pop": "THUMP!", "sfx": [["bigboom", 0.1, 1.3]] },
+        { "id": "roof", "who": "zinka", "say": "He is on the *roof!*", "pause": 0.2 },
+        { "id": "slide", "dur": 1.5, "pop": "WHEEE!", "sfx": [["slidedown", 0, 1.3], ["whoosh", 0.3], ["thud", 1.1, 1.3]], "pause": 0 },
+        { "id": "stuck", "dur": 1.5, "pop": "STUCK!", "sfx": [["squeak", 0.1], ["squeak", 0.5], ["squeak", 0.9]], "pause": 0.4 }
+      ] },
+    { "title": "Pull!", "music": "sneaky", "short": { "title": "How do you get Santa OUT of a chimney?", "description": "Three, two, one... pull!" },
+      "beats": [
+        { "id": "feet", "who": "zinka", "say": "It is his *feet!*" },
+        { "id": "hello", "who": "tumbo", "say": "Hello, *feet!*", "pause": 0.3 },
+        { "id": "help", "who": "santa", "say": "Ho, ho... *help!*", "pause": 0.1 },
+        { "id": "pull", "who": "zinka", "say": "Everybody... *PULL!*", "pause": 0 },
+        { "id": "pull1", "dur": 1.1, "pop": "HNNNG!", "sfx": [["stretch", 0, 1.4], ["squeak", 0.6]], "pause": 0 },
+        { "id": "pull2", "dur": 1.2, "pop": "HNNNNG!", "sfx": [["stretch", 0, 1.6], ["stretch", 0.5, 1.6]], "pause": 0 },
+        { "id": "popout", "dur": 1.1, "pop": "POP!", "sfx": [["pop", 0, 1.8], ["slideup", 0.05], ["whoosh", 0.2]], "pause": 0 },
+        { "id": "land", "dur": 1.6, "pop": "CRUNCH!", "sfx": [["bigboom", 0], ["twinkle", 0.1, 1.3], ["bounce", 0.7]], "pause": 0.3 },
+        { "id": "hat", "who": "gerda", "say": "Nice *hat*.", "pause": 0.4 },
+        { "id": "ohno", "who": "santa", "say": "Ho, ho... oh *no*.", "pause": 0 },
+        { "id": "cross", "dur": 1.6, "pop": "UH|OH!", "sfx": [["squeak", 0], ["squeak", 0.35], ["squeak", 0.7], ["squeak", 1.05]], "pause": 0.2 }
+      ] },
+    { "title": "Just one thing", "music": "chase", "short": { "title": "Do NOT show him the waterfall", "description": "He only wants one thing. Nobody is listening." },
+      "beats": [
+        { "id": "please", "who": "santa", "say": "Please! Where is the...", "pause": 0 },
+        { "id": "hugging", "who": "tumbo", "say": "*HUG!*", "pop": "HUG!", "sfx": [["boing", 0]], "pause": 0.1 },
+        { "id": "boomp", "who": "tumbo", "signature": true, "pause": 0.1 },
+        { "id": "careful", "who": "santa", "say": "Careful! Very... *careful!*", "pause": 0.2 },
+        { "id": "ding", "who": "klonk", "signature": true, "pause": 0.1 },
+        { "id": "drink", "who": "klonk", "say": "Cocoa! A *big* cup!", "pause": 0 },
+        { "id": "pour", "dur": 2.0, "pop": "GLUG!|GLUG!|GLUG!", "sfx": [["gulp", 0], ["gulp", 0.35], ["gulp", 0.7], ["pour", 0, 1.2]], "pause": 0.2 },
+        { "id": "water", "who": "zinka", "say": "Look! I made a *waterfall!*", "pause": 0 },
+        { "id": "zap", "who": "zinka", "signature": true, "pause": 0 },
+        { "id": "splash", "dur": 1.5, "pop": "SPLASH!", "sfx": [["pour", 0, 1.6], ["splat", 0]], "pause": 0 },
+        { "id": "nowater", "who": "santa", "say": "No! No *waterfall!*", "pause": 0.5 }
+      ] },
+    { "title": "Which door?", "music": "chase", "short": { "title": "Santa opened the WRONG door", "description": "Three doors. Not much time." },
+      "beats": [
+        { "id": "knows", "who": "gerda", "say": "He needs the *toilet*.", "pause": 0.3 },
+        { "id": "ohh", "who": "tumbo", "say": "*Ohhh!*", "spoken": "Oh!", "speed": 0.7, "pause": 0.1 },
+        { "id": "run", "dur": 1.2, "pop": "ZOOM!", "sfx": [["zip", 0], ["zip", 0.3], ["zip", 0.6]], "pause": 0 },
+        { "id": "d1", "dur": 1.8, "pop": "BONK!", "sfx": [["squeak", 0], ["clonk", 0.5, 1.6], ["clonk", 0.75, 1.3]], "pause": 0 },
+        { "id": "d2", "dur": 2.0, "pop": "WHOA!", "sfx": [["squeak", 0], ["bounce", 0.4], ["bounce", 0.6], ["bounce", 0.8], ["bounce", 1.0], ["bounce", 1.25]], "pause": 0 },
+        { "id": "this", "who": "santa", "say": "Is it... *this* one?", "pause": 0.2 },
+        { "id": "nope", "who": "gerda", "signature": true, "pause": 0 },
+        { "id": "d3", "dur": 1.2, "pop": "SLAM!", "sfx": [["zip", 0], ["bigboom", 0.6, 1.3]], "pause": 0.1 },
+        { "id": "wait", "dur": 2.0, "sfx": [["crickets", 0.1, 1.5]], "pause": 0 },
+        { "id": "flush", "dur": 2.0, "pop": "FLUSH!", "sfx": [["flush", 0, 1.5]], "pause": 0.1 },
+        { "id": "hooo", "who": "santa", "say": "Ho, ho... *HOOO!*", "sfx": [["twinkle", 0.2], ["tada", 0.8]], "pause": 0.4 }
+      ] },
+    { "title": "Next!", "music": "bouncy",
+      "beats": [
+        { "id": "merry", "who": "santa", "say": "*Merry* Christmas!", "pop": "TADA!", "sfx": [["tada", 0], ["cheer", 0.2, 0.8]], "pause": 0.2 },
+        { "id": "plugs", "who": "gerda", "say": "Earplugs. *Finally*.", "pause": 0.3 },
+        { "id": "knock", "dur": 1.2, "pop": "KNOCK!|KNOCK!", "sfx": [["clonk", 0, 1.3], ["clonk", 0.35, 1.3], ["clonk", 0.7, 1.3]], "pause": 0.1 },
+        { "id": "whois", "who": "zinka", "say": "Who is *that?*", "pause": 0.1 },
+        { "id": "line", "dur": 2.4, "sfx": [["squeak", 0.2], ["squeak", 0.7], ["squeak", 1.2], ["crickets", 1.0, 1.2]], "pause": 0 },
+        { "id": "all", "who": "tumbo", "say": "*All* of them?", "pause": 0.4 },
+        { "id": "next", "who": "gerda", "say": "*Next!*", "pop": "NEXT!", "sfx": [["ding", 0]], "pause": 0.8 }
+      ] }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "style": "toon", "format": "episode", "title": "The Santa Trap", "music": "sneaky",
+  "youtube": {
+    "title": "The SANTA Trap! 🍪",
+    "description": "Zinka wants to be the first one EVER to see Santa. So she builds a trap. Guess who gets caught?\n\nA funny Christmas cartoon with Tumbo, Zinka, Klonk and Gerda.",
+    "tags": ["christmas cartoon", "santa cartoon", "funny cartoon", "cartoon for kids", "christmas night", "3d animation", "Wobbleton"],
+    "thumbAt": "whoosh"
+  },
+  "chapters": [
+    { "title": "The cookie trap", "music": "sneaky", "short": { "title": "She wants to catch SANTA", "description": "One basket. One cookie. One very bad idea." },
+      "beats": [
+        { "id": "snap", "dur": 1.2, "pop": "SNAP!", "sfx": [["whoosh", 0], ["bigboom", 0.3], ["bounce", 0.7]], "pause": 0 },
+        { "id": "works", "who": "zinka", "say": "It *works!* I will catch *Santa!*", "pause": 0.2 },
+        { "id": "why", "who": "gerda", "say": "*Why?*", "pause": 0.2 },
+        { "id": "ever", "who": "zinka", "say": "Nobody has *EVER* seen him!", "pause": 0.2 },
+        { "id": "idea", "who": "klonk", "signature": true },
+        { "id": "bigger", "who": "klonk", "say": "We need a bigger *cookie!*", "pause": 0 },
+        { "id": "big", "dur": 1.4, "pop": "BIG!", "sfx": [["whoosh", 0], ["bigboom", 0.35, 1.3]], "pause": 0.1 },
+        { "id": "nope", "who": "gerda", "signature": true, "pause": 0.2 },
+        { "id": "hide", "who": "zinka", "say": "Lights out. *Hide!*", "pause": 0 },
+        { "id": "dark", "dur": 1.1, "pop": "CLICK!", "sfx": [["clonk", 0]], "pause": 0.2 }
+      ] },
+    { "title": "Got him!", "music": "sneaky", "short": { "title": "Something BIG is in the trap", "description": "It is big. It likes cookies. Is it Santa?" },
+      "beats": [
+        { "id": "stomp", "dur": 2.0, "pop": "STOMP!|STOMP!", "sfx": [["boom", 0, 1.2], ["boom", 0.45, 1.2], ["boom", 0.9, 1.2], ["boom", 1.35, 1.2]], "pause": 0.1 },
+        { "id": "hear", "who": "klonk", "say": "I hear *Santa*.", "pause": 0.2 },
+        { "id": "munch", "dur": 1.5, "pop": "CRUNCH!|CRUNCH!", "sfx": [["crunch", 0, 1.3], ["crunch", 0.4, 1.3], ["crunch", 0.8, 1.3]], "pause": 0 },
+        { "id": "snap2", "dur": 1.2, "pop": "SNAP!", "sfx": [["whoosh", 0], ["bigboom", 0.3, 1.4]], "pause": 0 },
+        { "id": "got", "who": "zinka", "say": "I *GOT* him! I *GOT* him!", "pause": 0 },
+        { "id": "lights", "dur": 1.2, "pop": "CLICK!", "sfx": [["clonk", 0]], "pause": 0.3 },
+        { "id": "hi", "who": "tumbo", "say": "Hello. Nice *cookie*.", "pause": 0.4 },
+        { "id": "notsanta", "who": "gerda", "say": "That is not *Santa*.", "pause": 0.3 },
+        { "id": "again", "who": "zinka", "say": "*AGAIN!*", "pop": "AGAIN!", "sfx": [["zip", 0]], "pause": 0.2 }
+      ] },
+    { "title": "A better trap", "music": "bouncy", "short": { "title": "Do NOT touch the red one", "description": "He touched the red one." },
+      "beats": [
+        { "id": "better", "who": "klonk", "say": "A better trap. A *present!*", "pause": 0.1 },
+        { "id": "how", "who": "gerda", "say": "How does it *work?*", "pause": 0.1 },
+        { "id": "likethis", "who": "klonk", "say": "Like *this*.", "pause": 0 },
+        { "id": "chomp", "dur": 1.6, "pop": "CHOMP!", "sfx": [["boing", 0], ["bigboom", 0.75, 1.3], ["squeak", 1.1]], "pause": 0.3 },
+        { "id": "inside", "who": "klonk", "say": "It works very *well*.", "pause": 0.3 },
+        { "id": "more", "who": "zinka", "say": "Bigger! More *lights!*", "pause": 0 },
+        { "id": "zips", "dur": 1.6, "pop": "ZIP!|ZIP!|ZIP!", "sfx": [["zip", 0], ["zip", 0.35], ["zip", 0.7], ["zip", 1.05]], "pause": 0 },
+        { "id": "zap", "who": "zinka", "signature": true, "sfx": [["twinkle", "0.7x"]], "pause": 0.2 },
+        { "id": "red", "who": "gerda", "say": "Do *not* touch the red one.", "pause": 0.3 },
+        { "id": "thisone", "who": "tumbo", "say": "*This* one?", "pause": 0.5 },
+        { "id": "whoosh", "dur": 1.9, "pop": "WHOOOSH!", "sfx": [["ding", 0], ["whoosh", 0.1, 1.6], ["slideup", 0.15, 1.3], ["boing", 0.9]], "pause": 0.3 }
+      ] },
+    { "title": "Shhh!", "music": "dreamy", "short": { "title": "She waited ALL night to see Santa", "description": "Do not blink. Do not sleep. Do NOT sleep." },
+      "beats": [
+        { "id": "us", "who": "gerda", "say": "We caught... *us*.", "pause": 0.3 },
+        { "id": "awake", "who": "zinka", "say": "I will *not* sleep! I will see him!", "pause": 0.2 },
+        { "id": "boomp", "who": "tumbo", "signature": true, "pause": 0 },
+        { "id": "snore", "dur": 2.0, "pop": "ZZZ!", "sfx": [["snore", 0, 1.3]], "pause": 0.2 },
+        { "id": "thump", "dur": 1.3, "pop": "THUMP!", "sfx": [["boom", 0.1, 1.3], ["twinkle", 0.6]], "pause": 0 },
+        { "id": "hoho", "who": "santa", "say": "Ho, ho... *oh!*", "pause": 0.2 },
+        { "id": "him", "who": "tumbo", "say": "Zinka! It is *him!*", "pause": 0 },
+        { "id": "snore2", "dur": 1.5, "sfx": [["snore", 0, 1.3]], "pause": 0.1 },
+        { "id": "shh", "who": "santa", "say": "Shhh. Let her *sleep*.", "spoken": "Shh. Let her sleep.", "pause": 0.2 },
+        { "id": "flash", "dur": 1.4, "pop": "FLASH!", "sfx": [["ding", 0.3], ["zap", 0.32, 0.5]], "pause": 0.2 }
+      ] },
+    { "title": "Good morning", "music": "sunny",
+      "beats": [
+        { "id": "morning", "who": "zinka", "say": "Good morning! Did he *come?*", "pause": 0.4 },
+        { "id": "missed", "who": "gerda", "say": "You *missed* him.", "pause": 0.1 },
+        { "id": "nooo", "who": "zinka", "say": "*NOOOO!*", "spoken": "Nohh!", "speed": 0.7, "pop": "NOOO!", "pause": 0.3 },
+        { "id": "left", "who": "klonk", "say": "He left you *this*.", "pause": 0.1 },
+        { "id": "photo", "dur": 2.4, "pop": "TADA!", "sfx": [["tada", 0], ["twinkle", 0.4]], "pause": 0.2 },
+        { "id": "amazing", "who": "zinka", "say": "I look... *AMAZING!*", "sfx": [["cheer", 0.6, 0.7]], "pause": 0.4 },
+        { "id": "down", "who": "tumbo", "say": "Can we come *down* now?", "pause": 0.3 },
+        { "id": "drop", "dur": 1.6, "pop": "BONK!", "sfx": [["slidedown", 0], ["bigboom", 0.5, 1.4], ["bounce", 0.9]], "pause": 0.4 }
+      ] }
+  ]
+}

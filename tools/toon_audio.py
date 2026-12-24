@@ -60,6 +60,10 @@ SFX = {
     "sadhorn": lambda: seq([(.28 * np.sign(sweep(lambda u, f=f: f * (1 + .012 * np.sin(u * 30)), d)) * .6, a) for f, d, a in [(233, .3, 0), (220, .3, .34), (207, .3, .68), (196, .8, 1.02)]]),
     "cheer": lambda: lowpass(noise(1.8, 7), 5) * np.sin(np.pi * np.linspace(0, 1, int(1.8 * SR))) * .9,
     "pfft": lambda: 1.1 * lowpass(noise(1.8, 8), 3) * (.55 + .45 * np.sign(np.sin(2 * np.pi * np.cumsum(38 + 26 * np.sin(tt(1.8) * 9)) / SR))) * np.linspace(1, .25, int(1.8 * SR)),
+    "pour": lambda: edges(.5 * lowpass(noise(1.4, 11), 5) * (.6 + .4 * np.sin(2 * np.pi * np.cumsum(9 + 5 * np.sin(tt(1.4) * 7)) / SR)) + .16 * sweep(lambda u: 420 + 260 * u + 90 * np.sin(u * 95), 1.4), .05, .25),
+    "flush": lambda: edges(1.3 * lowpass(noise(1.9, 12), 7) * np.interp(tt(1.9), [0, .15, .9, 1.5, 1.9], [.2, 1, .8, .35, .1]) + .3 * sweep(lambda u: 520 - 380 * u + 60 * np.sin(u * 60 * (1 + u)), 1.9) * np.interp(tt(1.9), [0, .4, 1.4, 1.9], [0, .3, 1, .2]), .03, .3),
+    "crunch": lambda: 1.2 * lowpass(noise(.3, 13), 2) * (np.sin(2 * np.pi * 34 * tt(.3)) > 0) * dec(.3, 9),
+    "snore": lambda: edges(np.concatenate([.5 * np.sign(sweep(lambda u: 62 + 26 * u, .8)) * np.sin(np.pi * np.linspace(0, 1, int(.8 * SR))) * .5, np.zeros(int(.1 * SR)), .3 * sweep(lambda u: 900 - 420 * u, .8) * np.sin(np.pi * np.linspace(0, 1, int(.8 * SR)))])),
     "twinkle": lambda: seq([(.25 * bell(f, .5, 7), i * .07) for i, f in enumerate([1047, 1319, 1568, 2093, 2637])]),
 }
 sfx_cache = {}
