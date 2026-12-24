@@ -260,7 +260,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   const FOV = 32, tanV = Math.tan(FOV / 2 * D), tanH = tanV * W / H;
   function frameShot(s) {
     const who = s.who ? [].concat(s.who) : null, box = who
-      ? who.map(w => { const c = state[w]; if (!c) throw new Error(`shot frames "${w}", but it is not posed at this time`); const cut = s.size === 'close' ? (w === 'klonk' ? .3 : .52) : 0; return [c.pos[0] - c.w / 2, c.pos[0] + c.w / 2, c.pos[1] + c.h * cut, c.pos[1] + c.h, c.pos[2]]; })
+      ? who.map(w => { const c = state[w]; if (!c) throw new Error(`shot frames "${w}", but it is not posed at this time`); const cut = s.size === 'close' ? ({ klonk: .3, zinka: .2 }[w] ?? .52) : 0; return [c.pos[0] - c.w / 2, c.pos[0] + c.w / 2, c.pos[1] + c.h * cut, c.pos[1] + c.h, c.pos[2]]; })
       : [[s.at[0] - (s.width ?? 6) / 2, s.at[0] + (s.width ?? 6) / 2, s.at[1], s.at[1] + (s.height ?? 4), s.at[2]]];
     if (s.headroom) box.forEach(b => { b[3] += (orient === 'landscape' ? .34 : .5) * (b[3] - b[2]); });
     const lo = (i) => Math.min(...box.map(b => b[i])), hi = (i) => Math.max(...box.map(b => b[i]));
@@ -281,13 +281,13 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   // ------------------------------------------------------------ pop words
   const cx = document.createElement('canvas').getContext('2d'), popPx = Math.min(W, H) / 100 * (orient === 'landscape' ? 11.5 : 13); // = .pop font size in player.css
   const textWidth = (s) => { cx.font = `700 ${popPx}px Fredoka`; return cx.measureText(s).width + popPx * .3; };
-  const popList = T.beats.flatMap(b => {
+  const popList = T.beats.flatMap((b, n) => {
     const txt = b.signature ? CAST[b.who].signature.pop : b.pop; if (!txt) return [];
     const words = b.signature ? txt.replace(/\.\.\./g, '').split(/[\s-]+/).reduce((a, w) => (a.length && a.at(-1).length < 3 && b.who === 'gerda' ? (a[a.length - 1] += '-' + w, a) : (a.push(w), a)), []) : txt.split('|');
     const at = b.signature ? sigAt(b.who) : words.map((_, i) => i * Math.min(.35, (b.end - b.start) / words.length));
     const land = orient === 'landscape';
     return words.map((text, i) => { // one huge word at a time, as wide as the frame allows (measured in the pop font)
-      const start = b.start + (at[i] ?? i * .4), end = i + 1 < words.length ? b.start + at[i + 1] : b.end + .45;
+      const start = b.start + (at[i] ?? i * .4), end = i + 1 < words.length ? b.start + at[i + 1] : Math.min(b.end + .45, T.beats[n + 1] && T.beats[n + 1].who !== b.who ? Math.max(b.end, T.beats[n + 1].start) : Infinity); // gone before somebody else speaks
       return { text, a: start, b: end, color: POP_COLORS[i % 4], rot: [-4, 3, -3, 4][i % 4], x: .5, y: land ? .14 : .165, size: Math.min(land ? 1.4 : 2.3, (land ? .8 : .9) * W / textWidth(text)) }; });
   });
   popList.forEach(p => { p.b = Math.min(p.b, ...popList.filter(q => q.a > p.a + .1).map(q => q.a)); }); // a new word replaces the old one, never on top of it
