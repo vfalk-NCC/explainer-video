@@ -61,7 +61,7 @@
       "beats": [
         { "id": "morning", "who": "zinka", "say": "Good morning! Did he *come?*", "pause": 0.4, "feel": "excited" },
         { "id": "missed", "who": "gerda", "say": "You *missed* him.", "pause": 0.1, "feel": "deadpan" },
-        { "id": "nooo", "who": "zinka", "say": "*NOOOO!*", "spoken": "No! No! No!", "pop": "NOOO!", "pause": 0.3, "feel": "shout" },
+        { "id": "nooo", "who": "zinka", "say": "No! No! *NOOO!*", "spoken": "No! No! No!", "pop": "NOOO!", "pause": 0.3, "feel": "shout" },
         { "id": "left", "who": "klonk", "say": "He left you *this*.", "pause": 0.1, "feel": "normal" },
         { "id": "photo", "dur": 2.4, "pop": "TADA!", "sfx": [["tada", 0], ["twinkle", 0.4]], "pause": 0.2 },
         { "id": "amazing", "who": "zinka", "say": "I look... *AMAZING!*", "sfx": [["cheer", 0.6, 0.7]], "pause": 0.4, "feel": "surprised", "spoken": "I look... amazing!" },
