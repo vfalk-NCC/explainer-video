@@ -55,7 +55,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   /** mat('glaze', 0xff5533, { roughness: .2 }): physically based material. mat('glow', color, { k: 3 }) shines by itself and blooms */
   const mat = (kind, color, { k = 2.4, ...o } = {}) => { if (kind === 'glow') return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: k, roughness: .5, ...o });
     if (!PBR[kind]) throw new Error(`unknown material "${kind}" - available: glow, ${Object.keys(PBR).join(', ')}`); const [p, env] = PBR[kind](color), m = kit.reflect(new THREE.MeshPhysicalMaterial({ ...p, ...o }), env * envLevel); shiny.push([m, env]); return m; };
-  let envLevel = 1; const shiny = []; // night: dimmer reflections, or glass and metal look lit by a sun that is not there
+  let snowy = false, envLevel = 1; const shiny = []; // night: dimmer reflections, or glass and metal look lit by a sun that is not there
 
   // ------------------------------------------------------------ geometry: bevels, subdivision, procedural shapes
   /** cylinder with rounded rims, so edges catch the light: same arguments as CylinderGeometry */
@@ -296,7 +296,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
     for (const w of Object.keys(cast)) if (!state[w]) cast[w].group.visible = false; else delete state[w];
     scene.fog = allSets.find(s => s.group.visible)?.fog ?? null; // haze follows the visible set
     const sh = Math.max(shake, out.shake ?? 0); shake = 0;
-    return { ...out, look: { ...look, ...out.look }, shake: sh, pops: [...popList.filter(p => t >= p.a && t < p.b).map(p => ({ ...p, p: ease.outBack(clamp((t - p.a) / .2)) * (t > p.b - .12 && !popList.some(q => q !== p && Math.abs(q.a - p.b) < .01) ? (p.b - t) / .12 : 1) })), ...(out.pops ?? [])] };
+    return { ...out, look: { ...(snowy && look === LOOKS.day ? LOOKS.snowday : look), ...out.look }, shake: sh, pops: [...popList.filter(p => t >= p.a && t < p.b).map(p => ({ ...p, p: ease.outBack(clamp((t - p.a) / .2)) * (t > p.b - .12 && !popList.some(q => q !== p && Math.abs(q.a - p.b) < .01) ? (p.b - t) / .12 : 1) })), ...(out.pops ?? [])] };
   }
 
   // ------------------------------------------------------------ light
@@ -323,7 +323,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   const SETS = {
     /** Wobbleton square: cobbled plaza, crooked mushroom / acorn / dome houses on terraced hills, lantern strings. Characters act around z = 0.
      *  time: day | sunset | night; winter: snow + a big Christmas tree (lit at night). set.lights(0..1) switches windows, lanterns and tree off and on. Call set.update(t) (balloons, smoke, snow) */
-    town({ time = 'day', winter = false } = {}) {
+    town({ time = 'day', winter = false } = {}) { snowy ||= winter && time === 'day';
       const lamps = [], lamp = (m, k) => { const q = m.material ?? m; lamps.push([q, k ?? q.emissiveIntensity, q.color.clone()]); return m; }, night = time === 'night', haze = { day: 0xd9ecf5, sunset: 0xffc9a3, night: 0x3b3f86 }[time], ink = night ? .62 : 1, C = (c) => new THREE.Color(c).multiplyScalar(ink);
       const lawn = winter ? C(0xf3f7ff) : C(0x7fc79a), g = group([0, 0, 0], ground(lawn));
       // plaza: rings of cobbles

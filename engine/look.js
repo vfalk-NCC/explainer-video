@@ -28,6 +28,7 @@ export function softShadows(THREE) {
 /** Colour grade per time of day. lift/gain = tint of shadows/highlights, dof and bloom = strength (0 = off), aperture 1 = normal lens. */
 export const LOOKS = {
   day: { exposure: 1.03, bloom: .5, threshold: 1.25, dof: 1, saturation: 1.06, contrast: 1.05, lift: [.004, .008, .022], gain: [1.02, 1.0, .97], vignette: .16 },
+  snowday: { exposure: .8, bloom: .3, threshold: 1.3, dof: 1, saturation: 1.2, contrast: 1.2, lift: [0, .003, .02], gain: [1.0, 1.0, 1.02], vignette: .16 }, // white ground in full sun: keep the snow just below white
   sunset: { exposure: 1.02, bloom: .6, threshold: 1.2, dof: 1, saturation: 1.05, contrast: 1.07, lift: [.012, .004, .026], gain: [1.03, 1.0, .95], vignette: .22 },
   night: { exposure: .9, bloom: .9, threshold: 1.0, dof: 1, saturation: 1.12, contrast: 1.14, lift: [.004, .008, .036], gain: [.98, 1.0, 1.05], vignette: .28 },
   show: { exposure: 1.02, bloom: .8, threshold: 1.1, dof: 1, saturation: 1.1, contrast: 1.08, lift: [.012, 0, .03], gain: [1.02, .99, 1.03], vignette: .3 },

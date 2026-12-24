@@ -130,7 +130,7 @@ def expand(script):
             if b["who"] not in CAST: sys.exit(f'beat "{b["id"]}": unknown who "{b["who"]}" - use {", ".join(CAST)}')
             if b.get("signature"):
                 s = CAST[b["who"]].get("signature") or sys.exit(f'beat "{b["id"]}": {b["who"]} has no signature sound')
-                b.setdefault("say", s["pop"]); b["spoken"] = s["spoken"]; b["speed"] = s["speed"]; b["recorded"] = os.path.join(ROOT, "engine", "catchphrases", b["who"] + ".wav"); b["sfx"] = [[n, f"{at}x"] for n, at in s["sfx"]] + b.get("sfx", [])  # "0.4x" = 40 % into the line
+                b.setdefault("say", s["pop"]); b["spoken"] = s["spoken"]; b["speed"] = s["speed"]; b["recorded"] = os.path.join(ROOT, "engine", "catchphrases", b["who"] + ".wav"); b["sfx"] = [[n, f"{at}x", *g] for n, at, *g in s["sfx"]] + b.get("sfx", [])  # "0.4x" = 40 % into the line
 
 def check(script):
     err, warn = [], []
