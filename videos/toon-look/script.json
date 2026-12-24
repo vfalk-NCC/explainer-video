@@ -1,89 +1,22 @@
 {
- "style": "toon",
- "format": "episode",
- "title": "Look and voice test",
- "music": "dreamy",
- "youtube": {
-  "title": "The toon look",
-  "description": "Material, light and particle sheet.",
-  "tags": [
-   "cartoon"
-  ],
-  "thumbAt": "glass"
- },
- "chapters": [
-  {
-   "title": "Glass and glow",
-   "beats": [
-    {
-     "id": "glass",
-     "dur": 2.4,
-     "sfx": [
-      [
-       "twinkle",
-       0.1
-      ]
-     ]
-    },
-    {
-     "id": "k1",
-     "who": "klonk",
-     "say": "Ooh! I have a *brilliant* idea!",
-     "feel": "proud"
-    },
-    {
-     "id": "ding",
-     "who": "klonk",
-     "signature": true
-    },
-    {
-     "id": "z1",
-     "who": "zinka",
-     "say": "Me first! Me first! *ME FIRST!*",
-     "spoken": "Me first! Me first! Me FIRST!",
-     "feel": "excited"
-    },
-    {
-     "id": "zap",
-     "who": "zinka",
-     "signature": true
-    },
-    {
-     "id": "g1",
-     "who": "gerda",
-     "say": "This will end *badly*.",
-     "spoken": "[sigh] This will end badly.",
-     "feel": "deadpan"
-    },
-    {
-     "id": "nope",
-     "who": "gerda",
-     "signature": true
-    },
-    {
-     "id": "t1",
-     "who": "tumbo",
-     "say": "Oh no! Did I *sit* on it?",
-     "spoken": "[gasp] Oh no! Did I sit on it?",
-     "feel": "scared"
-    },
-    {
-     "id": "boomp",
-     "who": "tumbo",
-     "signature": true
-    },
-    {
-     "id": "end",
-     "dur": 2.2,
-     "pop": "TADA!",
-     "sfx": [
-      [
-       "tada",
-       0
-      ]
-     ]
-    }
-   ]
-  }
- ]
+  "style": "toon",
+  "format": "episode",
+  "title": "Look and voice test",
+  "music": "dreamy",
+  "youtube": {"title": "The toon look", "description": "Material, light and particle sheet.", "tags": ["cartoon"], "thumbAt": "glass"},
+  "chapters": [
+    { "title": "Glass and glow",
+      "beats": [
+        { "id": "glass", "dur": 2.4, "sfx": [["twinkle", 0.1]] },
+        { "id": "k1", "who": "klonk", "say": "Ooh! I have a *brilliant* idea!", "feel": "proud" },
+        { "id": "ding", "who": "klonk", "signature": true },
+        { "id": "z1", "who": "zinka", "say": "Me first! Me first! *ME FIRST!*", "spoken": "Me first! Me first! Me FIRST!", "feel": "excited" },
+        { "id": "zap", "who": "zinka", "signature": true },
+        { "id": "g1", "who": "gerda", "say": "This will end *badly*.", "spoken": "[sigh] This will end badly.", "feel": "deadpan" },
+        { "id": "nope", "who": "gerda", "signature": true },
+        { "id": "t1", "who": "tumbo", "say": "Oh no! Did I *sit* on it?", "spoken": "[gasp] Oh no! Did I sit on it?", "feel": "scared" },
+        { "id": "boomp", "who": "tumbo", "signature": true },
+        { "id": "end", "dur": 2.2, "pop": "TADA!", "sfx": [["tada", 0]] }
+      ] }
+  ]
 }

@@ -3,19 +3,20 @@
   "format": "short",
   "title": "Meet the Wobbleton gang",
   "music": "bouncy",
-  "youtube": { "title": "Meet the Wobbleton gang!", "description": "Four friends. Four very silly sounds.", "tags": ["cartoon", "funny"], "thumbAt": "t2" },
+  "youtube": {"title": "Meet the Wobbleton gang!", "description": "Four friends. Four very silly sounds.", "tags": ["cartoon", "funny"], "thumbAt": "t2"},
   "chapters": [
-    { "title": "Meet the gang", "beats": [
-      { "id": "hi", "say": "In this town... there are four *friends*.", "sfx": [["whoosh", 0]] },
-      { "id": "t1", "who": "tumbo", "say": "I'm Tumbo! Oops. Was that a house?", "sfx": [["thud", "end"]] },
-      { "id": "t2", "who": "tumbo", "signature": true },
-      { "id": "z1", "who": "zinka", "say": "I'm Zinka! Too slow! Already here!", "sfx": [["zip", 0]] },
-      { "id": "z2", "who": "zinka", "signature": true },
-      { "id": "k1", "who": "klonk", "say": "I am Klonk. I have a *great* idea!" },
-      { "id": "k2", "who": "klonk", "signature": true },
-      { "id": "g1", "who": "gerda", "say": "I am Gerda. Is it a good idea?" },
-      { "id": "g2", "who": "gerda", "signature": true },
-      { "id": "all", "say": "Welcome to *Wobbleton*!", "sfx": [["tada", 0], ["cheer", 0.2]] }
-    ] }
+    { "title": "Meet the gang",
+      "beats": [
+        { "id": "hi", "say": "In this town... there are four *friends*.", "sfx": [["whoosh", 0]], "feel": "excited" },
+        { "id": "t1", "who": "tumbo", "say": "I'm Tumbo! Oops. Was that a house?", "sfx": [["thud", "end"]], "feel": "surprised", "spoken": "I'm Tumbo! Oops. Was that a house?" },
+        { "id": "t2", "who": "tumbo", "signature": true },
+        { "id": "z1", "who": "zinka", "say": "I'm Zinka! Too slow! Already here!", "sfx": [["zip", 0]], "feel": "shout" },
+        { "id": "z2", "who": "zinka", "signature": true },
+        { "id": "k1", "who": "klonk", "say": "I am Klonk. I have a *great* idea!", "feel": "proud" },
+        { "id": "k2", "who": "klonk", "signature": true },
+        { "id": "g1", "who": "gerda", "say": "I am Gerda. Is it a good idea?", "feel": "deadpan" },
+        { "id": "g2", "who": "gerda", "signature": true },
+        { "id": "all", "say": "Welcome to *Wobbleton*!", "sfx": [["tada", 0], ["cheer", 0.2]], "feel": "excited" }
+      ] }
   ]
 }

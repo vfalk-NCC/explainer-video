@@ -33,10 +33,13 @@ class Model:
         load = lambda n: ort.InferenceSession(os.path.join(d, n + ".onnx"), o, providers=["CPUExecutionProvider"])
         s.turbo = turbo; s.enc, s.emb, s.dec, s.lm = load("speech_encoder" + q), load("embed_tokens" + q), load("conditional_decoder" + q), load("language_model_q4")
         s.tok = Tokenizer.from_file(os.path.join(d, "tokenizer.json")); s.refs = {}
-    def say(s, text, ref, ex=.7, temp=.8, seed=0, limit=700):
+        if not turbo: d = os.path.join(MODELS, "chatterbox-turbo"); s.enc2, s.dec2 = load("speech_encoder_q4"), load("conditional_decoder_q4")  # quick decoder for judging takes: 4 times faster, same words and melody
+    def perform(s, text, ref, ex=.7, temp=.8, seed=0, limit=700):
+        """-> the performance as speech tokens; sound() turns it into audio"""
         rng = np.random.default_rng(seed); key = ref.tobytes()[:4096]
-        if key not in s.refs: s.refs[key] = s.enc.run(None, {"audio_values": ref[None].astype(np.float32)})
-        cond, prompt, xvec, feat = s.refs[key]; ids = np.array([s.tok.encode(text).ids], np.int64); gen = [START]
+        if key not in s.refs:
+            a = {"audio_values": ref[None].astype(np.float32)}; s.refs[key] = s.enc.run(None, a), None if s.turbo else s.enc2.run(None, a)
+        cond = s.refs[key][0][0]; ids = np.array([s.tok.encode(text).ids], np.int64); gen = [START]
         for i in range(limit):
             f = {"input_ids": ids}
             if not s.turbo: f |= {"position_ids": np.where(ids >= START, 0, np.arange(ids.shape[1])[None] - 1) if i == 0 else np.array([[i]], np.int64), "exaggeration": np.array([ex], np.float32)}
@@ -52,8 +55,12 @@ class Model:
             if k == STOP: break
             ids = np.array([[k]], np.int64); mask = np.ones((1, mask.shape[1] + 1), np.int64); pos = pos[:, -1:] + 1
             for a, b in zip(past, present): past[a] = b
-        speech = [x for x in gen[1:] if x < START] + ([SILENCE] * 3 if s.turbo else [])
-        return s.dec.run(None, {"speech_tokens": np.concatenate([prompt, np.array([speech], np.int64)], 1), "speaker_embeddings": xvec, "speaker_features": feat})[0].squeeze().astype(np.float64)
+        return key, [x for x in gen[1:] if x < START]
+    def sound(s, performance, quick=False):
+        key, speech = performance; quick = quick and not s.turbo; _, prompt, xvec, feat = s.refs[key][quick]
+        speech = np.array([speech + ([SILENCE] * 3 if quick or s.turbo else [])], np.int64)
+        return (s.dec2 if quick else s.dec).run(None, {"speech_tokens": np.concatenate([prompt, speech], 1), "speaker_embeddings": xvec, "speaker_features": feat})[0].squeeze().astype(np.float64)
+    def say(s, *a, **k): return s.sound(s.perform(*a, **k))
 
 def f0(x):
     """pitch per 20 ms (Hz), voiced frames only"""
@@ -101,13 +108,16 @@ class Actor:
         if feel not in FEELS: raise SystemExit(f'unknown feel "{feel}" - available: {", ".join(FEELS)}')
         c = s.cast[who]["act"]; f = {**FEELS["normal"], **FEELS[feel]}; turbo = bool(TAG.search(text)); norm = lambda q: re.sub(r"[^a-z ]", "", TAG.sub("", q).lower()).split(); want = norm(text); best = None
         for i in range(takes + 3):
-            x = s.trim(s.model(turbo).say(text, s.reference(who), float(np.clip(f["ex"] * c.get("ex", 1), .25, 1.4)), f["temp"], seed=1000 * i + len(text)).astype(np.float32)).astype(np.float64)
+            m = s.model(turbo); play = m.perform(text, s.reference(who), float(np.clip(f["ex"] * c.get("ex", 1), .25, 1.4)), f["temp"], seed=1000 * i + len(text))
+            if len(play[1]) < 3: continue
+            x = s.trim(m.sound(play, quick=True).astype(np.float32)).astype(np.float64)
             if len(x) < 2400: continue
             sec = len(x) / SR; long = max(0, sec / max(.5, .34 * len(want) + .5) - 1.5); hear = "" if sound else s.heard(x); ok = 1. if sound or not want else difflib.SequenceMatcher(None, "".join(want), "".join(norm(hear))).ratio()
             live = liveliness(x); aim = 2.2 if feel in ("deadpan", "whisper", "sleepy") else 5.; score = 12 * min(ok, .92) - .5 * abs(live - aim) - 3 * long
-            if best is None or score > best[0]: best = (score, x, ok, live, hear)
-            if i >= takes - 1 and best[2] > .8: break
-        _, x, ok, live, hear = best
+            if best is None or score > best[0]: best = (score, play, ok, live, hear)
+            if best[2] > .8 and (i >= takes - 1 or i >= 1 and best[0] > 12 * .9 - .8): break  # good enough: do not look further
+        if best is None: raise SystemExit(f'{who}: no usable take of "{text}" - rephrase it')
+        _, play, ok, live, hear = best; x = s.trim(m.sound(play).astype(np.float32)).astype(np.float64)
         if ok < .75: log(f'  !! {who}: "{text}" sounds like "{hear.strip()}" - rephrase it or set "spoken"')
         return s.finish(who, x, feel), dict(ok=round(ok, 2), live=round(live, 1), takes=i + 1, heard=hear.strip())
     def finish(s, who, x, feel="normal"):

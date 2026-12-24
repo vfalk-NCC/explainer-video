@@ -77,7 +77,7 @@ Each voice is invented (mixed and re-pitched synthetic voices). Never imitate a 
 1. **Idea.** Read `videos/TOON-EPISODES.md`. Use the user's idea, or pick your own without asking; it must not repeat an earlier one.
    Test it: can you say it in one sentence that makes a 7-year-old laugh? Does each of the four want something *different* in it?
 2. **Script** -> `videos/<slug>/script.json`. Then `.venv/bin/python tools/toon_audio.py videos/<slug> --check`.
-3. **Sound** -> `.venv/bin/python tools/toon_audio.py videos/<slug>`. About 15 s per new line; lines are cached, so re-runs only voice what changed. Use a `feel` on every line.
+3. **Sound** -> `.venv/bin/python tools/toon_audio.py videos/<slug>`. About 10 s per new line; lines are cached, so re-runs only voice what changed. Use a `feel` on every line.
 4. **Scene** -> `videos/<slug>/scene.js`. Start from `videos/toon-cast/scene.js`.
 5. **Stills.** `node tools/render.mjs <slug> --stills t1,t2,... --aspect 16x9,9x16`, 1-2 per beat, tile them and LOOK at both formats.
    Look check: the speaker is in focus, no face or white area burnt out, glass and glow visible somewhere, nothing important lost in blur.
