@@ -212,5 +212,171 @@
    "pitch": 1.0,
    "audition": "Ho, ho, ho! Merry Christmas, everybody! Oh my goodness. What a night! Has anybody seen my reindeer?"
   }
+ },
+ "red": {
+  "name": "Little Red",
+  "tale": [
+   "red-hood"
+  ],
+  "voice": "af_sky",
+  "speed": 1.0,
+  "pitch": 1.3,
+  "color": "#ff7a7a",
+  "size": [
+   1.7,
+   2.7
+  ],
+  "cut": 0.4,
+  "act": {
+   "voice": {
+    "af_sky": 0.5,
+    "af_bella": 0.5
+   },
+   "refPitch": 1.3,
+   "refSpeed": 1.05,
+   "pitch": 1.12,
+   "speed": 1.0,
+   "ex": 1.05,
+   "audition": "Hello! My name is Red! I have a cake! It is a very BIG cake! Hee hee! Wait. What is that? Granny, is that you?"
+  },
+  "signature": {
+   "spoken": "Hippity! Skippity! Red!",
+   "pop": "HIPPITY-SKIPPITY-RED!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "boing",
+     0.02,
+     0.5
+    ],
+    [
+     "boing",
+     0.4,
+     0.5
+    ],
+    [
+     "tada",
+     0.74,
+     0.6
+    ]
+   ],
+   "feel": "excited",
+   "move": "hop left, hop right, then throw both arms up"
+  },
+  "grow": [
+   0.5,
+   1.0
+  ]
+ },
+ "wolf": {
+  "name": "The Big Bad Wolf",
+  "tale": [
+   "red-hood",
+   "big-bad-wolf"
+  ],
+  "voice": "am_onyx",
+  "speed": 1.0,
+  "pitch": 0.96,
+  "color": "#9fc0ff",
+  "size": [
+   2.5,
+   4.7
+  ],
+  "cut": 0.5,
+  "act": {
+   "voice": {
+    "am_onyx": 0.5,
+    "am_fenrir": 0.5
+   },
+   "refPitch": 0.96,
+   "pitch": 0.94,
+   "speed": 0.98,
+   "ex": 1.1,
+   "audition": "Mmm! What is that smell? Is it CAKE? Oh, I love cake! I am so, so hungry! Ha ha ha! Nobody will ever know. Ow! Ow! My tooth!"
+  },
+  "signature": {
+   "spoken": "Sniffa! Sniffa! Awooo!",
+   "pop": "SNIFFA-SNIFFA-AWOO!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "sniff",
+     0,
+     1.2
+    ],
+    [
+     "sniff",
+     0.35,
+     1.2
+    ],
+    [
+     "whoosh",
+     0.62,
+     0.8
+    ]
+   ],
+   "feel": "excited",
+   "move": "sniff left, sniff right, then howl at the sky"
+  },
+  "grow": [
+   0.4,
+   0.9
+  ]
+ },
+ "granny": {
+  "name": "Granny",
+  "tale": [
+   "red-hood"
+  ],
+  "voice": "bf_isabella",
+  "speed": 1.0,
+  "pitch": 1.12,
+  "color": "#d9b0ff",
+  "size": [
+   1.9,
+   2.5
+  ],
+  "cut": 0.36,
+  "act": {
+   "voice": {
+    "bf_isabella": 0.4,
+    "af_sarah": 0.3,
+    "bf_alice": 0.3
+   },
+   "refPitch": 1.12,
+   "refSpeed": 0.95,
+   "pitch": 1.12,
+   "speed": 0.97,
+   "ex": 1.0,
+   "audition": "Hello, dearie! One, two, three, LIFT! Ha! Who is in my bed? Oh, you silly, silly wolf! Come here. Open your mouth!"
+  },
+  "signature": {
+   "spoken": "Huppity! Huppity! Hah!",
+   "pop": "HUPPITY-HUPPITY-HAH!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "clonk",
+     0.08,
+     0.7
+    ],
+    [
+     "clonk",
+     0.38,
+     0.7
+    ],
+    [
+     "bigboom",
+     0.88,
+     0.8
+    ]
+   ],
+   "feel": "excited",
+   "move": "lift left, lift right, then show the muscles"
+  },
+  "grow": [
+   1.6,
+   0.9
+  ]
  }
 }

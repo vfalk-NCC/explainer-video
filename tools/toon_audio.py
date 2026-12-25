@@ -17,7 +17,7 @@ SR = 24000
 FPS = 30
 CAST = json.load(open(os.path.join(ROOT, "engine", "toon-cast.json")))
 from toon_voice import FEELS, available
-HEROES = [k for k, v in CAST.items() if v.get("signature")]
+HEROES = [k for k, v in CAST.items() if v.get("signature") and not v.get("tale")]  # the four of Wobbleton; a fairy tale ("tale": "<name>" in the script) has its own cast
 
 
 # ---------------------------------------------------------------- sound effects (all deterministic)
@@ -65,6 +65,13 @@ SFX = {
     "flush": lambda: edges(1.3 * lowpass(noise(1.9, 12), 7) * np.interp(tt(1.9), [0, .15, .9, 1.5, 1.9], [.2, 1, .8, .35, .1]) + .3 * sweep(lambda u: 520 - 380 * u + 60 * np.sin(u * 60 * (1 + u)), 1.9) * np.interp(tt(1.9), [0, .4, 1.4, 1.9], [0, .3, 1, .2]), .03, .3),
     "crunch": lambda: 1.2 * lowpass(noise(.3, 13), 2) * (np.sin(2 * np.pi * 34 * tt(.3)) > 0) * dec(.3, 9),
     "snore": lambda: edges(np.concatenate([.5 * np.sign(sweep(lambda u: 62 + 26 * u, .8)) * np.sin(np.pi * np.linspace(0, 1, int(.8 * SR))) * .5, np.zeros(int(.1 * SR)), .3 * sweep(lambda u: 900 - 420 * u, .8) * np.sin(np.pi * np.linspace(0, 1, int(.8 * SR)))])),
+    "sniff": lambda: edges(np.concatenate([1.3 * (noise(d, 14 + i) - lowpass(noise(d, 14 + i), 6)) * np.sin(np.pi * np.linspace(0, 1, int(d * SR))) ** 2 * .7 if d > .08 else np.zeros(int(d * SR)) for i, d in enumerate([.16, .05, .2])])),
+    "knock": lambda: seq([(.9 * sweep(lambda u: 230 - 70 * u, .1) * dec(.1, 34) + .25 * lowpass(noise(.1, 15), 5) * dec(.1, 60), i * .2) for i in range(3)]),
+    "buzz": lambda: edges(.3 * np.sign(np.sin(2 * np.pi * np.cumsum(185 + 30 * np.sin(tt(1.6) * 19) + 16 * np.sin(tt(1.6) * 47)) / SR)) * (.6 + .4 * np.sin(tt(1.6) * 31)), .1, .3),
+    "splash": lambda: 1.3 * lowpass(noise(.9, 16), 3) * dec(.9, 5) * (.7 + .3 * np.sin(tt(.9) * 60)) + .4 * sweep(lambda u: 260 + 500 * u, .9) * dec(.9, 9),
+    "slam": lambda: 1.1 * sweep(lambda u: 150 - 90 * u, .5) * dec(.5, 11) + .8 * lowpass(noise(.5, 17), 4) * dec(.5, 22),
+    "rustle": lambda: edges((noise(.7, 18) - lowpass(noise(.7, 18), 4)) * (.25 + .5 * (np.sin(tt(.7) * 44) > .2)) * .55, .03, .2),
+    "tweet": lambda: seq([(.22 * sweep(lambda u: 2600 + 900 * np.sin(u * 9), .13), 0), (.22 * sweep(lambda u: 3100 - 700 * u, .12), .19), (.2 * sweep(lambda u: 2500 + 1200 * u, .1), .36)]),
     "twinkle": lambda: seq([(.25 * bell(f, .5, 7), i * .07) for i, f in enumerate([1047, 1319, 1568, 2093, 2637])]),
 }
 sfx_cache = {}
@@ -139,7 +146,7 @@ def check(script):
     err += [f'duplicate beat id "{i}"' for i in sorted({i for i in ids if ids.count(i) > 1})]
     if script.get("style") != "toon": err.append('script.json needs "style": "toon"')
     done = {b["who"] for b in beats if b.get("signature")}
-    err += [f'{CAST[h]["name"]} never makes the signature sound ({CAST[h]["signature"]["pop"]})' for h in HEROES if h not in done]
+    err += [f'{CAST[h]["name"]} never makes the signature sound ({CAST[h]["signature"]["pop"]})' for h in ([k for k, v in CAST.items() if v.get("signature") and script["tale"] in v.get("tale", [])] if script.get("tale") else HEROES) if h not in done]
     for b in beats:
         if not b.get("say") and not b.get("dur"): err.append(f'beat "{b["id"]}" needs "say" or "dur" (silent action)')
         n = len(re.sub(r"[*_]", "", b.get("say") or "").split())
@@ -182,7 +189,7 @@ def main():
     err, warn = check(script)
     for w in warn: print("  note:", w)
     if err: sys.exit("\n".join("  !! " + e for e in err))
-    print("  script rules: ok (all four signature sounds present)")
+    print("  script rules: ok (every signature sound present)")
     if a.check: return
 
     import soundfile as sf

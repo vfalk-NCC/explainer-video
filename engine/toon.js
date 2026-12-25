@@ -4,6 +4,7 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LOOKS } from './look.js';
+import { tales } from './tales.js';
 import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
 export const CAST = await (await fetch(new URL('./toon-cast.json', import.meta.url))).json();
 
@@ -16,7 +17,8 @@ const MOODS = { // lid 0 open..1 shut, brow degrees (+ = inner end up), up = bro
   deadpan: { lid: .5, brow: 0, up: -.05, smile: 0 }, sleepy: { lid: .85, brow: 10, up: 0, smile: .2 },
 };
 
-export function createToon({ THREE, kit, scene, T, W, H, orient }) {
+/** createToon(ctx) = Wobbleton; createToon(ctx, { cast: ['red', 'wolf', 'granny'] }) = the characters of a fairy tale (engine/tales.js) */
+export function createToon({ THREE, kit, scene, T, W, H, orient }, { cast: wanted = ['tumbo', 'zinka', 'klonk', 'gerda', 'santa'] } = {}) {
   const { clamp, lerp, ramp, rand, ease } = kit, D = Math.PI / 180;
   // soft toy material: felt grain fixed to the object (not the world, so it never swims) + a warm glow along the silhouette
   const felt = { rimColor: { value: new THREE.Color(0xffe2c4) }, rimK: { value: .34 } };
@@ -222,15 +224,17 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   }
 
   // ------------------------------------------------------------ shared rig
-  const build = { tumbo, zinka, klonk, gerda, santa }, cast = {}, state = {};
+  const tale = tales({ THREE, kit, D, M, mat, bevel, smooth, warp, lathe, tube, mesh, ball, capsule, cone, cyl, rbox, group, fur, eye, mouthPart, brow, limb, black, white, sigAt, pulse,
+    inst: (...a) => inst(...a), noShadow: (m) => noShadow(m), ground: (...a) => ground(...a), stream: (...a) => stream(...a), star: (o) => props.star(o), rboxGeo: (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r), sph: new THREE.SphereGeometry(1, 20, 14), dot: new THREE.SphereGeometry(1, 10, 7) });
+  const build = { tumbo, zinka, klonk, gerda, santa, ...tale.build }, cast = {}, state = {};
   let shake = 0;
-  for (const who of Object.keys(build)) {
+  for (const who of wanted) { if (!build[who]) throw new Error(`unknown character "${who}" - available: ${Object.keys(build).join(', ')}`);
     const r = build[who](), outer = new THREE.Group(), inner = new THREE.Group();
     inner.add(...r.parts); outer.add(inner); outer.visible = false; scene.add(outer);
     /**
      * pose(t, o) once per frame for every character on screen (one that is not posed is hidden).
      * o: pos [x,y,z], face (deg, 0 = camera, 90 = right), scale, mood, look [x,y] (-1..1), arms [[out,fwd] left,right] or 'up'|'hips'|'wave'|'reach'|'flap',
-     *    walk (phase, e.g. distance*2), hop (height), squash (1 = normal, <1 flat, >1 tall), lean, roll (deg), headYaw, headTilt, still, legs [[out,fwd] left,right] (negative out = crossed); klonk: toast; gerda: neck. santa is a guest: call santa.pose too, never required
+     *    walk (phase, e.g. distance*2), hop (height), squash (1 = normal, <1 flat, >1 tall), lean, roll (deg), headYaw, headTilt, eyes (size, 1 = normal), still, legs [[out,fwd] left,right] (negative out = crossed); klonk: toast; gerda: neck. santa is a guest: call santa.pose too, never required
      */
     const pose = (t, o = {}) => {
       const seed = who.length * 1.7 + who.charCodeAt(0), s = sigTime(who, t), sg = r.sig(s, t, o) || {}, talk = talking(who, t);
@@ -240,9 +244,9 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
       outer.rotation.set(0, (o.face ?? 0) * D, 0); outer.scale.setScalar(sc);
       const q = (o.squash ?? 1) * (sg.squash ?? 1) * (1 + .012 * br + (talk ? .03 * open : 0)); inner.scale.set(1 / Math.sqrt(q), q, 1 / Math.sqrt(q));
       inner.rotation.set((o.lean ?? 0) * D, 0, ((o.roll ?? 0) + (w == null ? 0 : 5 * Math.sin(w))) * D);
-      r.head.rotation.set((-(o.headTilt ?? 0) - (talk ? 6 * open : 0)) * D, ((o.headYaw ?? 0) + (sg.headYaw ?? 0)) * D, (talk ? 4 * Math.sin(t * 5 + seed) : 1.5 * br) * D);
+      r.head.rotation.set((-(o.headTilt ?? 0) - (sg.headTilt ?? 0) - (talk ? 6 * open : 0)) * D, ((o.headYaw ?? 0) + (sg.headYaw ?? 0)) * D, (talk ? 4 * Math.sin(t * 5 + seed) : 1.5 * br) * D);
       const bk = (t + seed * .37) % 3.1, blink = o.still ? 0 : bk < .16 ? Math.sin(bk / .16 * Math.PI) : 0;
-      r.eyes.forEach(e => e.set(o.look ?? [0, 0], Math.max(m.lid, blink), m.eye ?? 1));
+      r.eyes.forEach(e => e.set(o.look ?? [0, 0], Math.max(m.lid, blink), (m.eye ?? 1) * (o.eyes ?? 1)));
       r.brows.forEach((b, i) => { const k = i ? 1 : -1; b.rotation.z = (90 - k * m.brow) * D; b.position.y = b.userData.y * (1 + .16 * m.up); });
       r.mouth.set(open, m.smile);
       const A = { up: [[160, 8], [160, 8]], hips: [[42, -10], [42, -10]], wave: [[r.rest, 0], [150 + 18 * Math.sin(t * 11), 10]], reach: [[14, 85], [14, 85]], flap: [[90 + 55 * Math.sin(t * 24), 0], [90 + 55 * Math.sin(t * 24), 0]] };
@@ -250,7 +254,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
       const ar = sg.arms ?? (typeof o.arms === 'string' ? A[o.arms] : o.arms) ?? [0, 1].map(i => [r.rest + 2 * br + (talk ? 16 * open : 0), w == null ? (talk ? 22 * open : 0) : 34 * Math.sin(w + i * Math.PI)]);
       r.arms.forEach((a, i) => a.set(...ar[i])); r.legs.forEach((l, i) => o.legs ? l.set(...o.legs[i]) : sg.legs ? l.set(...sg.legs[i]) : l.set(0, w == null ? 0 : 36 * Math.sin(w + (1 - i) * Math.PI)));
       shake = Math.max(shake, (sg.shake ?? 0) * Math.min(2, sc));
-      state[who] = { pos, sc, w: (CAST[who].size[0] + (s < 0 ? 0 : { klonk: 1.5, tumbo: 1.6, zinka: .5, gerda: .8 }[who] ?? 0)) * sc, h: (CAST[who].size[1] + (who === 'gerda' ? (o.neck ?? 0) + (s >= 0 ? 1.3 : 0) : s >= 0 ? ({ klonk: 1.5, zinka: 1.3, tumbo: .7 }[who] ?? 0) : 0)) * sc };
+      state[who] = { pos, sc, w: (CAST[who].size[0] + (s < 0 ? 0 : { klonk: 1.5, tumbo: 1.6, zinka: .5, gerda: .8 }[who] ?? CAST[who].grow?.[0] ?? 0)) * sc, h: (CAST[who].size[1] + (who === 'gerda' ? (o.neck ?? 0) + (s >= 0 ? 1.3 : 0) : s >= 0 ? ({ klonk: 1.5, zinka: 1.3, tumbo: .7 }[who] ?? CAST[who].grow?.[1] ?? 0) : 0)) * sc };
       return cast[who];
     };
     cast[who] = { who, group: outer, pose, height: CAST[who].size[1], sigTime: (t) => sigTime(who, t) };
@@ -260,7 +264,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   const FOV = 32, tanV = Math.tan(FOV / 2 * D), tanH = tanV * W / H;
   function frameShot(s) {
     const who = s.who ? [].concat(s.who) : null, box = who
-      ? who.map(w => { const c = state[w]; if (!c) throw new Error(`shot frames "${w}", but it is not posed at this time`); const cut = s.size === 'close' ? ({ klonk: .3, zinka: .2 }[w] ?? .52) : 0; return [c.pos[0] - c.w / 2, c.pos[0] + c.w / 2, c.pos[1] + c.h * cut, c.pos[1] + c.h, c.pos[2]]; })
+      ? who.map(w => { const c = state[w]; if (!c) throw new Error(`shot frames "${w}", but it is not posed at this time`); const cut = s.size === 'close' ? ({ klonk: .3, zinka: .2 }[w] ?? CAST[w].cut ?? .52) : 0; return [c.pos[0] - c.w / 2, c.pos[0] + c.w / 2, c.pos[1] + c.h * cut, c.pos[1] + c.h, c.pos[2]]; })
       : [[s.at[0] - (s.width ?? 6) / 2, s.at[0] + (s.width ?? 6) / 2, s.at[1], s.at[1] + (s.height ?? 4), s.at[2]]];
     if (s.headroom) box.forEach(b => { b[3] += (orient === 'landscape' ? .34 : .5) * (b[3] - b[2]); });
     const lo = (i) => Math.min(...box.map(b => b[i])), hi = (i) => Math.max(...box.map(b => b[i]));
@@ -284,7 +288,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   const popList = T.beats.flatMap((b, n) => {
     const txt = b.signature ? CAST[b.who].signature.pop : b.pop; if (!txt) return [];
     const words = b.signature ? txt.replace(/\.\.\./g, '').split(/[\s-]+/).reduce((a, w) => (a.length && a.at(-1).length < 3 && b.who === 'gerda' ? (a[a.length - 1] += '-' + w, a) : (a.push(w), a)), []) : txt.split('|');
-    const at = b.signature ? sigAt(b.who) : words.map((_, i) => i * Math.min(.35, (b.end - b.start) / words.length));
+    const at = b.signature ? sigAt(b.who) : words.map((_, i) => { const q = b.popAt?.[i]; return q == null ? i * Math.min(.35, (b.end - b.start) / words.length) : typeof q === 'string' ? parseFloat(q) * (b.end - b.start) : q; }); // "popAt": [seconds or "0.6x"] per word
     const land = orient === 'landscape';
     return words.map((text, i) => { // one huge word at a time, as wide as the frame allows (measured in the pop font)
       const start = b.start + (at[i] ?? i * .4), end = i + 1 < words.length ? b.start + at[i + 1] : Math.min(b.end + .45, T.beats[n + 1] && T.beats[n + 1].who !== b.who ? Math.max(b.end, T.beats[n + 1].start) : Infinity); // gone before somebody else speaks
@@ -312,11 +316,11 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
   }
 
   // ------------------------------------------------------------ sets
-  const inst = (geo, list, o = {}) => { // list: {p, s, r, c}
+  function inst(geo, list, o = {}) { // list: {p, s, r, c}
     const m = new THREE.InstancedMesh(geo, o.isMaterial ? o : M(0xffffff, o), list.length), d = new THREE.Object3D(), c = new THREE.Color();
     list.forEach((e, i) => { d.position.set(...e.p); d.scale.set(...(e.s ?? [1, 1, 1])); d.rotation.set(...(e.r ?? [0, 0, 0])); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, c.set(e.c ?? 0xffffff)); });
-    m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; };
-  const noShadow = (m) => { m.castShadow = false; return m; }; // small background parts: receive, don't cast (faster)
+    m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; }
+  function noShadow(m) { m.castShadow = false; return m; } // small background parts: receive, don't cast (faster)
   const unit = new THREE.BoxGeometry(1, 1, 1), sph = new THREE.SphereGeometry(1, 20, 14), dot = new THREE.SphereGeometry(1, 10, 7);
   const clouds = (n, y, z, spread) => inst(sph, Array.from({ length: n * 3 }, (_, i) => { const k = Math.floor(i / 3), j = i % 3, s = 2.6 + 2 * rand(k, 3); return { p: [(rand(k, 1) - .5) * spread + (j - 1) * s * 1.2, y + rand(k, 2) * 9 - (j === 1 ? 0 : s * .25), z - rand(k, 5) * 14], s: [s * (j === 1 ? 1.3 : .9), s * (j === 1 ? .8 : .55), s * .7] }; }), { emissive: 0xffffff, emissiveIntensity: .25 });
   const trees = (pts) => group([0, 0, 0], inst(new THREE.CylinderGeometry(.16, .22, 1, 10), pts.map(([x, z, s]) => ({ p: [x, .8 * s, z], s: [s, 1.6 * s, s], c: 0x8a5a35 }))), inst(sph, pts.flatMap(([x, z, s], i) => [{ p: [x, 2.3 * s, z], s: [1.15 * s, 1.2 * s, 1.15 * s], c: [0x55b84a, 0x6cc94f, 0x3fa65a][i % 3] }, { p: [x + .5 * s, 3.1 * s, z + .1], s: [.75 * s, .75 * s, .75 * s], c: 0x7ad65a }])));
@@ -547,6 +551,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }) {
     jar: ({ lid = 0x2f9e8f } = {}) => { const gl = lathe([[0, .02], [.6, .02], [.7, .12], [.7, 1.1], [.52, 1.3], [.52, 1.4]], mat('glass', undefined, { thickness: .12 })); gl.castShadow = false; return group([0, 0, 0], ...Array.from({ length: 34 }, (_, i) => { const a = i * 2.4, r = .48 * Math.sqrt(rand(i, 2)); return ball(.13, mat('gummy', [0xff5d73, 0xffd23f, 0x6fd0e8, 0xc58bff, 0x8fe06a][i % 5]), [Math.cos(a) * r, .2 + .7 * i / 34, Math.sin(a) * r], [1.1, .8, 1]); }), gl, mesh(bevel(.58, .58, .24, 40), mat('glaze', lid), [0, 1.5, 0])); },
     toast: () => group([0, 0, 0], rbox(.95, .85, .16, .08, M(0xb9702f)), rbox(.8, .7, .24, .07, M(0xf7cf8b))), // origin = centre; the same slice that pops out of Klonk
   });
+  Object.assign(SETS, tale.sets); Object.assign(props, tale.props);
   /** soft cloud of snow or dust that swells and vanishes: p.at(t, t0, [x,y,z], size) every frame */
   const poof = (n = 26, { color = 0xffffff, life = 1.1, salt = 0 } = {}) => { const m = kit.particles(n, { geometry: new THREE.SphereGeometry(1, 18, 12), material: M(color, { emissive: color, emissiveIntensity: .16 }) }); scene.add(m);
     m.at = (t, t0, p, size = 1) => { const u = (t - t0) / life; m.begin(); if (u >= 0 && u < 1) for (let i = 0; i < n; i++) { const a = i * 2.4, q = rand(i, salt + 71), o = 1 - (1 - u) ** 3, k = (.26 + .36 * q) * Math.min(1, u * 9) * (1 - ramp(u, .35, 1)); m.push(p[0] + Math.cos(a) * size * (.4 + 2.1 * q) * o, Math.max(.2, p[1] + size * ((rand(i, salt + 72) - .3) * 2.4 * o + .5 * u)), p[2] + Math.sin(a) * size * (.4 + 1.5 * q) * o, k * size); } m.end(); };

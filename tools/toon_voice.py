@@ -19,6 +19,7 @@ FEELS = {
     "sad":       dict(ex=.8, temp=.8, speed=.88, pitch=.96, gain=.9), "angry":  dict(ex=1.1, temp=.8, pitch=.97, gain=1.12),
     "sly":       dict(ex=.75, temp=.85, speed=.9, pitch=.97, gain=.92), "whisper": dict(ex=.45, temp=.7, speed=.92, gain=.62),
     "deadpan":   dict(ex=.35, temp=.65, speed=.92, pitch=.97),      "proud":    dict(ex=.95, temp=.85, speed=.95),
+    "falsetto":  dict(ex=.9, temp=.85, pitch=1.32, speed=1.0),        # somebody big pretending to be somebody small
     "surprised": dict(ex=1.15, temp=.95, pitch=1.07),               "sleepy":   dict(ex=.4, temp=.75, speed=.8, pitch=.94, gain=.8),
 }
 
