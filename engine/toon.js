@@ -224,7 +224,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }, { cast: wante
   }
 
   // ------------------------------------------------------------ shared rig
-  const tale = tales({ THREE, kit, D, M, mat, bevel, smooth, warp, lathe, tube, mesh, ball, capsule, cone, cyl, rbox, group, fur, eye, mouthPart, brow, limb, black, white, sigAt, pulse,
+  const tale = tales({ THREE, T, kit, D, M, mat, bevel, smooth, warp, lathe, tube, mesh, ball, capsule, cone, cyl, rbox, group, fur, eye, mouthPart, brow, limb, black, white, sigAt, pulse,
     inst: (...a) => inst(...a), noShadow: (m) => noShadow(m), ground: (...a) => ground(...a), stream: (...a) => stream(...a), star: (o) => props.star(o), rboxGeo: (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r), sph: new THREE.SphereGeometry(1, 20, 14), dot: new THREE.SphereGeometry(1, 10, 7) });
   const build = { tumbo, zinka, klonk, gerda, santa, ...tale.build }, cast = {}, state = {};
   let shake = 0;
@@ -257,7 +257,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }, { cast: wante
       state[who] = { pos, sc, w: (CAST[who].size[0] + (s < 0 ? 0 : { klonk: 1.5, tumbo: 1.6, zinka: .5, gerda: .8 }[who] ?? CAST[who].grow?.[0] ?? 0)) * sc, h: (CAST[who].size[1] + (who === 'gerda' ? (o.neck ?? 0) + (s >= 0 ? 1.3 : 0) : s >= 0 ? ({ klonk: 1.5, zinka: 1.3, tumbo: .7 }[who] ?? CAST[who].grow?.[1] ?? 0) : 0)) * sc };
       return cast[who];
     };
-    cast[who] = { who, group: outer, pose, height: CAST[who].size[1], sigTime: (t) => sigTime(who, t) };
+    cast[who] = { who, rig: r, group: outer, pose, height: CAST[who].size[1], sigTime: (t) => sigTime(who, t) };
   }
 
   // ------------------------------------------------------------ camera: frames characters in any aspect
@@ -324,7 +324,7 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }, { cast: wante
   const unit = new THREE.BoxGeometry(1, 1, 1), sph = new THREE.SphereGeometry(1, 20, 14), dot = new THREE.SphereGeometry(1, 10, 7);
   const clouds = (n, y, z, spread) => inst(sph, Array.from({ length: n * 3 }, (_, i) => { const k = Math.floor(i / 3), j = i % 3, s = 2.6 + 2 * rand(k, 3); return { p: [(rand(k, 1) - .5) * spread + (j - 1) * s * 1.2, y + rand(k, 2) * 9 - (j === 1 ? 0 : s * .25), z - rand(k, 5) * 14], s: [s * (j === 1 ? 1.3 : .9), s * (j === 1 ? .8 : .55), s * .7] }; }), { emissive: 0xffffff, emissiveIntensity: .25 });
   const trees = (pts) => group([0, 0, 0], inst(new THREE.CylinderGeometry(.16, .22, 1, 10), pts.map(([x, z, s]) => ({ p: [x, .8 * s, z], s: [s, 1.6 * s, s], c: 0x8a5a35 }))), inst(sph, pts.flatMap(([x, z, s], i) => [{ p: [x, 2.3 * s, z], s: [1.15 * s, 1.2 * s, 1.15 * s], c: [0x55b84a, 0x6cc94f, 0x3fa65a][i % 3] }, { p: [x + .5 * s, 3.1 * s, z + .1], s: [.75 * s, .75 * s, .75 * s], c: 0x7ad65a }])));
-  const ground = (color, r = 160) => { const m = mesh(new THREE.CircleGeometry(r, 48), M(color, { roughness: .95 }), [0, 0, 0], [1, 1, 1], [-Math.PI / 2, 0, 0]); m.castShadow = false; return m; };
+  const ground = (color, r = 160) => { const m = mesh(new THREE.RingGeometry(0, r, 48, 32), M(color, { roughness: .95 }), [0, 0, 0], [1, 1, 1], [-Math.PI / 2, 0, 0]); m.castShadow = false; return m; };
   const SETS = {
     /** Wobbleton square: cobbled plaza, crooked mushroom / acorn / dome houses on terraced hills, lantern strings. Characters act around z = 0.
      *  time: day | sunset | night; winter: snow + a big Christmas tree (lit at night). set.lights(0..1) switches windows, lanterns and tree off and on. Call set.update(t) (balloons, smoke, snow) */

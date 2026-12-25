@@ -1,0 +1,79 @@
+{
+  "style": "toon",
+  "format": "episode",
+  "tale": "goats-bridge",
+  "title": "The Three Goats and the Very Sleepy Troll",
+  "music": "bouncy",
+  "youtube": {"title": "Three Billy Goats and the Very SLEEPY Troll 🐐💤", "description": "Trip, trap! WHO is on my bridge?! The troll only wants a nap. But here come three goats: a tiny one, a quiet one and a very, very BIG one...\n\nA funny new version of the old Norwegian folk tale The Three Billy Goats Gruff.", "tags": ["three billy goats gruff", "fairy tale for kids", "funny cartoon", "troll", "goats", "cartoon for kids", "bedtime story", "trip trap"], "thumbAt": "who3"},
+  "chapters": [
+    { "title": "Who is on MY bridge?", "music": "sneaky", "short": {"title": "WHO is on my BRIDGE?!", "description": "This is a troll. He only wants a nap. Trip, trap!"},
+      "beats": [
+        { "id": "hook", "who": "troll", "say": "WHO is on my *BRIDGE?!*", "feel": "shout", "sfx": [["thud", 0, 1]], "pause": 0.3 },
+        { "id": "this", "say": "This is a troll. He only wants a *nap*.", "feel": "deadpan", "sfx": [["snore", 0.2, 0.7]], "pause": 0.1 },
+        { "id": "nap", "dur": 1.5, "pop": "Zzz...", "sfx": [["snore", 0, 1.1]], "pause": 0 },
+        { "id": "trip1", "dur": 1.9, "pop": "TRIP!|TRAP!|TRIP!|TRAP!", "popAt": [0, 0.45, 0.9, 1.35], "sfx": [["clonk", 0, 1], ["knock", 0.45, 1.2], ["clonk", 0.9, 1.1], ["knock", 1.35, 1.3]], "pause": 0.1 },
+        { "id": "baa", "who": "pip", "signature": true, "pause": 0.1 },
+        { "id": "grr", "who": "troll", "signature": true, "pause": 0.2 },
+        { "id": "itis", "who": "pip", "say": "It is me! The *tiny* goat!", "feel": "excited", "pause": 0.1 },
+        { "id": "grass", "who": "pip", "say": "I want to eat the grass over *there!*", "feel": "excited", "pause": 0.2 },
+        { "id": "eatyou", "who": "troll", "say": "I will eat *YOU!* After my nap.", "feel": "angry", "pause": 0.3 },
+        { "id": "brother", "who": "pip", "say": "Wait for my brother! He is much *bigger*.", "feel": "sly", "pause": 0.2 },
+        { "id": "quiet", "who": "troll", "say": "Is he... *quiet?*", "feel": "whisper", "pause": 0.3 },
+        { "id": "um", "who": "pip", "say": "Um... Bye *bye!*", "feel": "excited", "sfx": [["clonk", "0.6x", 0.7], ["knock", "0.75x", 0.8], ["clonk", "0.9x", 0.7]], "pause": 0.4 }
+      ] },
+    { "title": "Shh! Tippy toe!", "music": "sneaky", "short": {"title": "The most QUIET goat in the world", "description": "Tippy toe... tippy toe... SQUEAK!"},
+      "beats": [
+        { "id": "polite", "who": "bop", "say": "Hello! I will be very, *very* quiet.", "feel": "whisper", "pause": 0.1 },
+        { "id": "good", "who": "troll", "say": "*Good*.", "feel": "deadpan", "pause": 0.2 },
+        { "id": "tippy", "who": "bop", "say": "Tippy toe... tippy *toe*...", "feel": "whisper", "pause": 0 },
+        { "id": "sq1", "dur": 1.3, "pop": "SQUEAK!", "sfx": [["squeak", 0, 1.3]], "pause": 0.1 },
+        { "id": "shh", "who": "bop", "say": "Shh! Be quiet, *bridge!*", "feel": "whisper", "pause": 0.1 },
+        { "id": "sq2", "dur": 1.7, "pop": "SQUEAK!|SQUEAK!", "popAt": [0, 0.6], "sfx": [["squeak", 0, 1.2], ["squeak", 0.6, 1.5]], "pause": 0.1 },
+        { "id": "rumble", "dur": 1.4, "pop": "RUMBLE!", "sfx": [["growl", 0, 1], ["growl", 0.35, 1.2]], "pause": 0.1 },
+        { "id": "tummy", "who": "bop", "say": "Oops! That was my *tummy*.", "feel": "scared", "pause": 0.2 },
+        { "id": "didit", "who": "bop", "say": "I *DID* it! I was so *QUIET!*", "feel": "shout", "sfx": [["tada", "0.9x", 0.8]], "pause": 0.1 },
+        { "id": "awake", "who": "troll", "say": "That is *IT!* Now I am awake!", "feel": "shout", "sfx": [["boing", 0, 0.8]], "pause": 0.3 }
+      ] },
+    { "title": "The big one", "music": "sneaky",
+      "beats": [
+        { "id": "came", "say": "And then came the *big* one.", "feel": "whisper", "pause": 0.2 },
+        { "id": "steps", "dur": 2.4, "pop": "BOOM!|BOOM!|BOOM!", "popAt": [0, 0.8, 1.6], "sfx": [["boom", 0, 1], ["boom", 0.8, 1.2], ["bigboom", 1.6, 1.1]], "pause": 0.1 },
+        { "id": "notsc", "who": "troll", "say": "I am not scared. I am not *scared*.", "feel": "scared", "pause": 0.2 },
+        { "id": "who3", "who": "troll", "say": "Who is... *Oh*.", "feel": "surprised", "pause": 0.4 },
+        { "id": "hello", "who": "boom", "say": "*Hello*.", "feel": "normal", "pause": 0.1 },
+        { "id": "blink", "dur": 1.5, "sfx": [["crickets", 0, 1.4]], "pause": 0 },
+        { "id": "voice", "who": "troll", "say": "Why is your voice so *tiny?*", "feel": "surprised", "pause": 0.2 },
+        { "id": "bow", "who": "boom", "say": "I do not know. Do you like my *bow* tie?", "feel": "normal", "pause": 0.2 },
+        { "id": "nice", "who": "troll", "say": "It is... very *nice*.", "feel": "normal", "pause": 0.2 },
+        { "id": "thanks", "who": "boom", "say": "*Thank* you!", "feel": "excited", "pause": 0 },
+        { "id": "hop", "dur": 2.0, "pop": "BOOM!|BONK!", "popAt": [0.35, 0.8], "sfx": [["bigboom", 0.35, 1.3], ["bounce", 0.4, 1], ["clonk", 0.8, 1.4]], "pause": 0.3 }
+      ] },
+    { "title": "The bridge is a drum", "music": "chase", "short": {"title": "Stop it, FOOT!", "description": "Trip! Trap! Squeak! BOOM! The troll does not want to dance. But his foot does."},
+      "beats": [
+        { "id": "every", "who": "pip", "say": "Come on! *Everybody* over!", "feel": "excited", "pause": 0 },
+        { "id": "beat1", "dur": 3.2, "pop": "TRIP!|TRAP!|SQUEAK!|BOOM!|TRIP!|TRAP!|SQUEAK!|BOOM!", "popAt": [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8], "sfx": [["clonk", 0], ["knock", 0.4, 1.2], ["squeak", 0.8, 1.1], ["boom", 1.2, 1.1], ["clonk", 1.6], ["knock", 2.0, 1.2], ["squeak", 2.4, 1.1], ["boom", 2.8, 1.1]], "pause": 0 },
+        { "id": "noise", "who": "troll", "say": "Stop that *noise!*", "feel": "angry", "pause": 0 },
+        { "id": "beat2", "dur": 1.6, "pop": "TRIP!|TRAP!|SQUEAK!|BOOM!", "popAt": [0, 0.4, 0.8, 1.2], "sfx": [["clonk", 0], ["knock", 0.4, 1.2], ["squeak", 0.8, 1.1], ["boom", 1.2, 1.1]], "pause": 0 },
+        { "id": "foot", "who": "troll", "say": "What? Stop it, *foot!*", "feel": "surprised", "sfx": [["step", 0.2], ["step", 0.6], ["step", 1.0], ["step", 1.4]], "pause": 0.1 },
+        { "id": "tum2", "who": "troll", "say": "Oh no. Not *you* too, tummy!", "feel": "scared", "sfx": [["boing", "0.8x", 0.7]], "pause": 0 },
+        { "id": "beat3", "dur": 3.2, "pop": "TRIP!|TRAP!|SQUEAK!|BOOM!|TRIP!|TRAP!|SQUEAK!|BOOM!", "popAt": [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8], "sfx": [["clonk", 0], ["knock", 0.4, 1.2], ["squeak", 0.8, 1.1], ["boom", 1.2, 1.1], ["clonk", 1.6], ["knock", 2.0, 1.2], ["squeak", 2.4, 1.1], ["boom", 2.8, 1.1]], "pause": 0 },
+        { "id": "loveit", "who": "troll", "say": "I *LOVE* it! Louder! *LOUDER!*", "feel": "shout", "pause": 0 },
+        { "id": "beat4", "dur": 1.6, "pop": "BOOM!|BOOM!|BOOM!", "popAt": [0, 0.5, 1.0], "sfx": [["boom", 0, 1.1], ["boom", 0.5, 1.2], ["bigboom", 1.0, 1.2]], "pause": 0 },
+        { "id": "crack", "dur": 1.7, "pop": "CRACK!", "sfx": [["crack", 0, 1.5], ["crack", 0.7, 0.8]], "pause": 0 },
+        { "id": "oops", "who": "boom", "say": "*Oops*.", "feel": "normal", "pause": 0.1 },
+        { "id": "fall", "dur": 1.8, "pop": "SPLASH!", "popAt": [0.75], "sfx": [["slidedown", 0, 1], ["splash", 0.75, 1.6], ["thud", 0.8, 1]], "pause": 0.2 }
+      ] },
+    { "title": "Good night, troll", "music": "bouncy",
+      "beats": [
+        { "id": "again", "who": "pip", "say": "Again! *Again!*", "feel": "excited", "pause": 0.2 },
+        { "id": "mybed", "who": "troll", "say": "Oh no! My bridge! My *bed!*", "feel": "sad", "sfx": [["sadhorn", "0.9x", 0.7]], "pause": 0.3 },
+        { "id": "onme", "who": "boom", "say": "You can sleep on *me*.", "feel": "normal", "pause": 0.2 },
+        { "id": "soft", "who": "troll", "say": "Oh... You are so *soft*...", "feel": "whisper", "pause": 0.2 },
+        { "id": "final", "say": "And then, finally, the troll had his *nap*.", "feel": "whisper", "sfx": [["twinkle", "0.8x", 0.8]], "pause": 0.3 },
+        { "id": "still", "dur": 1.4, "sfx": [["crickets", 0, 1.2]], "pause": 0 },
+        { "id": "snore1", "dur": 2.2, "pop": "SNOOORE!", "sfx": [["snore", 0, 2.2], ["growl", 0.3, 0.8]], "pause": 0.1 },
+        { "id": "whois", "who": "pip", "say": "WHO is on my *BROTHER?!*", "feel": "shout", "pause": 0.2 },
+        { "id": "dream", "who": "troll", "say": "Trip, trap... *Hee hee*.", "spoken": "Trip, trap. Hee hee.", "feel": "whisper", "sfx": [["snore", "0.95x", 0.6]], "pause": 0.5 }
+      ] }
+  ]
+}

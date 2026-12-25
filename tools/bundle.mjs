@@ -20,7 +20,7 @@ fs.copyFileSync(path.join(ROOT, 'engine/kit.js'), path.join(web, 'kit.js'));
 let sceneSrc = fs.readFileSync(path.join(ROOT, 'videos', slug, 'scene.js'), 'utf8');
 sceneSrc = sceneSrc.replace(/from '\.\.\/([\w.-]+\.js)'/g, (m, f) => { fs.copyFileSync(path.join(ROOT, 'videos', f), path.join(web, f)); return `from './${f}'`; });
 if (script.style === 'toon') { // toon library + cast
-  for (const f of ['toon.js', 'tales.js', 'toon-cast.json']) fs.copyFileSync(path.join(ROOT, 'engine', f), path.join(web, f));
+  for (const f of ['toon.js', 'tales.js', 'tales-pigs.js', 'tales-puppet.js', 'tales-goats.js', 'toon-cast.json']) fs.copyFileSync(path.join(ROOT, 'engine', f), path.join(web, f));
   sceneSrc = sceneSrc.replace(/from '\/engine\/toon\.js'/g, "from './toon.js'");
 }
 fs.writeFileSync(path.join(web, 'scene.js'), sceneSrc);

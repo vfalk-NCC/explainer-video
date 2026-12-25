@@ -1,6 +1,6 @@
 ---
 name: toon-video
-description: Create funny 3D cartoon videos for children (about 4-12 years) in the Wobbleton universe with the four recurring characters Tumbo, Zinka, Klonk and Gerda, show the finished films in the chat, and after the user's yes publish them to YouTube as normal videos and Shorts. Use when the user asks for a kids' video, barnvideo, tecknat, cartoon, toon, "ny video med figurerna", a Wobbleton episode or Short, or names one of the characters. Not for technical explainers (use explainer-video).
+description: Create funny 3D cartoon videos for children (about 4-12 years) in the Wobbleton universe with the four recurring characters Tumbo, Zinka, Klonk and Gerda, show the finished films in the chat, and after the user's yes publish them to YouTube as normal videos and Shorts. Use when the user asks for a kids' video, barnvideo, tecknat, cartoon, toon, "ny video med figurerna", a Wobbleton episode or Short, names one of the characters, or wants a fairy tale (saga: Little Red, the Wolf, Pinocchio, the Billy Goats) in the same style. Not for technical explainers (use explainer-video).
 ---
 
 # Toon video
@@ -37,6 +37,24 @@ Everything is original. Never copy characters, names, catchphrases or logos from
 **The Wobbleton look** (the user asked for better graphics that do not resemble other channels): plush fur, felt surfaces, warm light with a glow along the
 silhouettes, soft haze, crooked mushroom and acorn houses round a cobbled plaza. No blocky figures, no plain box houses, no flat plastic. New things are
 built the same way: `toon.M(color)` for soft material, `toon.mat(kind, color)` for shiny ones, `fur()` for anything alive, rounded and slightly crooked shapes.
+
+## Fairy tales: the other kind of film
+Classic tales with **their own cast** in the same look, voices and catchphrase style; the four Wobbleton friends are not in them. In script.json set `"tale": "<slug>"` (it must match
+`tale` of the characters in `engine/toon-cast.json`) and in scene.js `createToon(ctx, { cast: ['red', 'wolf', 'granny'] })`. One main film of 2-5 min plus **exactly 3 Shorts** (three chapters with `short`).
+
+| Tale (slug) | Cast (catchphrase) | Sets / props | File |
+|---|---|---|---|
+| `red-hood` | red (SKIPPITY-SKIPPITY-CAKE!), wolf (SNIFFA-SNIFFA-AWOO!), granny (HUPPITY-HUPPITY-HO!) | forest {cottage}, granny; gnome hive puddle bird dizzy | `engine/tales.js` |
+| `big-bad-wolf` | wolf, noodle, twig, bricks (OINKA-OINKA-NOPE!) | meadow, stickroom, brickroom; duck bdaycake card wind shower partytable partyhat ketchup | `engine/tales-pigs.js` |
+| `long-nose` | pinocchio (CLICKA-CLACKA-BOING!), geppetto, cricket (CHIRPA-CHIRPA-FIB!) | workshop, sea, belly; fish boat rod cookiejar teacup teatable | `engine/tales-puppet.js` |
+| `goats-bridge` | pip (TRIPPA-TRAPPA-BAAA!), bop, boom, troll (GRUMBLA-GRUMBLA-WHO?!) | bridge (`.crack(u)`, `.deck(x)`); trollbed crown | `engine/tales-goats.js` |
+
+- **Only tales old enough to be free** (Perrault, Grimm, Collodi, Asbjornsen & Moe, Andersen, Aesop), and only the tale itself: never the look, songs or added names of a film version (no Disney puppet or
+  "Jiminy"). Authors who died less than 70 years ago (Astrid Lindgren, Tove Jansson, Roald Dahl) are protected: say so and suggest original characters instead.
+- **Turn the tale round once**: the wolf wants cake, not granny; the pigs' wolf only has a birthday; the lie that grows the nose is what saves them; the troll is tired, not hungry. Nobody is eaten, nobody is mean at heart.
+- A new tale gets its own `engine/tales-<x>.js` (same shape: `{ build, sets, props }`), an import in `engine/tales.js`, a name in the file list of `tools/bundle.mjs`, its cast in `toon-cast.json` with a `signature`
+  for at least one of them, and `engine/catchphrases/<who>.wav`.
+- Things that made these films work: a cold open of 2 s with the funniest situation, the same sound for the same gag every time (BOING), pop words on the exact beat (`popAt`), and a last line that turns the ending.
 
 ## The look: nine techniques, in EVERY video
 The user asked for all of these. The engine (`engine/look.js`, `engine/toon.js`) switches most of them on by itself; the last column is what each scene must still do. `videos/toon-look/scene.js` shows all nine: copy from it.
@@ -135,6 +153,7 @@ questions asking for personal information, misleading titles. Falls are bouncy a
   words come from the cast); or `dur` for silent action. `pop` = huge word(s), `|` shows them one after another (keep under 9 letters each).
   `pause` = silence after. `sfx` = `[name, at, volume]`, `at` = seconds into the beat, `"0.5x"` = halfway, `"end"`.
   `spoken` = what the voice reads when the spelling misleads it (`"say": "Noooo!"`, `"spoken": "Nohh!"`). `feel` = how it is acted (see Voices), `takes`, `caption: false`.
+  `popAt` = when each pop word lands: seconds or `"0.6x"` of the beat, one per word (`"pop": "TRIP!|TRAP!", "popAt": [0, 0.45]`); give the sfx the same times.
 - `tools/toon_audio.py --sfx-list` lists sounds and moods. New sound: add a line to `SFX` in that file.
 - `thumbAt` = a beat with a big pop word and a big face. `title` and `short.title`: at most 60 characters, honest, one word in capitals.
 
@@ -160,7 +179,7 @@ export default function build(ctx) {
 ```
 - **Pure function of t**: no `Math.random`, `Date` or stored state; use `kit.rand(i, salt)`, `kit.ramp(t, a, b, ease)`, `kit.keys`, `kit.fract`. Time only via `T.start/end/dur/at(id)`.
 - **`pose(t, {...})` every frame** for everyone on screen; whoever is not posed is hidden. Options: `pos`, `face` (degrees, 0 = camera, 90 = right), `scale, mood, look [x,y],
-  arms, walk, hop, squash, lean, roll, headYaw, headTilt`; `legs: [[out,fwd],[out,fwd]]`; guest star `toon.cast.santa`; Klonk `toast` 0..1, Gerda `neck` 0..3. Moods: happy angry scared sad smug surprised deadpan sleepy.
+  arms, walk, hop, squash, lean, roll, headYaw, headTilt, eyes` (size, 1 = normal); `legs: [[out,fwd],[out,fwd]]`; guest star `toon.cast.santa`; Klonk `toast` 0..1, Gerda `neck` 0..3. Moods: happy angry scared sad smug surprised deadpan sleepy.
   Arms: up hips wave reach flap or `[[out, fwd], [out, fwd]]` in degrees. Lip sync, blinking, breathing and signature animation are automatic.
 - **Everyone reacts, always**: set mood + look for the listeners too. A cut to a reaction is half the joke.
 - Motion: `toon.jump` (anticipation, arc, landing squash), `toon.walk(t, t0, t1, a, b, {stride})`, `toon.burst(n).at(t, t0, pos)` (confetti, crumbs, snow). Anticipate, exaggerate, squash on impact, `shake` 1-3 in `toon.frame`.

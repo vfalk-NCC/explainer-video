@@ -378,5 +378,405 @@
    1.6,
    0.9
   ]
+ },
+ "noodle": {
+  "name": "Noodle",
+  "tale": [
+   "big-bad-wolf"
+  ],
+  "voice": "am_puck",
+  "speed": 0.95,
+  "pitch": 1.1,
+  "color": "#8fd0ff",
+  "size": [
+   2.0,
+   2.75
+  ],
+  "cut": 0.38,
+  "act": {
+   "voice": {
+    "am_puck": 0.6,
+    "am_michael": 0.4
+   },
+   "refPitch": 1.14,
+   "pitch": 1.14,
+   "speed": 0.95,
+   "ex": 1.0,
+   "audition": "Ohhh. I am in the bath. Hey! Where is my house? Where is my duck? I love my duck! Oh no, oh no! Did you say cake?"
+  }
+ },
+ "twig": {
+  "name": "Twig",
+  "tale": [
+   "big-bad-wolf"
+  ],
+  "voice": "bm_fable",
+  "speed": 1.05,
+  "pitch": 1.2,
+  "color": "#8fe08a",
+  "size": [
+   1.7,
+   3.2
+  ],
+  "cut": 0.5,
+  "act": {
+   "voice": {
+    "bm_fable": 0.5,
+    "am_liam": 0.5
+   },
+   "refPitch": 1.24,
+   "pitch": 1.14,
+   "speed": 1.04,
+   "ex": 1.15,
+   "audition": "Oh no! Oh no, oh no! Is that the wolf? He is going to EAT us! I was in the shower! Quick, close the door! Help!"
+  }
+ },
+ "bricks": {
+  "name": "Bricks",
+  "tale": [
+   "big-bad-wolf"
+  ],
+  "voice": "af_kore",
+  "speed": 1.0,
+  "pitch": 1.2,
+  "color": "#ffb347",
+  "size": [
+   1.8,
+   2.75
+  ],
+  "cut": 0.38,
+  "act": {
+   "voice": {
+    "af_kore": 0.5,
+    "af_nova": 0.5
+   },
+   "refPitch": 1.18,
+   "pitch": 1.1,
+   "speed": 1.0,
+   "ex": 1.05,
+   "audition": "All right, everybody! One, two, three, pull! Ha! My house is made of bricks! Nobody gets in. Nobody! That is a big, big bottom."
+  },
+  "signature": {
+   "spoken": "Oinka! Oinka! Nope!",
+   "pop": "OINKA-OINKA-NOPE!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "bounce",
+     0,
+     0.5
+    ],
+    [
+     "bounce",
+     0.28,
+     0.5
+    ],
+    [
+     "clonk",
+     0.66,
+     0.9
+    ]
+   ],
+   "feel": "excited",
+   "move": "no to the left, no to the right, then hooves crossed in a big X"
+  },
+  "grow": [
+   0.6,
+   0.6
+  ]
+ },
+ "pinocchio": {
+  "name": "Pinocchio",
+  "tale": [
+   "long-nose"
+  ],
+  "voice": "af_river",
+  "speed": 1.0,
+  "pitch": 1.25,
+  "color": "#ffc27a",
+  "size": [
+   1.7,
+   2.9
+  ],
+  "cut": 0.42,
+  "act": {
+   "voice": {
+    "af_river": 0.55,
+    "am_adam": 0.45
+   },
+   "refPitch": 1.36,
+   "pitch": 1.16,
+   "speed": 1.03,
+   "ex": 1.1,
+   "audition": "Hello! It was not me! No, no, no! It was a bird! A very big bird! Hee hee! Oh no. Look at my nose! Papa, wait for me!"
+  },
+  "signature": {
+   "spoken": "Clicka! Clacka! Boing!",
+   "pop": "CLICKA-CLACKA-BOING!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "clonk",
+     0,
+     0.5
+    ],
+    [
+     "clonk",
+     0.3,
+     0.6
+    ],
+    [
+     "boing",
+     0.62,
+     1.1
+    ]
+   ],
+   "feel": "excited",
+   "move": "wooden arm left, wooden arm right, then the nose pops out"
+  },
+  "grow": [
+   1.2,
+   0.6
+  ]
+ },
+ "geppetto": {
+  "name": "Geppetto",
+  "tale": [
+   "long-nose"
+  ],
+  "voice": "bm_george",
+  "speed": 0.95,
+  "pitch": 1.0,
+  "color": "#a9c4ff",
+  "size": [
+   2.3,
+   4.0
+  ],
+  "cut": 0.52,
+  "act": {
+   "voice": {
+    "bm_george": 0.6,
+    "bm_lewis": 0.4
+   },
+   "refPitch": 1.0,
+   "pitch": 1.0,
+   "speed": 0.97,
+   "ex": 1.05,
+   "audition": "Oh, my boy, my boy! Who ate all my cookies? Do you want some tea? Ha ha ha! It is quite nice in here. But oh, the smell!"
+  }
+ },
+ "cricket": {
+  "name": "Cricket",
+  "tale": [
+   "long-nose"
+  ],
+  "voice": "bm_daniel",
+  "speed": 1.05,
+  "pitch": 1.25,
+  "color": "#a6e87a",
+  "size": [
+   1.2,
+   2.0
+  ],
+  "cut": 0.45,
+  "act": {
+   "voice": {
+    "bm_daniel": 0.5,
+    "am_echo": 0.5
+   },
+   "refPitch": 1.26,
+   "pitch": 1.2,
+   "speed": 1.05,
+   "ex": 1.05,
+   "audition": "Excuse me! Stop! That is not true! You cannot swim. Full speed ahead! Oh dear. That is a very big fish. Tell a fib! Now!"
+  },
+  "signature": {
+   "spoken": "Chirpa! Chirpa! Fib!",
+   "pop": "CHIRPA-CHIRPA-FIB!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "tweet",
+     0,
+     0.5
+    ],
+    [
+     "tweet",
+     0.3,
+     0.5
+    ],
+    [
+     "whistle",
+     0.62,
+     0.8
+    ]
+   ],
+   "feel": "excited",
+   "move": "rub the wings left, right, then point and blow the whistle"
+  },
+  "grow": [
+   0.6,
+   0.6
+  ]
+ },
+ "pip": {
+  "name": "Pip",
+  "tale": [
+   "goats-bridge"
+  ],
+  "voice": "af_bella",
+  "speed": 1.05,
+  "pitch": 1.35,
+  "color": "#ffe08a",
+  "size": [
+   1.5,
+   2.1
+  ],
+  "cut": 0.42,
+  "act": {
+   "voice": {
+    "af_bella": 0.6,
+    "af_nova": 0.4
+   },
+   "refPitch": 1.3,
+   "pitch": 1.24,
+   "speed": 1.05,
+   "ex": 1.15,
+   "audition": "Hello! It is me! The tiny goat! Trip, trap, trip, trap! I want to eat the grass! My brother is much bigger! Hee hee! Bye bye!"
+  },
+  "signature": {
+   "spoken": "Trippa! Trappa! Baaa!",
+   "pop": "TRIPPA-TRAPPA-BAAA!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "clonk",
+     0,
+     0.5
+    ],
+    [
+     "clonk",
+     0.3,
+     0.6
+    ],
+    [
+     "ding",
+     0.62,
+     0.8
+    ]
+   ],
+   "feel": "excited",
+   "move": "left hoof, right hoof, then a jump with both arms up"
+  },
+  "grow": [
+   0.6,
+   0.6
+  ]
+ },
+ "bop": {
+  "name": "Bop",
+  "tale": [
+   "goats-bridge"
+  ],
+  "voice": "am_puck",
+  "speed": 1.0,
+  "pitch": 1.08,
+  "color": "#ffb877",
+  "size": [
+   1.7,
+   3.05
+  ],
+  "cut": 0.5,
+  "act": {
+   "voice": {
+    "am_puck": 0.6,
+    "am_liam": 0.4
+   },
+   "refPitch": 1.12,
+   "pitch": 1.06,
+   "speed": 1.0,
+   "ex": 1.05,
+   "audition": "Oh! I am so sorry! I will be very, very quiet. Shh! Tippy toe, tippy toe. Oops! Sorry! That was my tummy. I did it!"
+  }
+ },
+ "boom": {
+  "name": "Boom",
+  "tale": [
+   "goats-bridge"
+  ],
+  "voice": "af_sky",
+  "speed": 1.0,
+  "pitch": 1.45,
+  "color": "#c9d3ff",
+  "size": [
+   3.9,
+   5.5
+  ],
+  "cut": 0.55,
+  "act": {
+   "voice": {
+    "af_sky": 0.7,
+    "af_nicole": 0.3
+   },
+   "refPitch": 1.4,
+   "pitch": 1.42,
+   "speed": 1.0,
+   "ex": 0.95,
+   "audition": "Hello. I am the big one. Do you like my bow tie? Thank you. Oh, I am so sorry. Can I give you a hug? You are very nice."
+  }
+ },
+ "troll": {
+  "name": "Troll",
+  "tale": [
+   "goats-bridge"
+  ],
+  "voice": "am_onyx",
+  "speed": 0.95,
+  "pitch": 0.85,
+  "color": "#a6e0b8",
+  "size": [
+   3.0,
+   4.4
+  ],
+  "cut": 0.5,
+  "act": {
+   "voice": {
+    "am_onyx": 0.6,
+    "bm_lewis": 0.4
+   },
+   "refPitch": 0.86,
+   "pitch": 0.84,
+   "speed": 1.0,
+   "ex": 1.15,
+   "audition": "Who is that on my bridge? I am trying to sleep! Grr! Be quiet! Oh no. Stop it, foot! Ha ha ha! I like it! Good night, everybody."
+  },
+  "signature": {
+   "spoken": "Grumbla! Grumbla! Who?!",
+   "pop": "GRUMBLA-GRUMBLA-WHO?!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "growl",
+     0,
+     0.6
+    ],
+    [
+     "growl",
+     0.3,
+     0.7
+    ],
+    [
+     "thud",
+     0.62,
+     1.1
+    ]
+   ],
+   "feel": "angry",
+   "move": "shakes with anger twice, then throws his arms out"
+  },
+  "grow": [
+   1.2,
+   0.5
+  ]
  }
 }

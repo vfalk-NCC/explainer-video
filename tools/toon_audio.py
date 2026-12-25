@@ -71,6 +71,11 @@ SFX = {
     "splash": lambda: 1.3 * lowpass(noise(.9, 16), 3) * dec(.9, 5) * (.7 + .3 * np.sin(tt(.9) * 60)) + .4 * sweep(lambda u: 260 + 500 * u, .9) * dec(.9, 9),
     "slam": lambda: 1.1 * sweep(lambda u: 150 - 90 * u, .5) * dec(.5, 11) + .8 * lowpass(noise(.5, 17), 4) * dec(.5, 22),
     "rustle": lambda: edges((noise(.7, 18) - lowpass(noise(.7, 18), 4)) * (.25 + .5 * (np.sin(tt(.7) * 44) > .2)) * .55, .03, .2),
+    "whistle": lambda: edges(.34 * np.sin(2 * np.pi * np.cumsum(2350 + 90 * np.sign(np.sin(2 * np.pi * 34 * tt(.55)))) / SR) * np.minimum(1, dec(.55, 1.5) * 1.6) + .05 * noise(.55, 21) * dec(.55, 3)),
+    "burp": lambda: edges(.6 * np.tanh(3 * np.sin(2 * np.pi * np.cumsum(95 - 32 * tt(1.3) / 1.3 + 14 * np.sin(2 * np.pi * 21 * tt(1.3))) / SR)) * (.6 + .4 * np.sin(2 * np.pi * 24 * tt(1.3))) * np.sin(np.pi * np.minimum(1, tt(1.3) / 1.3 + .08)) + .12 * lowpass(noise(1.3, 22), 8)),
+    "sneeze": lambda: seq([(1.6 * lowpass(noise(1.1, 23), 3) * dec(1.1, 3.2), 0), (.9 * sweep(lambda u: 420 - 330 * u, .5) * dec(.5, 5), 0), (1.0 * sweep(lambda u: 90 - 45 * u, .9) * dec(.9, 4), .02)]),
+    "growl": lambda: edges(.55 * np.tanh(2.5 * np.sin(2 * np.pi * np.cumsum(78 + 16 * np.sin(2 * np.pi * 5 * tt(.5)) + 9 * np.sin(2 * np.pi * 33 * tt(.5))) / SR)) * (.65 + .35 * np.sin(2 * np.pi * 31 * tt(.5))) * dec(.5, 2)),
+    "crack": lambda: seq([(.9 * noise(.05, 31) * dec(.05, 40), 0), (.8 * noise(.06, 32) * dec(.06, 34), .09), (.9 * noise(.05, 33) * dec(.05, 40), .15), (1.1 * lowpass(noise(.5, 34), 5) * dec(.5, 8), .26), (.6 * sweep(lambda u: 240 - 150 * u, .4) * dec(.4, 7), .26)]),
     "tweet": lambda: seq([(.22 * sweep(lambda u: 2600 + 900 * np.sin(u * 9), .13), 0), (.22 * sweep(lambda u: 3100 - 700 * u, .12), .19), (.2 * sweep(lambda u: 2500 + 1200 * u, .1), .36)]),
     "twinkle": lambda: seq([(.25 * bell(f, .5, 7), i * .07) for i, f in enumerate([1047, 1319, 1568, 2093, 2637])]),
 }
