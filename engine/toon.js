@@ -271,10 +271,10 @@ export function createToon({ THREE, kit, scene, T, W, H, orient }, { cast: wante
     const w = hi(1) - lo(0), h = hi(3) - lo(2), m = { wide: 1.55, mid: 1.16, close: 1.12 }[s.size ?? 'mid'], low = orient === 'landscape' ? .2 : .06; // room for captions below
     const d = Math.max(h * (1 + low) / 2 / tanV, w / 2 / tanH) * m * (s.zoom ?? 1) + Math.max(...box.map(b => b[1] - b[0])) * .3, a = (s.angle ?? 0) * D, e = (s.tilt ?? 6) * D;
     const target = [(lo(0) + hi(1)) / 2, lo(2) + h * (.5 - low / 2), (lo(4) + hi(4)) / 2];
-    const pos = [target[0] + d * Math.sin(a) * Math.cos(e), Math.max(.35, target[1] + d * Math.sin(e)), target[2] + d * Math.cos(a) * Math.cos(e)];
+    const pos = [target[0] + d * Math.sin(a) * Math.cos(e), Math.max(s.floor ?? .35, target[1] + d * Math.sin(e)), target[2] + d * Math.cos(a) * Math.cos(e)];
     return { pos, target, fov: FOV, k: { landscape: 1, portrait: 1, square: 1 }, focus: { point: s.focus ?? target, range: s.range ?? (who ? 1.5 + (hi(4) - lo(4)) / 2 : 2.4), dof: s.dof ?? 1 } };
   }
-  /** shots(t, [{ t, who|at, size: wide|mid|close, angle, tilt, zoom, push, move }]) - a hard cut at each t, or a glide of `move` seconds */
+  /** shots(t, [{ t, who|at, size: wide|mid|close, angle, tilt, zoom, push, move, floor }]) - floor = lowest camera height (.35; lower it in a landscape below y 0) - a hard cut at each t, or a glide of `move` seconds */
   function shots(t, list) {
     let i = 0; while (i + 1 < list.length && list[i + 1].t <= t) i++;
     const one = (k) => { const s = list[k], end = list[k + 1]?.t ?? T.duration, c = frameShot({ headroom: popList.some(q => q.a < end - .1 && q.b > s.t + .5), ...s }),  p = 1 - (s.push ?? .06) * clamp((t - s.t) / Math.max(.5, end - s.t)); c.pos = c.pos.map((v, j) => c.target[j] + (v - c.target[j]) * p); return c; };

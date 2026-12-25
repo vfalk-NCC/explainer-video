@@ -3,6 +3,7 @@
 import { pigs } from './tales-pigs.js';
 import { puppet } from './tales-puppet.js';
 import { goats } from './tales-goats.js';
+import { captainDot } from './tales-dot.js';
 
 export function tales(H) {
   const { THREE, kit, D, M, mat, bevel, smooth, warp, lathe, tube, mesh, ball, capsule, cone, cyl, rbox, group, inst, noShadow, fur, eye, mouthPart, brow, limb, black, white, sigAt, pulse, ground, sph, dot } = H, { rand, lerp, clamp, ramp } = kit;
@@ -183,6 +184,6 @@ export function tales(H) {
     /** little stars and birds circling a head that hit something; origin = centre. d.spin(t, k) */
     dizzy: () => { const it = [0, 1, 2, 3].map(i => { const s = i % 2 ? group([0, 0, 0], ball(.17, M(0x6fd0f0)), ball(.11, M(0x6fd0f0), [0, .15, .1]), cone(.05, .12, M(0xffa51f), [0, .15, .24], [Math.PI / 2, 0, 0]), ...[-1, 1].map(q => ball(.09, M(0x4fb0dc), [q * .17, .03, 0], [.5, .35, 1.2]))) : H.star(); if (!(i % 2)) s.scale.setScalar(.42); return s; }), g = group([0, 0, 0], ...it); g.spin = (t, r = 1.0) => it.forEach((s, i) => { const a = t * 3.2 + i * Math.PI / 2; s.position.set(Math.cos(a) * r, .1 * Math.sin(t * 6 + i), Math.sin(a) * r * .7); s.rotation.y = i % 2 ? -a : t * 4; }); return g; },
   };
-  const more = [pigs, puppet, goats].map(f => f(H, { half, ring, face, cakePart, props })), all = (k, o) => Object.assign({}, o, ...more.map(m => m[k]));
+  const more = [pigs, puppet, goats, captainDot].map(f => f(H, { half, ring, face, cakePart, props })), all = (k, o) => Object.assign({}, o, ...more.map(m => m[k]));
   return { build: all('build', { red, wolf, granny }), sets: all('sets', sets), props: all('props', props) };
 }

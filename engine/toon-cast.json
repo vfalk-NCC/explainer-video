@@ -778,5 +778,142 @@
    1.2,
    0.5
   ]
+ },
+ "dot": {
+  "name": "Captain Dot",
+  "tale": [
+   "captain-dot"
+  ],
+  "voice": "af_nova",
+  "speed": 1.03,
+  "pitch": 1.3,
+  "color": "#ffe14d",
+  "size": [
+   1.8,
+   3.1
+  ],
+  "cut": 0.36,
+  "act": {
+   "voice": {
+    "af_nova": 0.45,
+    "af_river": 0.3,
+    "af_kore": 0.25
+   },
+   "refPitch": 1.34,
+   "refSpeed": 1.05,
+   "pitch": 1.16,
+   "speed": 1.03,
+   "ex": 1.15,
+   "audition": "Ahoy, ahoy! I am the captain! Look, a sea monster! Ha ha! Full of adventure! Oh no. Where is my egg? Quick, quick, to the ship!"
+  },
+  "signature": {
+   "spoken": "Splisha! Splasha! Ahoy!",
+   "pop": "SPLISHA-SPLASHA-AHOY!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "splash",
+     0.02,
+     0.4
+    ],
+    [
+     "splash",
+     0.36,
+     0.5
+    ],
+    [
+     "ding",
+     0.7,
+     0.9
+    ]
+   ],
+   "feel": "excited",
+   "move": "paddle left, paddle right, then jump up and salute"
+  },
+  "grow": [
+   0.8,
+   0.8
+  ]
+ },
+ "biscuit": {
+  "name": "Biscuit",
+  "tale": [
+   "captain-dot"
+  ],
+  "voice": "bf_alice",
+  "speed": 1.0,
+  "pitch": 1.2,
+  "color": "#ff9f8a",
+  "size": [
+   1.8,
+   2.5
+  ],
+  "cut": 0.4,
+  "act": {
+   "voice": {
+    "bf_alice": 0.5,
+    "af_aoede": 0.5
+   },
+   "refPitch": 1.2,
+   "pitch": 1.18,
+   "speed": 1.02,
+   "ex": 1.05,
+   "audition": "No. No, no, no. I am a chicken. I do not like boats. Oh dear. Oh no! Captain! That is a ramp! I feel a little bit funny."
+  },
+  "signature": {
+   "spoken": "Bucka! Bucka! Bloop!",
+   "pop": "BUCKA-BUCKA-BLOOP!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "bounce",
+     0.0,
+     0.4
+    ],
+    [
+     "bounce",
+     0.33,
+     0.5
+    ],
+    [
+     "pop",
+     0.68,
+     1.4
+    ]
+   ],
+   "feel": "scared",
+   "move": "bob the head left, bob the head right, then a little jump and BLOOP, an egg"
+  },
+  "grow": [
+   0.6,
+   0.7
+  ]
+ },
+ "swift": {
+  "name": "Mr. Swift",
+  "tale": [
+   "captain-dot"
+  ],
+  "voice": "bm_george",
+  "speed": 0.8,
+  "pitch": 0.95,
+  "color": "#b9e6a0",
+  "size": [
+   2.6,
+   3.5
+  ],
+  "cut": 0.45,
+  "act": {
+   "voice": {
+    "bm_george": 0.6,
+    "am_michael": 0.4
+   },
+   "refPitch": 0.98,
+   "refSpeed": 0.85,
+   "pitch": 0.96,
+   "speed": 0.82,
+   "ex": 0.95,
+   "audition": "Good morning. Welcome to my shop. One moment, please. I am coming. I am very, very fast. Oh. That is an egg. How nice."
+  }
  }
 }

@@ -1,6 +1,6 @@
 ---
 name: toon-video
-description: Create funny 3D cartoon videos for children (about 4-12 years) in the Wobbleton universe with the four recurring characters Tumbo, Zinka, Klonk and Gerda, show the finished films in the chat, and after the user's yes publish them to YouTube as normal videos and Shorts. Use when the user asks for a kids' video, barnvideo, tecknat, cartoon, toon, "ny video med figurerna", a Wobbleton episode or Short, names one of the characters, or wants a fairy tale (saga: Little Red, the Wolf, Pinocchio, the Billy Goats) in the same style. Not for technical explainers (use explainer-video).
+description: Create funny 3D cartoon videos for children (about 4-12 years) in the Wobbleton universe with the four recurring characters Tumbo, Zinka, Klonk and Gerda, show the finished films in the chat, and after the user's yes publish them to YouTube as normal videos and Shorts. Use when the user asks for a kids' video, barnvideo, tecknat, cartoon, toon, "ny video med figurerna", a Wobbleton episode or Short, names one of the characters, or wants a fairy tale (saga: Little Red, the Wolf, Pinocchio, the Billy Goats) or a film with our own heroes Captain Dot or Otto Oops in the same style. Not for technical explainers (use explainer-video).
 ---
 
 # Toon video
@@ -48,6 +48,11 @@ Classic tales with **their own cast** in the same look, voices and catchphrase s
 | `big-bad-wolf` | wolf, noodle, twig, bricks (OINKA-OINKA-NOPE!) | meadow, stickroom, brickroom; duck bdaycake card wind shower partytable partyhat ketchup | `engine/tales-pigs.js` |
 | `long-nose` | pinocchio (CLICKA-CLACKA-BOING!), geppetto, cricket (CHIRPA-CHIRPA-FIB!) | workshop, sea, belly; fish boat rod cookiejar teacup teatable | `engine/tales-puppet.js` |
 | `goats-bridge` | pip (TRIPPA-TRAPPA-BAAA!), bop, boom, troll (GRUMBLA-GRUMBLA-WHO?!) | bridge (`.crack(u)`, `.deck(x)`); trollbed crown | `engine/tales-goats.js` |
+| `captain-dot` (own story) | dot (SPLISHA-SPLASHA-AHOY!), biscuit the seasick hen (BUCKA-BUCKA-BLOOP!), swift the snail | street (house, egg shop, ramp); bathship underpants hose icecart washline breakfast eggpile | `engine/tales-dot.js` |
+| `otto-oops` (own story) | otto (FIXA-FIXA-OOPS!), duchess the pig (`mud: 0..1`), marge the cow | farm (yard, long hill, ledge with a view: use `set.gy(x)`, `set.slope(x)`); barn (door, sides, roof and rollers move) seesaw mudbucket rope lasso | `engine/tales-otto.js` |
+
+Captain Dot (8, sails the street in a bathtub and solves everything the longest way) and Otto Oops (wants to help; every screw he takes out makes something bigger come loose) are **our own characters**, made
+instead of protected ones. They can get more episodes: list the new slug in their `tale` in `toon-cast.json`. Keep them free of traits from known children's books.
 
 - **Only tales old enough to be free** (Perrault, Grimm, Collodi, Asbjornsen & Moe, Andersen, Aesop), and only the tale itself: never the look, songs or added names of a film version (no Disney puppet or
   "Jiminy"). Authors who died less than 70 years ago (Astrid Lindgren, Tove Jansson, Roald Dahl) are protected: say so and suggest original characters instead.
@@ -185,7 +190,7 @@ export default function build(ctx) {
 - Motion: `toon.jump` (anticipation, arc, landing squash), `toon.walk(t, t0, t1, a, b, {stride})`, `toon.burst(n).at(t, t0, pos)` (confetti, crumbs, snow). Anticipate, exaggerate, squash on impact, `shake` 1-3 in `toon.frame`.
 - **Camera**: `toon.shots` frames the characters named in `who` in both 16:9 and 9:16, and leaves room for pop words. A new shot every 2-4 s. `size` wide | mid | close, `angle`, `tilt` (low or
   negative makes Tumbo enormous), `zoom`, `push`, `move` (glide instead of cut), or `at` + `width` + `height` to frame a place. In 9:16 at most two or three characters fit well: stand them close,
-  tall ones behind small ones, and use `ctx.orient === 'portrait'` for a tighter shot list when needed.
+  tall ones behind small ones, and use `ctx.orient === 'portrait'` for a tighter shot list when needed. The camera stays above y .35; in a landscape that goes below 0 give each shot `floor: gy(x) + .35`.
 - Sizes: Tumbo 5.2 tall and 3.7 wide, Gerda 4.3, Klonk 2.9, Zinka 1.9. `scale: 5` on Tumbo as a giant over the houses is a great gag.
 - **New set or prop** the story needs: build it in `SETS` / `props` in `engine/toon.js` (rounded, saturated, simple; `inst()` for many copies), so later episodes can reuse it. Aim for one new
   thing per episode. Keep same-facing box faces 0.03 apart.
@@ -198,6 +203,8 @@ export default function build(ctx) {
 - **Before promising an upload, make sure the secrets exist**: they cannot be listed from the session, so look at whether an earlier run has uploaded, or ask the user.
 - A failed run resumes with *Run workflow* on the Actions page (nothing is uploaded twice). To upload a corrected version as a new video, delete `youtube.json` first, and the user deletes the old one in Studio.
 - Uploads are always marked **Made for kids** (required by law for this audience). YouTube then turns off comments, notifications and personalised ads. Never change that to get more views.
+- **A push to `main` that contains a `publish.json` uploads every film that is not uploaded yet.** For films that shall wait: commit their `publish.json` as the last commit of the push with `[skip ci]` in the
+  message, and start each upload later with *Run workflow* and its slug. YouTube takes about 10 videos per 24 hours, so a film with 3 Shorts (4 videos) means at most two films per night; queue them as scheduled tasks.
 - Never try to upload from the cloud session itself: Google refuses its network (403).
 - Only the Shorts, thumbnail or titles changed: `SKIP_RENDER=1 tools/toon_build.sh <slug>`. Faster test render: `RENDER_ARGS="--fps 6"`.
 - **On a schedule**: when the user asks for it, create a scheduled task (fresh session on this repo) with the prompt "Use the toon-video skill: invent, make and publish one new episode", plus the visibility they chose.
