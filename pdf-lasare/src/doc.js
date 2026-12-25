@@ -159,7 +159,7 @@ async function importAnnots(doc, si) {
       const C = colArr(nums(get(d, 'C'))), IC = colArr(nums(get(d, 'IC'))), bs = get(d, 'BS'), bo = nums(get(d, 'Border')), w = (bs instanceof PDFDict && num(get(bs, 'W')) != null ? num(get(bs, 'W')) : bo?.[2] ?? 1) * us, dashed = bs instanceof PDFDict && str(get(bs, 'S')) === 'D';
       const op = num(get(d, 'CA')) ?? 1, be = get(d, 'BE'), cloudy = be instanceof PDFDict && str(get(be, 'S')) === 'C', it = str(get(d, 'IT')), le = arr(get(d, 'LE'))?.map(str) || [];
       const rd = nums(get(d, 'RD')); if (rd && rd.every(v => v != null)) { b = boxOf(P(R[0] + rd[0], R[1] + rd[1]), P(R[2] - rd[2], R[3] - rd[3])); }
-      const s = { stroke: C || '#e11d2e', fill: IC, w, op, dash: dashed ? 'dash' : 'solid', fs: 11, font: 'sans', ls: LE_IN[le[0]] || 'none', le: LE_IN[le[1]] || 'none' };
+      const s = { stroke: C || (/^(Highl|Under|Strik|Squig)/.test(sub) ? '#ffe14a' : '#000000'), fill: IC, w, op, dash: dashed ? 'dash' : 'solid', fs: 11, font: 'sans', ls: LE_IN[le[0]] || 'none', le: LE_IN[le[1]] || 'none' };
       const md = get(d, 'Measure'); let sc = null;
       if (md instanceof PDFDict) { const x = arr(get(md, 'X'))?.[0]; if (x instanceof PDFDict) { const u = str(get(x, 'U')), c = num(get(x, 'C')); if (UNITS[u] && c) sc = { r: c * UNITS[u] / PT_MM / us, u, d: 2, label: str(get(md, 'R')) }; } }
       let m = null; const V = nums(get(d, 'Vertices')), L = nums(get(d, 'L')), ink = arr(get(d, 'InkList')), Q = nums(get(d, 'QuadPoints'));
@@ -177,11 +177,14 @@ async function importAnnots(doc, si) {
           const da = str(get(d, 'DA')), ds = str(get(d, 'DS')), f = /([\d.]+)\s+Tf/.exec(da) || /font[^;]*?([\d.]+)pt/.exec(ds), rg = /([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(?:rg|RG)/.exec(da), dc = /color:\s*(#[0-9a-f]{6})/i.exec(ds), cl = nums(get(d, 'CL'));
           s.fill = C; s.fs = (f && +f[1] || 11) * us; s.tc = dc ? dc[1] : rg ? colArr([+rg[1], +rg[2], +rg[3]]) : '#000000'; s.stroke = rg ? colArr([+rg[1], +rg[2], +rg[3]]) : s.tc; s.al = ['l', 'c', 'r'][num(get(d, 'Q')) || 0]; if (/bold/i.test(da + ds)) s.bo = true;
           s.ls = LE_IN[str(get(d, 'LE'))] || LE_IN[le[0]] || 'closed';
-          m = cl?.length >= 4 ? { type: 'callout', b, leaders: [{ tip: P(cl[0], cl[1]), knee: cl.length > 4 ? P(cl[2], cl[3]) : null }] } : { type: 'text', b }; if (it === 'FreeTextTypeWriter') { s.w = 0; } break;
+          m = cl?.length >= 4 ? { type: 'callout', b, leaders: [{ tip: P(cl[0], cl[1]), knee: cl.length > 4 ? P(cl[2], cl[3]) : null }] } : { type: 'text', b }; if (it === 'FreeTextTypeWriter') { s.w = 0; }
+          /* texten följer sidans eget innehåll, som kan vara vridet på skärmen */
+          const an2 = m.type === 'text' ? ((Math.round(Math.atan2(T[1], T[0]) * 180 / Math.PI) - (num(get(d, 'Rotation')) ?? num(get(d, 'Rotate')) ?? 0)) % 360 + 360) % 360 : 0;
+          if (an2) { m.rot = an2; if (an2 % 180 === 90) m.b = { x: b.x + b.w / 2 - b.h / 2, y: b.y + b.h / 2 - b.w / 2, w: b.h, h: b.w }; } break;
         }
       }
       if (!m || (m.pts && m.pts.length < 2)) m = { type: 'raw', b, sub }; if (sc && MEASURE.has(m.type)) m.sc = sc;
-      m = { ...meta, ...m, s, own: false }; byId.set(id, m); found.push(m);
+      m = { ...meta, ...m, s, own: m.type !== 'raw' && !get(d, 'AP'), noap: !get(d, 'AP'), dirty: false }; /* utan färdigt utseende ritar vi markeringen själva */ byId.set(id, m); found.push(m);
     }
     subs.sort((a, b) => (a.date || 0) - (b.date || 0));
     const root = new Map(); let again = true; const pend = [...subs];

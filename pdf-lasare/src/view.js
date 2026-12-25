@@ -155,7 +155,7 @@ function placePages() {
   for (const [id, v] of V.pv) if (!need.has(id) || v.doc !== d) { v.kill(); V.pv.delete(id); }
   let fresh = false; for (const id of need) { let v = V.pv.get(id); if (!v) { V.pv.set(id, v = new PageView(d, V.L.get(id).p)); fresh = true; if (app.textMode) v.textLayer(true); } v.place(V.L.get(id)); }
   if (fresh && !V.anim) for (const id of need) { const v = V.pv.get(id); if (!v.bs && !v.jobs.base) v.paint(V.L.get(id)); }
-  settle(); Object.assign(d.view, { x: cam.x, y: cam.y, z: cam.z }); const cp = curPage(); if (cp !== d.view.page) { d.view.page = cp; bus.emit('page'); }
+  settle(); Object.assign(d.view, { x: cam.x, y: cam.y, z: cam.z, w: V.w }); const cp = curPage(); if (cp !== d.view.page) { d.view.page = cp; bus.emit('page'); }
   scrollbars();
 }
 function scrollbars() {
@@ -169,7 +169,7 @@ function resize() { const r = V.el.getBoundingClientRect(), cx = V.w / 2, cy = V
 
 function refreshPages() { /* efter ändrade sidor */ layout(); const d = cur(); for (const [id, v] of V.pv) { const p = d?.page(id); if (!p || v.pg !== p) { const same = p && p.rot === v.pg.rot && p.src === v.pg.src && p.idx === v.pg.idx; if (same) { v.pg = p; } else { v.kill(); V.pv.delete(id); } } } redraw(); }
 bus.on('change live', (d, old, st) => { if (d !== cur()) return; if (!old || old.pages !== st.pages) refreshPages(); for (const v of V.pv.values()) v.sync(); if ([...V.pv.values()].some(v => v.stale)) settle(); redraw(); });
-bus.on('doc', d => { stopAnim(); V.pv.forEach(p => p.kill()); V.pv.clear(); layout(); if (!d) { redraw(); return; } if (d.view.z) { Object.assign(cam, { x: d.view.x, y: d.view.y, z: d.view.z }); redraw(); } else fit(d.st.pages[0].w < 700 && !isPhone() ? 'width' : 'page', d.st.pages[0].id, 0); if (cam.z > 1.6 && !d.view.fitted && d.st.pages[0].w < 700) zoomTo(1.5); d.view.fitted = 1; });
+bus.on('doc', d => { stopAnim(); V.pv.forEach(p => p.kill()); V.pv.clear(); layout(); if (!d) { redraw(); return; } if (d.view.z) { Object.assign(cam, { x: d.view.x + (d.view.w ? (V.w - d.view.w) / 2 : 0), y: d.view.y, z: d.view.z }); redraw(); } else fit(d.st.pages[0].w < 700 && !isPhone() ? 'width' : 'page', d.st.pages[0].id, 0); if (cam.z > 1.6 && !d.view.fitted && d.st.pages[0].w < 700) zoomTo(1.5); d.view.fitted = 1; });
 bus.on('zoomreset', () => fit('page'));
 const wheelMode = () => { if (settings.wheel !== 'auto') return settings.wheel; const d = cur(), p = d?.st.pages[curPage()]; return p && Math.max(p.w, p.h) > 1000 ? 'zoom' : 'scroll'; };
 function initView() {

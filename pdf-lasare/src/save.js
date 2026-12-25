@@ -108,7 +108,7 @@ async function buildPdf(doc, { flatten = false, redact = false, only = null, pas
     if (pg.src < 0) { const p = PDFLib.PDFPage.create(lib); p.setSize(pg.w, pg.h); node = p.node; ref = p.ref; }
     else {
       const s = libs[pg.src], sp = s === lib ? own[pg.idx] : s.getPages()[pg.idx], ann = sp.node.Annots(); /* vilka annoteringar ska bort? */
-      const kill = new Set(), keep = new Set(), patch = new Map(), all = doc.nat.get(pg.src + ':' + pg.idx) || []; for (const m of doc.list(pg.id)) if (m.nat) { if (!m.dirty && !(m.own && MEASURE.has(m.type))) [m.nat.main, ...m.nat.subs].forEach(i => keep.add(i)); else if (m.type === 'raw') { keep.add(m.nat.main); patch.set(m.nat.main, m); } }
+      const kill = new Set(), keep = new Set(), patch = new Map(), all = doc.nat.get(pg.src + ':' + pg.idx) || []; for (const m of doc.list(pg.id)) if (m.nat) { if (!m.dirty && !(flatten && m.noap) && !(m.own && MEASURE.has(m.type))) [m.nat.main, ...m.nat.subs].forEach(i => keep.add(i)); else if (m.type === 'raw') { keep.add(m.nat.main); patch.set(m.nat.main, m); } }
       const gone = new Set(all.filter(i => !keep.has(i))), idOf = r => r instanceof PDFRef ? r.objectNumber + 'R' + (r.generationNumber || '') : null, patchAt = new Map();
       if (ann && doc.nat.size) for (let i = 0; i < ann.size(); i++) { const id = idOf(ann.get(i)); if (!id || keep.has(id)) { if (patch.has(id)) patchAt.set(i, patch.get(id)); continue; } let d = ann.lookup(i), up = d; for (let n = 0; n < 40 && up instanceof PDFDict; n++) { const q = up.get(N('IRT')) || (up.get(N('Subtype')) === N('Popup') && up.get(N('Parent'))); if (!(q instanceof PDFRef)) break; if (gone.has(idOf(q)) || patch.has(idOf(q)) && up.get(N('Subtype')) !== N('Popup')) { kill.add(i); break; } up = cx === s.context ? cx.lookup(q) : s.context.lookup(q); } if (gone.has(id)) kill.add(i); }
       if (s === lib && !used.has(pg.idx)) { used.add(pg.idx); ref = own[pg.idx].ref; node = own[pg.idx].node; } else { const [cp] = await lib.copyPages(s, [pg.idx]); ref = cp.ref; node = cp.node; if (pg.dup) node.delete(N('Annots')); }
@@ -121,7 +121,7 @@ async function buildPdf(doc, { flatten = false, redact = false, only = null, pas
   /* platt sidträd i ny ordning */
   const root = lib.catalog.Pages(), rootRef = lib.catalog.get(N('Pages')); root.set(N('Kids'), cx.obj(leafs.map(l => l.ref))); root.set(N('Count'), cx.obj(leafs.length)); for (const l of leafs) l.node.set(N('Parent'), rootRef); pr?.(.4);
   let n = 0; for (const { pg, ref, node } of leafs) {
-    let L = marks ? doc.list(pg.id).filter(m => m.own && !(m.nat && !m.dirty && !MEASURE.has(m.type))) : []; const red = redact ? L.filter(m => m.type === 'redact') : [];
+    let L = marks ? doc.list(pg.id).filter(m => m.own && !(m.nat && !m.dirty && !(flatten && m.noap) && !MEASURE.has(m.type))) : []; const red = redact ? L.filter(m => m.type === 'redact') : [];
     if (red.length) { L = L.filter(m => m.type !== 'redact').map(m => m.quote ? { ...m, quote: undefined } : m); await burn(doc, pg, node, red, W); }
     const add = []; for (const m of L) add.push(...await W.annot(m, pg, st, node, ref)); if (add.length) { let a = node.Annots(); if (!a) node.set(N('Annots'), a = cx.obj([])); add.forEach(r => a.push(r)); }
     if (flatten) await flattenPage(lib, node, W); pr?.(.4 + .45 * ++n / leafs.length);

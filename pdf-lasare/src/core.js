@@ -53,6 +53,9 @@ const pad2 = n => String(n).padStart(2, '0');
 const fmtDate = (t, time = true) => { const d = new Date(t); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}` + (time ? ` ${pad2(d.getHours())}:${pad2(d.getMinutes())}` : ''); };
 const fmtSize = b => b > 1e6 ? fmt(b / 1048576, 1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' kB';
 
+/* byt innehåll, hoppa över tomma värden */
+const kids = (e, ...k) => e.replaceChildren(...k.flat(3).filter(x => x != null && x !== false));
+
 /* Toast */
 function toast(msg, { icon: ic = 'info', act, run, ms = 4200, kind = '', key } = {}) {
   const box = $('#toasts'); if (key) for (const o of $$('.toast', box)) if (o._k === key) o.remove();
@@ -84,7 +87,7 @@ function dialog({ title, body, actions = [{ t: 'Stäng' }], wide, icon: ic, onop
     d.addEventListener('cancel', e => { e.preventDefault(); close(); });
     d.addEventListener('pointerdown', e => { if (e.target === d) close(); });
     d.addEventListener('keydown', e => e.stopPropagation());
-    document.body.append(d); d.showModal(); d.closeWith = close;
+    document.body.append(d); d.showModal(); d.closeWith = close; (d.querySelector('section input:not([type=checkbox]):not([type=radio]),section textarea') || d.querySelector('.pri') || d.querySelector('footer .btn'))?.focus({ preventScroll: true });
     onopen?.(d, close);
   });
 }

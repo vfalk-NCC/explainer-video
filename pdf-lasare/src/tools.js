@@ -205,7 +205,7 @@ function selUp(e, s, S) {
   if (S.m?.type === 'link' && (e.ctrlKey || e.metaKey)) return followLink(S.m);
   if (S.m) { if (S.add) select(S.m.id, true); else if (!S.fresh && app.sel.size > 1) select(S.m.id); if (dbl) openMark(S.m); } else if (!S.add) select([]);
 }
-const followLink = m => { if (m.url) window.open(m.url, '_blank', 'noopener'); else if (m.to) { const n = cur().pageNo(m.to); n > 0 ? goPage(n - 1) : toast('Sidan som länken går till är borttagen.'); } };
+const followLink = m => { if (m.url) h('a', { href: m.url, target: '_blank', rel: 'noopener noreferrer' }).click(); else if (m.to) { const n = cur().pageNo(m.to); n > 0 ? goPage(n - 1) : toast('Sidan som länken går till är borttagen.'); } };
 function openMark(m) { if (m.locked) return; if (m.type === 'text' || m.type === 'callout') startEdit(m); else if (m.type === 'link') linkDialog(m); else { select(m.id); bus.emit('comment', m); } }
 
 /* ---- Rita ---- */
