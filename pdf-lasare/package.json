@@ -1,0 +1,21 @@
+{
+  "name": "rodpenna",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Rödpenna – PDF-granskning med callouts, moln, mätning och mängdning. Körs helt lokalt i webbläsaren.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "2.11.1",
+    "@fontsource-variable/open-sans": "6.0.0",
+    "lucide-static": "1.96.0",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@cantoo/fontkit": "2.0.12",
+    "dejavu-fonts-ttf": "2.37.3"
+  }
+}

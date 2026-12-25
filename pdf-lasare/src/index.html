@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rödpenna</title>
+<meta name="claude:search" content="Rödpenna är en PDF-läsare för granskning av ritningar och dokument, i stil med Bluebeam Revu och PDF-XChange Editor. Här ritar man callouts, revisionsmoln, stämplar och pilar, mäter längd, area och volym i skala, räknar, jämför versioner, sköter sidor och sparar som vanlig PDF. Ljust gränssnitt med violett accent, verktygsdocka, radialmeny och markeringslista. På svenska.">
+<!--STYLE-->
+</head>
+<body>
+<div id="app">
+  <header id="bar"></header>
+  <main>
+    <nav id="rail" aria-label="Paneler"></nav>
+    <aside id="left" aria-label="Sidopanel"></aside>
+    <div id="center">
+      <div id="stage"><div id="viewer"><div id="world"></div><svg id="ov" aria-hidden="true"></svg><div class="sb" id="sbv"></div><div class="sb" id="sbh"></div><div class="empty" hidden></div><div class="bubble" role="toolbar" aria-label="Snabbval"></div><div class="dockwrap"></div></div></div>
+      <section id="list" aria-label="Markeringar"></section>
+    </div>
+    <aside id="right" aria-label="Egenskaper"></aside>
+  </main>
+  <footer id="status"></footer>
+</div>
+<div id="hud" hidden></div><div id="tip" role="tooltip"></div><div id="mtip"></div><div id="toasts" aria-live="polite"></div><div id="print"></div>
+<!--SCRIPTS-->
+</body>
+</html>
