@@ -1,0 +1,33 @@
+{
+  "slug": "captain-dot",
+  "title": "Captain Dot and the Missing Egg",
+  "shorts": [
+    {
+      "n": 1,
+      "file": "captain-dot_short1.mp4",
+      "chapter": "The shop is right there",
+      "term": null,
+      "duration": 32.71,
+      "title": "The shop is TEN steps away #Shorts",
+      "description": "Captain Dot takes the long way. In a bathtub.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 2,
+      "file": "captain-dot_short2.mp4",
+      "chapter": "A sea monster!",
+      "term": null,
+      "duration": 29.31,
+      "title": "That is NOT a sea monster #Shorts",
+      "description": "Captain Dot sees monsters, icebergs and ghosts. Her chicken sees something else.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 4,
+      "file": "captain-dot_short4.mp4",
+      "chapter": "The slowest shop in the world",
+      "term": null,
+      "duration": 31.16,
+      "title": "The SLOWEST shop in the world #Shorts",
+      "description": "One egg, please! Quick, quick! Oh no. The shopkeeper is a snail.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    }
+  ]
+}
