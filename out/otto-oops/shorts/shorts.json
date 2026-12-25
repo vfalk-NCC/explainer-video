@@ -1,0 +1,33 @@
+{
+  "slug": "otto-oops",
+  "title": "Otto Oops and the Runaway Barn",
+  "shorts": [
+    {
+      "n": 1,
+      "file": "otto-oops_short1.mp4",
+      "chapter": "Just one little screw",
+      "term": null,
+      "duration": 24,
+      "title": "It was just ONE little screw #Shorts",
+      "description": "The door says squeak. Otto can fix it. Please do not, Otto.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 2,
+      "file": "otto-oops_short2.mp4",
+      "chapter": "The cleanest pig in the world",
+      "term": null,
+      "duration": 28.79,
+      "title": "The CLEANEST pig in the world #Shorts",
+      "description": "Not one spot. Not ONE! Oh dear. Here comes Otto.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 4,
+      "file": "otto-oops_short4.mp4",
+      "chapter": "How to stop a barn",
+      "term": null,
+      "duration": 23.14,
+      "title": "How do you STOP a barn? #Shorts",
+      "description": "A barn has no brake. But it has one more little screw.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    }
+  ]
+}
