@@ -915,5 +915,122 @@
    "ex": 0.95,
    "audition": "Good morning. Welcome to my shop. One moment, please. I am coming. I am very, very fast. Oh. That is an egg. How nice."
   }
+ },
+ "otto": {
+  "name": "Otto Oops",
+  "tale": [
+   "otto-oops"
+  ],
+  "voice": "am_puck",
+  "speed": 1.03,
+  "pitch": 1.35,
+  "color": "#ffb35c",
+  "size": [
+   1.8,
+   2.8
+  ],
+  "cut": 0.38,
+  "act": {
+   "voice": {
+    "af_river": 0.5,
+    "am_puck": 0.5
+   },
+   "refPitch": 1.3,
+   "refSpeed": 1.05,
+   "pitch": 1.14,
+   "speed": 1.04,
+   "ex": 1.15,
+   "audition": "I can help! I can fix it! It is just one little screw. Ha ha! Look at that! Oh no. Wait, wait, come back! Are you okay? Easy, easy!"
+  },
+  "signature": {
+   "spoken": "Fixa! Fixa! Oops!",
+   "pop": "FIXA-FIXA-OOPS!",
+   "speed": 0.8,
+   "sfx": [
+    [
+     "clonk",
+     0.03,
+     0.5
+    ],
+    [
+     "clonk",
+     0.38,
+     0.6
+    ],
+    [
+     "boing",
+     0.67,
+     0.9
+    ]
+   ],
+   "feel": "excited",
+   "move": "hammer left, hammer right, then a big jump with both hands on the cheeks"
+  },
+  "grow": [
+   0.9,
+   0.8
+  ]
+ },
+ "duchess": {
+  "name": "Duchess",
+  "tale": [
+   "otto-oops"
+  ],
+  "voice": "bf_isabella",
+  "speed": 1.0,
+  "pitch": 1.2,
+  "color": "#ffb3d0",
+  "size": [
+   2.4,
+   3.5
+  ],
+  "cut": 0.42,
+  "act": {
+   "voice": {
+    "bf_isabella": 0.6,
+    "bf_lily": 0.4
+   },
+   "refPitch": 1.14,
+   "refSpeed": 1.0,
+   "pitch": 1.1,
+   "speed": 1.0,
+   "ex": 1.15,
+   "audition": "Not one spot! I am the cleanest pig in the world. Oh! My towel! Do not touch me. Help! Water! Soap! It is on my nose!"
+  },
+  "grow": [
+   0.8,
+   0.7
+  ]
+ },
+ "marge": {
+  "name": "Marge",
+  "tale": [
+   "otto-oops"
+  ],
+  "voice": "af_sarah",
+  "speed": 0.92,
+  "pitch": 0.96,
+  "color": "#d9c8ff",
+  "size": [
+   2.2,
+   3.9
+  ],
+  "cut": 0.45,
+  "act": {
+   "voice": {
+    "af_sarah": 0.6,
+    "bf_emma": 0.4
+   },
+   "refPitch": 0.92,
+   "refSpeed": 0.9,
+   "pitch": 0.94,
+   "speed": 0.9,
+   "ex": 0.95,
+   "audition": "Hmm. Here we go again. I live in the barn. I like it. It is quiet. Please do not help. No. Not the hammer. Oh well. I will have some grass."
+  },
+  "grow": [
+   0.9,
+   0.6
+  ]
  }
 }
