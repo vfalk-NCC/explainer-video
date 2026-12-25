@@ -1,0 +1,33 @@
+{
+  "slug": "red-hood",
+  "title": "Little Red and the Very Hungry Wolf",
+  "shorts": [
+    {
+      "n": 1,
+      "file": "red-hood_short1.mp4",
+      "chapter": "The worst disguise ever",
+      "term": null,
+      "duration": 35.34,
+      "title": "The WORST disguise ever #Shorts",
+      "description": "He is a tree. He is a flower. He is... wait, what?\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 3,
+      "file": "red-hood_short3.mp4",
+      "chapter": "What big teeth you have",
+      "term": null,
+      "duration": 31.78,
+      "title": "That is NOT my granny #Shorts",
+      "description": "Big eyes. Big ears. Big TEETH. Something is very wrong with Granny.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 4,
+      "file": "red-hood_short4.mp4",
+      "chapter": "Granny is home",
+      "term": null,
+      "duration": 29.58,
+      "title": "Granny is NOT scared of wolves #Shorts",
+      "description": "He is big. He is bad. She is Granny.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    }
+  ]
+}
