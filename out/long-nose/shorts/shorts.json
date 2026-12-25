@@ -1,0 +1,33 @@
+{
+  "slug": "long-nose",
+  "title": "Pinocchio and the Very Long Nose",
+  "shorts": [
+    {
+      "n": 1,
+      "file": "long-nose_short1.mp4",
+      "chapter": "Who ate the cookies?",
+      "term": null,
+      "duration": 33.69,
+      "title": "It was NOT me! #Shorts",
+      "description": "It was a bird. No, an elephant! With a hat! Look at that nose go.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 2,
+      "file": "long-nose_short2.mp4",
+      "chapter": "Can you swim?",
+      "term": null,
+      "duration": 28.52,
+      "title": "Can you SWIM? #Shorts",
+      "description": "Of course! Oh. BOING. But wood floats...\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 4,
+      "file": "long-nose_short4.mp4",
+      "chapter": "Tell a big, big fib",
+      "term": null,
+      "duration": 26.35,
+      "title": "The bigger the FIB, the longer the nose #Shorts",
+      "description": "I LOVE to do the dishes! BOING. I NEVER pick my nose! BOING.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    }
+  ]
+}
