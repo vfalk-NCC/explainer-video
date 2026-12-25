@@ -1,0 +1,33 @@
+{
+  "slug": "big-bad-wolf",
+  "title": "The Big Bad Birthday",
+  "shorts": [
+    {
+      "n": 1,
+      "file": "big-bad-wolf_short1.mp4",
+      "chapter": "He blew my house away",
+      "term": null,
+      "duration": 32.74,
+      "title": "He blew my house AWAY #Shorts",
+      "description": "It is his birthday. He only wants to practice. Oops.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 3,
+      "file": "big-bad-wolf_short3.mp4",
+      "chapter": "I want to have you for dinner",
+      "term": null,
+      "duration": 27.23,
+      "title": "I want to have YOU for dinner #Shorts",
+      "description": "With candles. And ketchup. That did not come out right.\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    },
+    {
+      "n": 5,
+      "file": "big-bad-wolf_short5.mp4",
+      "chapter": "Do NOT blow out the candle",
+      "term": null,
+      "duration": 33.77,
+      "title": "Do NOT blow out that candle #Shorts",
+      "description": "Make a wish! No, wait. WAIT! Not in the house!\n\nFull episode: {FULL_URL}\n\n#Shorts #cartoon #funny"
+    }
+  ]
+}
