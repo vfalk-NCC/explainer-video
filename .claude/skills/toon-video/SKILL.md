@@ -205,6 +205,7 @@ export default function build(ctx) {
 - Uploads are always marked **Made for kids** (required by law for this audience). YouTube then turns off comments, notifications and personalised ads. Never change that to get more views.
 - **A push to `main` that contains a `publish.json` uploads every film that is not uploaded yet.** For films that shall wait: commit their `publish.json` as the last commit of the push with `[skip ci]` in the
   message, and start each upload later with *Run workflow* and its slug. YouTube takes about 10 videos per 24 hours, so a film with 3 Shorts (4 videos) means at most two films per night; queue them as scheduled tasks.
+- **Thumbnail missing on an uploaded film** (the channel was not verified then): run the workflow with its slug again; it then only sets the thumbnail. *Test YouTube connection* shows whether the channel is verified (`allowed`).
 - Never try to upload from the cloud session itself: Google refuses its network (403).
 - Only the Shorts, thumbnail or titles changed: `SKIP_RENDER=1 tools/toon_build.sh <slug>`. Faster test render: `RENDER_ARGS="--fps 6"`.
 - **On a schedule**: when the user asks for it, create a scheduled task (fresh session on this repo) with the prompt "Use the toon-video skill: invent, make and publish one new episode", plus the visibility they chose.

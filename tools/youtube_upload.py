@@ -87,6 +87,7 @@ def main():
     ap.add_argument('--privacy', default='private', choices=['private', 'unlisted', 'public'])
     ap.add_argument('--publish-at', help='schedule: RFC3339 time (needs --privacy private); YouTube makes it public then')
     ap.add_argument('--no-shorts', action='store_true')
+    ap.add_argument('--thumbnail-only', action='store_true', help='set the thumbnail of a video that is already uploaded, nothing else')
     ap.add_argument('--no-comment', action='store_true', help="don't post a 'Full video' comment on each Short")
     ap.add_argument('--client-secret', type=Path, default=CONF / 'client_secret.json')
     ap.add_argument('--token-via-proxy', action='store_true',
@@ -143,6 +144,8 @@ def main():
     yt = youtube(a.client_secret, a.token_via_proxy)
     save = lambda: state_file.write_text(json.dumps(state, indent=2) + '\n')
 
+    if a.thumbnail_only and not state.get('main'):
+        sys.exit('--thumbnail-only: this video has not been uploaded yet')
     if not state.get('main'):
         state['main'] = upload(yt, main_file, {
             'snippet': {'title': title[:100], 'description': main_desc, 'tags': tags,
@@ -159,8 +162,12 @@ def main():
             yt.thumbnails().set(videoId=state['main'], media_body=MediaFileUpload(str(thumb), mimetype='image/jpeg')).execute()
             state['thumbnail'] = True
             save()
+            print('  thumbnail set')
         except Exception as e:  # needs a phone-verified channel - not fatal
             print(f'  thumbnail not set ({e.__class__.__name__}): verify the channel at youtube.com/verify, or set it in Studio')
+
+    if a.thumbnail_only:
+        return
 
     for s in shorts:
         key = str(s['n'])
