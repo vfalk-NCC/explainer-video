@@ -1,4 +1,4 @@
-# Tests the YouTube sign-in from the repository secrets and prints the channel name and ID. Uploads nothing.
+# Tests the YouTube sign-in from the repository secrets and prints the channel name, ID and whether it is verified. Uploads nothing.
 # Run it from Actions -> "Test YouTube connection" -> Run workflow, or by editing this file on main.
 name: Test YouTube connection
 on:
@@ -43,8 +43,10 @@ jobs:
           need = {'https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.force-ssl'}
           lack = need - set(tok.get('scope', '').split())
           if lack: sys.exit('::error::The refresh token lacks permission for: ' + ', '.join(sorted(lack)))
-          ch = call(urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',
+          ch = call(urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=snippet,status&mine=true',
               headers={'Authorization': 'Bearer ' + tok['access_token']}), 'YouTube').get('items', [])
           if not ch: sys.exit('::error::Signed in, but this Google account has no YouTube channel')
           print('::notice::Connected to the YouTube channel: ' + ch[0]['snippet']['title'] + ' (' + ch[0]['id'] + ')')
+          # allowed = phone-verified channel (custom thumbnails work); eligible = not verified yet; disallowed = not possible
+          print('::notice::Channel verification (longUploadsStatus): ' + ch[0].get('status', {}).get('longUploadsStatus', 'unknown'))
           PY
